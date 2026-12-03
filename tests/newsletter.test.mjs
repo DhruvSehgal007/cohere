@@ -44,7 +44,7 @@ test("runtime configuration fails closed when keys are missing", async () => {
 });
 
 function setup(options = {}) {
-  const calls = { writes: [], connections: 0, verifications: 0 };
+  const calls = { writes: [], connections: 0, verifications: 0, findFilter: null, countFilter: null, skip: null };
   const usedTokens = new Set();
   const captcha = load("utils/modules/newsletterCaptcha.ts", {
     "@/utils/models/NewsletterRateLimit": { __esModule: true, default: { findOneAndUpdate: async () => ({ hits: options.hits || 1 }) } },
@@ -71,15 +71,21 @@ function setup(options = {}) {
     "@/utils/models/NewsletterSubscriber": { __esModule: true, default: {
       init: async () => {},
       updateOne: async (...args) => { calls.writes.push(args); if (options.duplicate) throw { code: 11000 }; },
-      find: () => ({ sort: () => ({ skip: () => ({ limit: () => ({ lean: async () => [{ email: "person@example.com" }] }) }) }) }),
-      countDocuments: async () => 1,
+      find: (filter) => {
+        calls.findFilter = filter;
+        return { sort: () => ({ skip: (offset) => {
+          calls.skip = offset;
+          return { limit: () => ({ lean: async () => [{ email: "person@example.com" }] }) };
+        } }) };
+      },
+      countDocuments: async (filter) => { calls.countFilter = filter; return 1; },
     } },
   }, routeGlobals);
-  const request = (body) => ({
+  const request = (body, query = "") => ({
     headers: new Headers({ "x-forwarded-for": "192.0.2.1" }),
     json: async () => body,
     cookies: { get: () => options.authenticated ? { value: "session" } : undefined },
-    nextUrl: new URL("https://example.com/api/newsletter"),
+    nextUrl: new URL(`https://example.com/api/newsletter${query}`),
   });
   return { route, calls, request, captcha };
 }
@@ -91,6 +97,19 @@ test("email validation accepts normalized addresses and rejects malformed input"
   for (const email of [null, {}, "", "name", "a@localhost", "a..b@example.com", ".a@example.com", "a.@example.com", "a@-example.com", "a@example..com", "a b@example.com", "a@b.com@c.com", `${"a".repeat(65)}@example.com`]) {
     assert.equal(validation.normalizeNewsletterEmail(email), null, String(email));
   }
+});
+
+test("Gmail domain typo is rejected while valid domains remain supported", async () => {
+  assert.equal(validation.normalizeNewsletterEmail(" Person@GMAIL.CO "), null);
+  for (const email of ["person@gmail.com", "person@company.co", "person@company.co.in"]) {
+    assert.equal(validation.normalizeNewsletterEmail(email), email);
+  }
+  const { route, calls, request } = setup();
+  const response = await route.POST(request({ ...validBody, email: "person@gmail.co" }));
+  assert.equal(response.status, 400);
+  assert.equal(calls.connections, 0);
+  assert.equal(calls.verifications, 0);
+  assert.equal(calls.writes.length, 0);
 });
 
 test("bad email and missing CAPTCHA never reach storage", async () => {
@@ -161,4 +180,46 @@ test("subscriber list is private and only admins can read it", async () => {
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Cache-Control"), "no-store");
   assert.equal((await response.json()).total, 1);
+});
+
+test("email search is case-insensitive, literal, and shared with filtered counts", async () => {
+  const { route, request, calls } = setup({ authenticated: true, role: "admin" });
+  const response = await route.GET(request(undefined, "?search=Person%2BNews%40Example.com&page=2"));
+  assert.equal(response.status, 200);
+  assert.equal(calls.skip, 50);
+  assert.equal(calls.findFilter, calls.countFilter);
+  const pattern = new RegExp(calls.findFilter.email.$regex, calls.findFilter.email.$options);
+  assert.ok(pattern.test("person+news@example.com"));
+  assert.ok(!pattern.test("personnnnews@exampleXcom"));
+});
+
+test("date range includes both complete days in IST", async () => {
+  const { route, request, calls } = setup({ authenticated: true, role: "admin" });
+  assert.equal((await route.GET(request(undefined, "?from=2026-10-01&to=2026-10-31&search=gmail"))).status, 200);
+  assert.equal(calls.findFilter.createdAt.$gte.toISOString(), "2026-09-30T18:30:00.000Z");
+  assert.equal(calls.findFilter.createdAt.$lt.toISOString(), "2026-10-31T18:30:00.000Z");
+  assert.ok(calls.findFilter.email);
+  assert.equal(calls.countFilter, calls.findFilter);
+});
+
+test("one-sided date filters and an empty search are supported", async () => {
+  for (const query of ["?from=2026-10-01", "?to=2026-10-31", "?search=%20%20"]) {
+    const { route, request, calls } = setup({ authenticated: true, role: "admin" });
+    assert.equal((await route.GET(request(undefined, query))).status, 200);
+    if (query.includes("from=")) {
+      assert.ok(calls.findFilter.createdAt.$gte);
+      assert.equal(calls.findFilter.createdAt.$lt, undefined);
+    } else if (query.includes("to=")) {
+      assert.ok(calls.findFilter.createdAt.$lt);
+      assert.equal(calls.findFilter.createdAt.$gte, undefined);
+    } else assert.equal(Object.keys(calls.findFilter).length, 0);
+  }
+});
+
+test("invalid dates, reversed ranges, and excessive searches are rejected before database access", async () => {
+  for (const query of ["?from=2026-02-30", "?to=not-a-date", "?from=2026-11-01&to=2026-10-31", "?page=0", `?search=${"a".repeat(255)}`]) {
+    const { route, request, calls } = setup({ authenticated: true, role: "admin" });
+    assert.equal((await route.GET(request(undefined, query))).status, 400, query);
+    assert.equal(calls.connections, 0);
+  }
 });

@@ -8,7 +8,7 @@ import {
   Plus,
   Clock3,
 } from "lucide-react";
-import cohereLogo from "@/assets/images/logos/cohere-logo.png";
+
 
 const overviewCards = [
   {
@@ -57,15 +57,15 @@ const quickActions = [
 
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-white px-8 py-8">
+    <div className="min-h-screen bg-white p-4 sm:p-6 xl:p-8">
       {/* PAGE HEADER */}
-      <div className="mb-8 flex items-end justify-between">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[1.5px] text-[#439897]">
             Overview
           </p>
 
-          <h1 className="font-avenir text-[30px] font-extrabold leading-tight text-[#0d1e1e]">
+          <h1 className="font-avenir text-[26px] sm:text-[30px] font-extrabold leading-tight text-[#0d1e1e]">
             Welcome back, Admin
           </h1>
 
@@ -121,7 +121,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.35fr_0.85fr]">
         {/* QUICK ACTIONS */}
         <section className="rounded-[12px] border border-[#439897]/20 bg-white">
-          <div className="flex items-center justify-between border-b border-[#439897]/15 px-6 py-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#439897]/15 px-4 sm:px-6 py-5">
             <div>
               <h2 className="text-[16px] font-bold text-[#0d1e1e]">
                 Quick Actions
@@ -144,7 +144,7 @@ export default function DashboardPage() {
               return (
                 <div
                   key={action.title}
-                  className="group flex items-center gap-4 px-6 py-5 transition-colors hover:bg-[#439897]/5"
+                  className="group flex items-center gap-4 px-4 sm:px-6 py-5 transition-colors hover:bg-[#439897]/5"
                 >
                   <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[9px] border border-[#439897]/20 bg-[#439897]/5 text-[#439897]">
                     <Icon size={18} strokeWidth={1.8} />
@@ -162,7 +162,7 @@ export default function DashboardPage() {
 
                   <button
                     type="button"
-                    className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[#0d1e1e]/30 transition-colors group-hover:bg-[#439897]/10 group-hover:text-[#439897]"
+                    className="flex shrink-0 h-[44px] w-[44px] items-center justify-center rounded-full text-[#0d1e1e]/30 transition-colors group-hover:bg-[#439897]/10 group-hover:text-[#439897]"
                   >
                     <ArrowUpRight size={16} />
                   </button>
@@ -174,7 +174,7 @@ export default function DashboardPage() {
 
         {/* CONTENT OVERVIEW */}
         <section className="rounded-[12px] border border-[#439897]/20 bg-white">
-          <div className="border-b border-[#439897]/15 px-6 py-5">
+          <div className="border-b border-[#439897]/15 px-4 sm:px-6 py-5">
             <h2 className="text-[16px] font-bold text-[#0d1e1e]">
               Content Overview
             </h2>
@@ -184,7 +184,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="space-y-6 px-6 py-6">
+          <div className="space-y-6 px-4 sm:px-6 py-6">
             {/* Published */}
             <div>
               <div className="mb-2 flex items-center justify-between">
@@ -243,7 +243,7 @@ export default function DashboardPage() {
 
       {/* RECENT ACTIVITY */}
       <section className="mt-6 rounded-[12px] border border-[#439897]/20 bg-white">
-        <div className="flex items-center justify-between border-b border-[#439897]/15 px-6 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#439897]/15 px-4 sm:px-6 py-5">
           <div>
             <h2 className="text-[16px] font-bold text-[#0d1e1e]">
               Recent Activity
@@ -265,12 +265,12 @@ export default function DashboardPage() {
 
         <div className="divide-y divide-[#439897]/10">
           {/* Activity 1 */}
-          <div className="flex items-center gap-4 px-6 py-4">
-            <div className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#439897]/10 text-[#439897]">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4">
+            <div className="flex shrink-0 h-[36px] w-[36px] items-center justify-center rounded-full bg-[#439897]/10 text-[#439897]">
               <MessageSquareQuote size={16} />
             </div>
 
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="text-[12px] font-semibold text-[#0d1e1e]">
                 Testimonial updated
               </p>
@@ -286,12 +286,12 @@ export default function DashboardPage() {
           </div>
 
           {/* Activity 2 */}
-          <div className="flex items-center gap-4 px-6 py-4">
-            <div className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#439897]/10 text-[#439897]">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4">
+            <div className="flex shrink-0 h-[36px] w-[36px] items-center justify-center rounded-full bg-[#439897]/10 text-[#439897]">
               <Users size={16} />
             </div>
 
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="text-[12px] font-semibold text-[#0d1e1e]">
                 Team member added
               </p>
@@ -307,12 +307,12 @@ export default function DashboardPage() {
           </div>
 
           {/* Activity 3 */}
-          <div className="flex items-center gap-4 px-6 py-4">
-            <div className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#439897]/10 text-[#439897]">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4">
+            <div className="flex shrink-0 h-[36px] w-[36px] items-center justify-center rounded-full bg-[#439897]/10 text-[#439897]">
               <BriefcaseBusiness size={16} />
             </div>
 
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="text-[12px] font-semibold text-[#0d1e1e]">
                 Service updated
               </p>

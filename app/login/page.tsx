@@ -3,9 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
-
 import cohereLogo from "@/assets/images/logos/cohere-logo.png";
-
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

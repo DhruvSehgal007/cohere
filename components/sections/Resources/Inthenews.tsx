@@ -7,25 +7,25 @@ import newsImage from "@/assets/images/Keepitright/Inthenews-card.png";
 const newsCards = [
   {
     id: 1,
-    title: "Preparing for Government PoSH Inspections",
+    title: "Bar & Bench • Workplace inquiries during lockdown",
     description:
-      "Understand the compliance expectations, documentation requirements, and practical measures organisations should implement before an inspection.",
+      "A legal column examining how committees can approach sexual harassment inquiries when participants cannot meet in person.",
     image: newsImage,
     featured: true,
   },
   {
     id: 2,
-    title: "Preparing for Government PoSH Inspections",
+    title: "Femina • Addressing online sexual harassment",
     description:
-      "Understand the compliance expectations, documentation requirements, and practical measures organisations should implement before an inspection.",
+      "A profile of Shivakami Ravichandran’s work on harassment in digital spaces.",
     image: newsImage,
     featured: false,
   },
   {
     id: 3,
-    title: "Preparing for Government PoSH Inspections",
+    title: "Mint • Sexual harassment in the virtual office",
     description:
-      "Understand the compliance expectations, documentation requirements, and practical measures organisations should implement before an inspection.",
+      "Reporting on how unwelcome conduct can follow people into remote work.",
     image: newsImage,
     featured: false,
   },

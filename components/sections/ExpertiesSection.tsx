@@ -351,7 +351,7 @@ export default function SocialFeedSection() {
 
             {/* BOTTOM TEXT */}
             <p
-              className="
+              className="ExpertiesSection.tsx
                 font-nunito-sans
                 text-[16px]
                 sm:text-[16px]

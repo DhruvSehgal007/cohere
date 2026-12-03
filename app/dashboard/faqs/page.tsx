@@ -239,7 +239,7 @@ export default function FAQsPage() {
   };
 
   return (
-    <div className="p-6 md:p-8">
+    <div className="p-4 sm:p-6 xl:p-8">
       {/* ================= HEADER ================= */}
 
       <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -300,7 +300,7 @@ export default function FAQsPage() {
 
       {showForm && (
         <div className="mb-8 rounded-[14px] border border-[#439897]/20 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#439897]/10 px-6 py-5">
+          <div className="flex items-center justify-between border-b border-[#439897]/10 px-4 sm:px-6 py-5">
             <div>
               <h2 className="font-nunito-sans-bold text-[18px] font-extrabold text-[#0d1e1e]">
                 {editingId ? "Edit FAQ" : "Add FAQ"}
@@ -315,7 +315,7 @@ export default function FAQsPage() {
             <button
               type="button"
               onClick={closeForm}
-              className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-[#439897] hover:text-[#ffffff]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-[#439897] hover:text-[#ffffff]"
             >
               <X size={18} />
             </button>
@@ -323,7 +323,7 @@ export default function FAQsPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="p-6"
+            className="p-4 sm:p-6"
           >
             <div className="grid grid-cols-1 gap-5">
               {/* QUESTION */}
@@ -434,7 +434,7 @@ export default function FAQsPage() {
       {/* ================= CURRENT FAQs ================= */}
 
       <div className="overflow-hidden rounded-[14px] border border-[#439897]/15 bg-white shadow-sm">
-        <div className="border-b border-[#439897]/10 px-6 py-5">
+        <div className="border-b border-[#439897]/10 px-4 sm:px-6 py-5">
           <h2 className="font-nunito-sans-bold text-[16px] font-extrabold text-[#0d1e1e]">
             Current FAQs
           </h2>
@@ -449,7 +449,7 @@ export default function FAQsPage() {
         {/* LOADING */}
 
         {loading && (
-          <div className="px-6 py-12 text-center">
+          <div className="px-4 sm:px-6 py-12 text-center">
             <p className="font-nunito-sans text-[14px] text-[#0d1e1e]/50">
               Loading FAQs...
             </p>
@@ -459,7 +459,7 @@ export default function FAQsPage() {
         {/* EMPTY */}
 
         {!loading && faqs.length === 0 && (
-          <div className="px-6 py-14 text-center">
+          <div className="px-4 sm:px-6 py-14 text-center">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#439897]">
               <HelpCircle
                 size={20}
@@ -485,9 +485,9 @@ export default function FAQsPage() {
             {faqs.map((faq, index) => (
               <div
                 key={faq._id}
-                className="flex flex-col gap-5 px-6 py-6"
+                className="flex flex-col gap-5 px-4 sm:px-6 py-6"
               >
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-3 sm:gap-4">
                   {/* NUMBER */}
 
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#439897] font-nunito-sans-bold text-[12px]  text-[#ffffff]">
@@ -496,7 +496,7 @@ export default function FAQsPage() {
 
                   {/* CONTENT */}
 
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-0">
                     <h3 className="font-nunito-sans-bold text-[18px]  leading-6 text-[#0d1e1e]">
                       {faq.question}
                     </h3>
@@ -512,13 +512,13 @@ export default function FAQsPage() {
 
                   {/* ACTIONS */}
 
-                  <div className="flex shrink-0 items-start gap-1">
+                  <div className="flex w-full shrink-0 justify-end gap-1 sm:w-auto sm:items-start">
                     <button
                       type="button"
                       onClick={() =>
                         openEditForm(faq)
                       }
-                      className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-[#439897] hover:text-[#ffffff]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-[#439897] hover:text-[#ffffff]"
                       aria-label="Edit FAQ"
                     >
                       <Pencil size={16} />
@@ -529,7 +529,7 @@ export default function FAQsPage() {
                       onClick={() =>
                         handleDelete(faq._id)
                       }
-                      className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-red-50 hover:text-red-600"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-red-50 hover:text-red-600"
                       aria-label="Delete FAQ"
                     >
                       <Trash2 size={16} />

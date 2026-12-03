@@ -7,23 +7,27 @@ import {
   Menu,
 } from "lucide-react";
 
-export default function Topbar() {
+export default function Topbar({ onMenuClick, menuOpen }: { onMenuClick: () => void; menuOpen: boolean }) {
   return (
-    <header className="fixed left-[260px] right-0 top-0 z-40 h-[82px] border-b border-[#439897] bg-white">
-      <div className="flex h-full items-center justify-between px-8">
+    <header className="fixed left-0 right-0 top-0 z-40 h-[72px] border-b border-[#439897] bg-white lg:left-[260px] lg:h-[82px]">
+      <div className="flex h-full items-center justify-between gap-2 px-3 sm:px-6 xl:px-8">
         
         {/* Left Side */}
-        <div className="flex items-center gap-5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           {/* Mobile Menu */}
           <button
             type="button"
-            className="hidden h-10 w-10 items-center justify-center rounded-lg text-[#0d1e1e] hover:bg-[#439897]/10"
+            onClick={onMenuClick}
+            aria-label="Open navigation"
+            aria-expanded={menuOpen}
+            aria-controls="dashboard-navigation"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#0d1e1e] hover:bg-[#439897]/10 lg:hidden"
           >
             <Menu size={20} />
           </button>
 
           <div>
-            <p className="text-[12px] font-medium text-[#0d1e1e]">
+            <p className="hidden text-[12px] font-medium text-[#0d1e1e] sm:block">
               Content Management
             </p>
 
@@ -34,10 +38,10 @@ export default function Topbar() {
         </div>
 
         {/* Right Side */}
-        <div className="flex items-center gap-5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3 xl:gap-5">
           
           {/* Search */}
-          <div className="relative hidden lg:block">
+          <div className="relative hidden xl:block">
             <Search
               size={17}
               strokeWidth={1.8}
@@ -54,6 +58,7 @@ export default function Topbar() {
           {/* Notification */}
           <button
             type="button"
+            aria-label="Notifications"
             className="relative flex h-[40px] w-[40px] items-center justify-center rounded-[9px] text-[#0d1e1e] transition-colors hover:bg-[#439897]/10 hover:text-[#439897]"
           >
             <Bell size={19} strokeWidth={1.8} />
@@ -68,6 +73,7 @@ export default function Topbar() {
           {/* Profile */}
           <button
             type="button"
+            aria-label="Administrator profile"
             className="flex items-center gap-3 rounded-[9px] px-2 py-1.5 transition-colors hover:bg-[#439897]/10"
           >
             <div className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-[#439897] text-[13px] font-semibold text-white">

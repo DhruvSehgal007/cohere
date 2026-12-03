@@ -1,59 +1,45 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Righticon from "@/assets/images/homepage/Right-icon.svg";
 import Lefticon from "@/assets/images/homepage/Left-icon.svg";
 import whitequote from "@/assets/images/homepage/white-quote.svg";
 import blackquote from "@/assets/images/homepage/black-quote.svg";
 
-const testimonials = [
-  {
-    quote:
-      "What we liked best about Devika and her team was that they were thorough, detail-oriented & highly ethical. They also provided us with very practical advise on how to deal with complex situations in our workplace.",
-    name: "FEEDBACK INFRA",
-    role: "VP Operations",
-  },
-  {
-    quote:
-      "Their strategic guidance transformed how we approach workplace culture. Thorough, insightful and always available when we needed a trusted partner to navigate difficult decisions.",
-    name: "NORTHWIND CO.",
-    role: "Head of HR",
-  },
-  {
-    quote:
-      "A rare blend of empathy and rigor. The team delivered practical frameworks that our leadership still uses today to resolve complex people challenges.",
-    name: "ACME LOGISTICS",
-    role: "Director, People",
-  },
-  {
-    quote:
-      "Professional, ethical and deeply knowledgeable. They helped us build policies that scaled with the business without losing our human-first values.",
-    name: "BLUEHARBOR",
-    role: "COO",
-  },
-  {
-    quote:
-      "The clarity and structure they brought to our review process was outstanding. We saw measurable improvement in team engagement within a quarter.",
-    name: "LUMEN GROUP",
-    role: "VP Talent",
-  },
-];
+import { defaultRating, defaultTestimonials, starRatings, type TestimonialFields } from "@/utils/testimonialDefaults";
 
-const N = testimonials.length;
 const GAP = 24;
 const REPEATS = 9;
 
-const loop = Array.from(
-  { length: REPEATS },
-  () => testimonials
-).flat();
-
-const START = Math.floor(REPEATS / 2) * N;
-
 export default function TestimonialsSection() {
-  const [position, setPosition] = useState(START);
+  const [testimonials, setTestimonials] = useState(defaultTestimonials);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/testimonials", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (response.ok) {
+          const data = await response.json();
+          if (!controller.signal.aborted) setTestimonials(data.testimonials);
+        }
+      })
+      .catch(() => {
+        // Keep the original testimonials available when the API is unreachable.
+      });
+    return () => controller.abort();
+  }, []);
+
+  if (testimonials.length === 0) return null;
+  return <TestimonialsCarousel key={testimonials.length} testimonials={testimonials} />;
+}
+
+function TestimonialsCarousel({ testimonials }: { testimonials: TestimonialFields[] }) {
+  const count = testimonials.length;
+  const start = Math.floor(REPEATS / 2) * count;
+  const loop = Array.from({ length: REPEATS }, () => testimonials).flat();
+  const [position, setPosition] = useState(start);
 
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -78,7 +64,7 @@ export default function TestimonialsSection() {
   };
 
   // ================= SLIDER TRANSFORM =================
-  const applyTransform = (
+  const applyTransform = useCallback((
     pos: number,
     animate: boolean
   ) => {
@@ -93,10 +79,17 @@ export default function TestimonialsSection() {
       : "none";
 
     el.style.transform = `translate3d(${-offset}px,0,0)`;
-  };
+  }, []);
 
   // ================= SLIDE NAVIGATION =================
-  const goTo = (nextPosition: number) => {
+  const goTo = useCallback((nextPosition: number) => {
+    if (nextPosition < 1 || nextPosition > (REPEATS - 1) * count - 1) {
+      const current = start + (((positionRef.current - start) % count) + count) % count;
+      nextPosition = current + (nextPosition - positionRef.current);
+      applyTransform(current, false);
+      // Commit the reset before starting the next slide transition.
+      trackRef.current?.getBoundingClientRect();
+    }
     positionRef.current = nextPosition;
     setPosition(nextPosition);
 
@@ -109,21 +102,21 @@ export default function TestimonialsSection() {
     resetTimeout.current = setTimeout(() => {
       const p = positionRef.current;
 
-      if (Math.abs(p - START) < N) return;
+      if (Math.abs(p - start) < count) return;
 
       const safe =
-        START + (((p - START) % N) + N) % N;
+        start + (((p - start) % count) + count) % count;
 
       positionRef.current = safe;
       setPosition(safe);
       applyTransform(safe, false);
     }, 720);
-  };
+  }, [applyTransform, count, start]);
 
   // ================= INITIALIZE SLIDER =================
   useEffect(() => {
     measureStep();
-    applyTransform(START, false);
+    applyTransform(start, false);
 
     const onResize = () => {
       measureStep();
@@ -139,7 +132,7 @@ export default function TestimonialsSection() {
         clearTimeout(resetTimeout.current);
       }
     };
-  }, []);
+  }, [applyTransform, start]);
 
   // ================= AUTO SLIDE =================
   useEffect(() => {
@@ -148,10 +141,10 @@ export default function TestimonialsSection() {
     }, 4000);
 
     return () => clearInterval(id);
-  }, []);
+  }, [goTo]);
 
   const activeIndex =
-    (((position - START) % N) + N) % N;
+    (((position - start) % count) + count) % count;
 
   return (
     <section className="w-full bg-white pb-16 sm:pb-16 md:pb-24 lg:pb-24">
@@ -217,6 +210,7 @@ export default function TestimonialsSection() {
               // On desktop, highlight the second (center) visible card.
               const isMobileActive = i === position - 1;
               const isDesktopActive = i === position;
+              const rating = t.rating ?? defaultRating;
 
               return (
                 <div
@@ -303,10 +297,11 @@ export default function TestimonialsSection() {
 
                       sm:text-[34px]
                     "
-                    aria-label="5 out of 5 stars"
+                    role="img"
+                    aria-label={`${rating} out of 5 stars`}
                   >
-                    {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <span key={starIndex}>★</span>
+                    {starRatings.map((star) => (
+                      <span key={star} aria-hidden="true">{star <= rating ? "★" : "☆"}</span>
                     ))}
                   </div>
 
@@ -439,12 +434,12 @@ export default function TestimonialsSection() {
   </button>
 
   {/* DOTS */}
-  <div className="flex items-center gap-1">
+  <div className="flex min-w-0 flex-wrap items-center justify-center gap-1">
     {testimonials.map((_, i) => (
       <button
         key={i}
         type="button"
-        onClick={() => goTo(START + i)}
+        onClick={() => goTo(start + i)}
         aria-label={`Go to slide ${i + 1}`}
         aria-current={i === activeIndex ? "true" : undefined}
         className="

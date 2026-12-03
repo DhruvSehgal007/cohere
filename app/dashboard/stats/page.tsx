@@ -244,7 +244,7 @@ export default function StatsPage() {
   };
 
   return (
-    <div className="p-6 md:p-8">
+    <div className="p-4 sm:p-6 xl:p-8">
       {/* ================= HEADER ================= */}
 
       <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -303,7 +303,7 @@ export default function StatsPage() {
 
       {showForm && (
         <div className="mb-8 rounded-[14px] border border-[#439897]/20 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#439897]/10 px-6 py-5">
+          <div className="flex items-center justify-between border-b border-[#439897]/10 px-4 sm:px-6 py-5">
             <div>
               <h2 className="font-avenir text-[18px] font-extrabold text-[#0d1e1e]">
                 {editingId
@@ -320,7 +320,7 @@ export default function StatsPage() {
             <button
               type="button"
               onClick={closeForm}
-              className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-[#439897] hover:text-[#ffffff]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#0d1e1e]/50 transition hover:bg-[#439897] hover:text-[#ffffff]"
             >
               <X size={18} />
             </button>
@@ -328,7 +328,7 @@ export default function StatsPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="p-6"
+            className="p-4 sm:p-6"
           >
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {/* NUMBER */}
@@ -463,7 +463,7 @@ export default function StatsPage() {
       {/* ================= CURRENT STATS ================= */}
 
       <div className="overflow-hidden rounded-[14px] border border-[#439897]/15 bg-white shadow-sm">
-        <div className="border-b border-[#439897]/10 px-6 py-5">
+        <div className="border-b border-[#439897]/10 px-4 sm:px-6 py-5">
           <h2 className="font-avenir text-[16px] font-extrabold text-[#0d1e1e]">
             Current Statistics
           </h2>
@@ -478,7 +478,7 @@ export default function StatsPage() {
         {/* LOADING */}
 
         {loading && (
-          <div className="px-6 py-12 text-center">
+          <div className="px-4 sm:px-6 py-12 text-center">
             <p className="font-nunito-sans text-[14px] text-[#0d1e1e]/50">
               Loading statistics...
             </p>
@@ -488,7 +488,7 @@ export default function StatsPage() {
         {/* EMPTY */}
 
         {!loading && stats.length === 0 && (
-          <div className="px-6 py-14 text-center">
+          <div className="px-4 sm:px-6 py-14 text-center">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#439897]">
               <BarChart3
                 size={20}
@@ -514,16 +514,16 @@ export default function StatsPage() {
             {stats.map((stat, index) => (
               <div
                 key={stat._id}
-                className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 px-4 sm:px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
               >
                 {/* LEFT */}
 
-                <div className="flex items-center gap-4">
+                <div className="flex min-w-0 items-center gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[9px] bg-[#439897] font-avenir text-[12px] font-bold text-[#ffffff]">
                     {index + 1}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-avenir text-[24px] font-extrabold leading-none text-[#0d1e1e]">
                       {stat.value}
                       {stat.suffix}
@@ -547,7 +547,7 @@ export default function StatsPage() {
                     onClick={() =>
                       openEditForm(stat)
                     }
-                    className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0d1e1e]/55 transition hover:bg-[#439897] hover:text-[#ffffff]"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#0d1e1e]/55 transition hover:bg-[#439897] hover:text-[#ffffff]"
                     aria-label={`Edit ${stat.label}`}
                   >
                     <Pencil size={16} />
@@ -558,7 +558,7 @@ export default function StatsPage() {
                     onClick={() =>
                       handleDelete(stat._id)
                     }
-                    className="flex h-9 w-9 items-center justify-center rounded-[8px] text-[#0d1e1e]/55 transition hover:bg-red-50 hover:text-red-600"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[#0d1e1e]/55 transition hover:bg-red-50 hover:text-red-600"
                     aria-label={`Delete ${stat.label}`}
                   >
                     <Trash2 size={16} />

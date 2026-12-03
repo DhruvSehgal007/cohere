@@ -86,11 +86,11 @@ const handleLogout = async () => {
     window.location.href = "/login";
   }
 };
-export default function Sidebar() {
+export default function Sidebar({ mobile = false, onClose }: { mobile?: boolean; onClose?: () => void }) {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 z-50 flex h-screen w-[260px] flex-col border-r border-[#439897] bg-white">
+    <aside className={`flex flex-col border-r border-[#439897] bg-white ${mobile ? "h-full w-full" : "fixed left-0 top-0 z-50 h-screen w-[260px]"}`}>
       {/* Logo */}
       <div className="flex h-[82px] items-center border-b border-[#439897] px-7">
         <div>
@@ -123,7 +123,7 @@ export default function Sidebar() {
             if (item.href === "/dashboard/events") {
               return (
                 <div key={item.href}>
-                  <Link href={item.href} className={`flex h-[46px] items-center gap-3 rounded-[10px] px-3 text-[16px] font-medium ${isActive ? "bg-[#439897] text-white" : "text-[#0d1e1e] hover:bg-[#439897]/10"}`}>
+                  <Link href={item.href} onClick={onClose} className={`flex h-[46px] items-center gap-3 rounded-[10px] px-3 text-[16px] font-medium ${isActive ? "bg-[#439897] text-white" : "text-[#0d1e1e] hover:bg-[#439897]/10"}`}>
                     <Icon size={18} /><span>Events</span>
                   </Link>
                   <div className="ml-5 mt-1 space-y-1 border-l border-[#439897]/25 pl-3">
@@ -131,7 +131,7 @@ export default function Sidebar() {
                       { label: "All Events", href: "/dashboard/events" },
                       { label: "Add Event", href: "/dashboard/events/add" },
                     ].map(child => (
-                      <Link key={child.href} href={child.href} aria-current={pathname === child.href ? "page" : undefined} className={`block rounded-lg px-3 py-2 text-[14px] ${pathname === child.href ? "bg-[#439897]/15 font-semibold text-[#367f7e]" : "text-[#0d1e1e] hover:bg-[#439897]/10"}`}>
+                      <Link key={child.href} href={child.href} onClick={onClose} aria-current={pathname === child.href ? "page" : undefined} className={`block rounded-lg px-3 py-2 text-[14px] ${pathname === child.href ? "bg-[#439897]/15 font-semibold text-[#367f7e]" : "text-[#0d1e1e] hover:bg-[#439897]/10"}`}>
                         {child.label}
                       </Link>
                     ))}
@@ -144,6 +144,7 @@ export default function Sidebar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={onClose}
                 className={`group flex h-[46px] items-center gap-3 rounded-[10px] px-3 text-[16px] font-medium transition-all duration-200 ${
                   isActive
                     ? "bg-[#439897] text-[#ffffff]"
@@ -178,6 +179,7 @@ export default function Sidebar() {
 
           <Link
             href="/dashboard/settings"
+            onClick={onClose}
             className={`group flex h-[46px] items-center gap-3 rounded-[10px] px-3 text-[14px] font-medium transition-all duration-200 ${
               pathname.startsWith("/dashboard/settings")
                 ? "bg-[#439897] text-[#ffffff]"

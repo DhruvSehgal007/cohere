@@ -10,20 +10,20 @@ import roundIcon from "@/assets/images/homepage/round-icon.svg";
 const posts = [
   {
     image: one,
-    title: "Anti Sexual Harassment",
-    text: "Our team of experienced Lawyers & SMEs act as external members on company internal committees. We provide end-to-end support for PoSH complaint management, conciliations & investigations, train IC members, leaders & employees & ensure regulatory compliances.",
+    title: "Preventing sexual harassment",
+    text: "Appoint an External Member, prepare your Internal Committee (IC), train employees and get support when a PoSH complaint arrives.",
     href: "/anti-sexual-harassment",
   },
   {
     image: two,
-    title: "Workplace Discrimination",
-    text: "We set operational excellence standards through ongoing programs, mediating and resolving concerns with structured, compliant frameworks. We work closely with leadership, audits & consultation for a customized approach.",
+    title: "Workplace discrimination",
+    text: "Review a policy or employment decision, respond to a concern about unequal treatment, and help managers put inclusion into practice.",
     href: "/workplace-discrimination",
   },
   {
     image: three,
-    title: "Employment and Labour",
-    text: "Our specialists guide employee discipline, compliance, and investigations through workplace transformation. Our team supports the full framework, contributes to policy building, and drives a strong regulatory approach.",
+    title: "Employment and labour",
+    text: "Establish what happened in a misconduct matter, advise on disciplinary procedure or bring the parties together to resolve a workplace conflict.",
     href: "/employment-and-labour",
   },
 ];

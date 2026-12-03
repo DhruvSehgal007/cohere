@@ -6,46 +6,88 @@ import Image from "next/image";
 import legalExpertise from "@/assets/images/homepage/legal-expertise.svg";
 
 const cards = [
-  {
-    title: "Legal Expertise",
-    closedTitle: "Legal Expertise",
+  // {
+  //   title: "Legal Expertise",
+  //   closedTitle: "Legal Expertise",
+  //   description:
+  //     "Advocates and workplace law specialists with over two decades of experience.",
+  //   bg: "#439897",
+  // },
+  // {
+  //   title: "Investigation First",
+  //   closedTitle: "Investigation First",
+  //   description:
+  //     "Advocates and workplace law specialists with over two decades of experience.",
+  //   bg: "#69ADAC",
+  // },
+  // {
+  //   title: "Built Around Natural Justice",
+  //   closedTitle: "Built Around|Natural Justice",
+  //   description:
+  //     "Advocates and workplace law specialists with over two decades of experience.",
+  //   bg: "#8EC1C1",
+  // },
+  // {
+  //   title: "Beyond Compliance",
+  //   closedTitle: "Beyond Compliance",
+  //   description:
+  //     "Advocates and workplace law specialists with over two decades of experience.",
+  //   bg: "#B4D6D5",
+  // },
+  // {
+  //   title: "Technology Enabled",
+  //   closedTitle: "Technology Enabled",
+  //   description:
+  //     "Advocates and workplace law specialists with over two decades of experience.",
+  //   bg: "#C7E0E0",
+  // },
+  // {
+  //   title: "Trusted Advisors",
+  //   closedTitle: "Trusted Advisors",
+  //   description:
+  //     "Advocates and workplace law specialists with over two decades of experience.",
+  //   bg: "#D9EAEA",
+  // },
+   {
+    title: "Workplace law expertise",
+    closedTitle: "Workplace law expertise",
     description:
-      "Advocates and workplace law specialists with over two decades of experience.",
+      "Speak to lawyers who advise employers and serve on Internal Committees. We bring the questions that arise in practice into our policy work and training.",
     bg: "#439897",
   },
   {
-    title: "Investigation First",
-    closedTitle: "Investigation First",
+    title: "Investigation experience",
+    closedTitle: "Investigation experience",
     description:
-      "Advocates and workplace law specialists with over two decades of experience.",
+      "We help identify the allegation, test accounts against the evidence and explain how the decision-maker reached a finding.",
     bg: "#69ADAC",
   },
   {
-    title: "Built Around Natural Justice",
-    closedTitle: "Built Around|Natural Justice",
+    title: "Natural justice",
+    closedTitle: "Natural justice",
     description:
-      "Advocates and workplace law specialists with over two decades of experience.",
+      "We help committees give each party a meaningful opportunity to be heard and to address the material relevant to the decision.",
     bg: "#8EC1C1",
   },
   {
-    title: "Beyond Compliance",
-    closedTitle: "Beyond Compliance",
+    title: "Prevention",
+    closedTitle: "Prevention",
     description:
-      "Advocates and workplace law specialists with over two decades of experience.",
+      "A complaint can reveal that employees do not know whom to approach or that a manager missed an early concern. We help employers act on what they learn.",
     bg: "#B4D6D5",
   },
   {
-    title: "Technology Enabled",
-    closedTitle: "Technology Enabled",
+    title: "Technology",
+    closedTitle: "Technology",
     description:
-      "Advocates and workplace law specialists with over two decades of experience.",
+      "Our learning and case-management tools give different people what they need, from a manager practising a first response to a committee tracking its next hearing.",
     bg: "#C7E0E0",
   },
   {
-    title: "Trusted Advisors",
-    closedTitle: "Trusted Advisors",
+    title: "Continuity",
+    closedTitle: "Continuity",
     description:
-      "Advocates and workplace law specialists with over two decades of experience.",
+      "Our advisers can work with the same employer across policy reviews, committee changes, training cycles and annual reporting.",
     bg: "#D9EAEA",
   },
 ];

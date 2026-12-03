@@ -1,6 +1,4 @@
-import Sidebar from "./components/sidebar";
-import Topbar from "./components/topbar";
-import styles from "./dashboard.module.css";
+import DashboardShell from "./components/DashboardShell";
 
 export default function DashboardLayout({
   children,
@@ -20,15 +18,7 @@ export default function DashboardLayout({
         }
       `}</style>
 
-      <div className={`${styles.dashboard} min-h-screen bg-[#F7F9F8]`}>
-        <Sidebar />
-
-        <Topbar />
-
-        <main className="ml-[260px] min-h-screen pt-[82px]">
-          {children}
-        </main>
-      </div>
+      <DashboardShell>{children}</DashboardShell>
     </>
   );
 }

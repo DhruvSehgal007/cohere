@@ -6,6 +6,8 @@ export function normalizeNewsletterEmail(value: unknown): string | null {
   const parts = email.split("@");
   if (parts.length !== 2) return null;
   const [local, domain] = parts;
+  // Catch the truncated Gmail domain without rejecting legitimate .co domains.
+  if (domain === "gmail.co") return null;
   if (!local || local.length > 64 || local.startsWith(".") || local.endsWith(".") || local.includes("..")) return null;
   if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return null;
   const labels = domain.split(".");

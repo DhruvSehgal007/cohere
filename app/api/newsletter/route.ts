@@ -68,12 +68,32 @@ export async function GET(request: NextRequest) {
   if (admin?.role !== "admin") return json({ message: "Unauthorized" }, 401);
   const page = Number(request.nextUrl.searchParams.get("page") || 1);
   if (!Number.isSafeInteger(page) || page < 1 || page > 100000) return json({ message: "Invalid page." }, 400);
+  const search = (request.nextUrl.searchParams.get("search") || "").trim();
+  const from = request.nextUrl.searchParams.get("from") || "";
+  const to = request.nextUrl.searchParams.get("to") || "";
+  if (search.length > 254) return json({ message: "Email search must be 254 characters or fewer." }, 400);
+  for (const date of [from, to]) {
+    if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(`${date}T00:00:00Z`)) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date)) {
+      return json({ message: "Enter a valid date in YYYY-MM-DD format." }, 400);
+    }
+  }
+  if (from && to && from > to) return json({ message: "Start date must be on or before end date." }, 400);
+  const filter: {
+    email?: { $regex: string; $options: string };
+    createdAt?: { $gte?: Date; $lt?: Date };
+  } = {};
+  if (search) filter.email = { $regex: search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
+  // Inclusive calendar dates in IST, with an exclusive next-day upper boundary.
+  if (from || to) filter.createdAt = {
+    ...(from ? { $gte: new Date(`${from}T00:00:00+05:30`) } : {}),
+    ...(to ? { $lt: new Date(new Date(`${to}T00:00:00+05:30`).getTime() + 86400000) } : {}),
+  };
   try {
     await connectDB();
     const pageSize = 50;
     const [subscribers, total] = await Promise.all([
-      NewsletterSubscriber.find({}, { email: 1, createdAt: 1 }).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * pageSize).limit(pageSize).lean(),
-      NewsletterSubscriber.countDocuments(),
+      NewsletterSubscriber.find(filter, { email: 1, createdAt: 1 }).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * pageSize).limit(pageSize).lean(),
+      NewsletterSubscriber.countDocuments(filter),
     ]);
     return json({ subscribers, total, page, pageSize });
   } catch {

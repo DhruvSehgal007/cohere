@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useState } from "react";
@@ -7,6 +6,10 @@ import Image, { type StaticImageData } from "next/image";
 
 import teamMemberLarge from "@/assets/images/OurTeam/Team-member-large.png";
 import teamMember from "@/assets/images/OurTeam/team-member.png";
+import sidePortrait from "@/assets/images/OurTeam/team-member-old.png";
+import teamone from "@/assets/images/OurTeam/teamone.png";
+import teamtwo from "@/assets/images/OurTeam/Teamtwo.png";
+import teamthree from "@/assets/images/OurTeam/Teamthree.png";
 
 export type Expert = {
   name: string;
@@ -15,7 +18,10 @@ export type Expert = {
   largeImage: StaticImageData;
   cardImage: StaticImageData;
   avatarImage: StaticImageData;
-  socialLinks?: { platform: "Facebook" | "Twitter" | "Instagram"; href: string }[];
+  socialLinks?: {
+    platform: "Facebook" | "Twitter" | "Instagram";
+    href: string;
+  }[];
 };
 
 export const experts: Expert[] = [
@@ -25,7 +31,7 @@ export const experts: Expert[] = [
     bio: "Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.HR, and training solutions for safer, more inclusive workplaces.",
     largeImage: teamMemberLarge,
     cardImage: teamMember,
-    avatarImage: teamMember,
+    avatarImage: sidePortrait,
   },
   {
     name: "Ayesha Kapoor",
@@ -33,7 +39,7 @@ export const experts: Expert[] = [
     bio: "Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.HR, and training solutions for safer, more inclusive workplaces.",
     largeImage: teamMemberLarge,
     cardImage: teamMember,
-    avatarImage: teamMember,
+    avatarImage: sidePortrait,
   },
   {
     name: "Martin Feldman",
@@ -41,7 +47,7 @@ export const experts: Expert[] = [
     bio: "Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.HR, and training solutions for safer, more inclusive workplaces.",
     largeImage: teamMemberLarge,
     cardImage: teamMember,
-    avatarImage: teamMember,
+    avatarImage: sidePortrait,
   },
   {
     name: "Neha Raghav",
@@ -49,7 +55,7 @@ export const experts: Expert[] = [
     bio: "Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.HR, and training solutions for safer, more inclusive workplaces.",
     largeImage: teamMemberLarge,
     cardImage: teamMember,
-    avatarImage: teamMember,
+    avatarImage: sidePortrait,
   },
   {
     name: "Daniel Ortiz",
@@ -57,668 +63,292 @@ export const experts: Expert[] = [
     bio: "Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.Our multidisciplinary experts deliver practical legal, HR, and training solutions for safer, more inclusive workplaces.HR, and training solutions for safer, more inclusive workplaces.",
     largeImage: teamMemberLarge,
     cardImage: teamMember,
-    avatarImage: teamMember,
+    avatarImage: sidePortrait,
   },
 ];
 
 const cardVariants = {
-  enter: (dir: number) => ({
-    x: dir > 0 ? 35 : -35,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-  },
-  exit: (dir: number) => ({
-    x: dir > 0 ? -35 : 35,
-    opacity: 0,
-  }),
+  enter: (direction: number) => ({ opacity: 0, x: direction * 24 }),
+  center: { opacity: 1, x: 0 },
+  exit: (direction: number) => ({ opacity: 0, x: direction * -24 }),
 };
 
-const largeImageVariants = {
-  enter: {
-    opacity: 0,
-    scale: 0.97,
-  },
-  center: {
-    opacity: 1,
-    scale: 1,
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.97,
-  },
-};
-
-const roleVariants = {
-  enter: (dir: number) => ({
-    y: dir > 0 ? 12 : -12,
-    opacity: 0,
-  }),
-  center: {
-    y: 0,
-    opacity: 1,
-  },
-  exit: (dir: number) => ({
-    y: dir > 0 ? -12 : 12,
-    opacity: 0,
-  }),
+const avatarVariants = {
+  enter: (direction: number) => ({ x: `${direction * 100}%`, opacity: 0 }),
+  center: { x: "0%", opacity: 1 },
+  exit: (direction: number) => ({ x: `${direction * -100}%`, opacity: 0 }),
 };
 
 export function OurTeam() {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
-
   const count = experts.length;
-
-  const go = useCallback(
-    (dir: number) => {
-      setDirection(dir);
-      setActive((current) => (current + dir + count) % count);
-    },
-    [count]
-  );
-
   const current = experts[active]!;
 
-  const at = (offset: number) =>
-    experts[(active + offset + count) % count]!;
+  const go = useCallback(
+    (step: number) => {
+      setDirection(step);
+      setActive((index) => (index + step + count) % count);
+    },
+    [count],
+  );
 
-  const leftSide = [at(-2), at(-1)];
-  const rightSide = [at(1), at(2)];
-
-  const select = (index: number) => {
-    const diff = index - active;
-
-    const dir =
-      diff === 0
-        ? direction
-        : (diff + count) % count <= count / 2
-          ? 1
-          : -1;
-
-    setDirection(dir);
+  function select(index: number) {
+    setDirection((index - active + count) % count <= count / 2 ? 1 : -1);
     setActive(index);
-  };
+  }
+
+  function renderAvatar(offset: number) {
+    const index = (active + offset + count) % count;
+    const person = experts[index]!;
+    return (
+      <button
+        key={offset}
+        type="button"
+        onClick={() => select(index)}
+        aria-label={`Show ${person.name}`}
+        className="group relative h-[64px] w-[64px] shrink-0 overflow-hidden rounded-full bg-[#e5e5e5] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#439897] md:h-[clamp(74px,8.4vw,136px)] md:w-[clamp(74px,8.4vw,136px)]"
+      >
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.span
+            key={person.name}
+            custom={direction}
+            variants={avatarVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.35, ease: "easeInOut" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={person.avatarImage}
+              alt={person.name}
+              fill
+              sizes="(max-width: 767px) 64px, (min-width: 1620px) 136px, 8.4vw"
+              className="object-cover object-top grayscale transition duration-300 group-hover:grayscale-0"
+            />
+          </motion.span>
+        </AnimatePresence>
+      </button>
+    );
+  }
 
   return (
     <section
       aria-label="Our experts"
-      className="w-full overflow-hidden bg-white"
+      aria-roledescription="carousel"
+      className="relative isolate w-full overflow-hidden bg-white"
     >
       <style>{`
-        .our-team-marquee-track {
+        .our-team-name-track {
           display: flex;
           width: max-content;
-          animation: our-team-marquee 28s linear infinite;
-          will-change: transform;
+          animation: our-team-name-scroll 32s linear infinite;
         }
-
-        @keyframes our-team-marquee {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
-          to {
-            transform: translate3d(-50%, 0, 0);
-          }
+        @keyframes our-team-name-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
         }
-
         @media (prefers-reduced-motion: reduce) {
-          .our-team-marquee-track {
-            animation: none;
-          }
+          .our-team-name-track { animation: none; }
         }
       `}</style>
 
-      <div className="container-custom px-4 sm:px-6">
+      <div className="relative w-full pb-10 pt-[112px] md:h-[clamp(480px,53.3vw,860px)] md:pb-0 md:pt-0">
+        {/* Oversized type sits behind the portrait and extends beyond the viewport. */}
         <div
-          className="
-            relative
-            pt-28
-            pb-14
-            sm:pt-32
-            sm:pb-16
-            md:pt-36
-            md:pb-20
-            lg:pt-24
-            lg:pb-14
-            xl:pt-28
-          "
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[240px] z-0 select-none overflow-hidden md:top-[42%]"
         >
-          {/* ROLE */}
-          <div className="relative z-30">
-            <AnimatePresence mode="wait" custom={direction}>
+          <div key={current.name} className="our-team-name-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0">
+                {[0, 1].map((repeat) => (
+                  <span
+                    key={repeat}
+                    className="shrink-0 whitespace-nowrap px-[3vw] font-avenir text-[76px] font-extrabold uppercase leading-none tracking-[-0.025em] text-[#acd2d3] md:text-[clamp(90px,10.5vw,170px)]"
+                  >
+                    {current.name}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Keep the foreground aligned with the site's content container at every zoom level. */}
+        <div className="relative md:mx-auto md:h-full md:w-full md:max-w-[1600px]">
+          <div className="relative z-20 mx-auto w-[86%] md:absolute md:left-[clamp(15px,3vw,50px)] md:top-[28%] md:w-auto md:max-w-[30%]">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={`role-${active}`}
-                custom={direction}
-                variants={roleVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{
-                  duration: 0.35,
-                  ease: "easeOut",
-                }}
-                className="
-                  font-nunito-sans-bold
-                  text-[22px]
-                  font-bold
-                  leading-[1.3]
-                  tracking-[0.04em]
-                  text-[#FEBC5A]
-                  sm:text-[26px]
-                  md:text-[30px]
-                  lg:text-[36px]
-                "
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="font-nunito-sans text-[18px] font-bold leading-[1.3] tracking-[0.04em] text-[#ffb449] md:text-[clamp(18px,2vw,32px)]"
               >
                 {current.role}
               </motion.p>
             </AnimatePresence>
           </div>
 
-          {/* IMAGE AND CARD AREA */}
-          <div className="relative mt-5 sm:mt-6 lg:mt-2">
-            {/* IMAGE STAGE */}
-            <div
-              className="
-                relative
-                h-[310px]
-                w-full
-                sm:h-[380px]
-                md:h-[450px]
-                lg:h-[480px]
-                xl:h-[520px]
-              "
-            >
-              {/* BACKGROUND MARQUEE */}
-              <div
-                aria-hidden="true"
-                className="
-                  pointer-events-none
-                  absolute
-                  left-1/2
-                  top-[45%]
-                  z-0
-                  w-screen
-                  -translate-x-1/2
-                  overflow-hidden
-                  select-none
-                  sm:top-[43%]
-                  md:top-[45%]
-                  lg:top-[30%]
-                "
-              >
-                <div className="our-team-marquee-track">
-                  {[0, 1].map((set) => (
-                    <div
-                      key={set}
-                      className="flex shrink-0"
-                    >
-                      {[0, 1, 2].map((item) => (
-                        <span
-                          key={`${set}-${item}`}
-                          className="
-                            shrink-0
-                            px-8
-                            font-bold
-                            uppercase
-                            leading-none
-                            tracking-tight
-                            text-[#d9eeee]
-                            text-[18vw]
-                            sm:text-[12vw]
-                            md:text-[10vw]
-                            lg:text-[7.5vw]
-                          "
-                        >
-                          {current.name}
-                        </span>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* DESKTOP BASELINE */}
-              <div
-                className="
-                  pointer-events-none
-                  absolute
-                  bottom-[70px]
-                  left-1/2
-                  z-10
-                  hidden
-                  h-px
-                  w-screen
-                  -translate-x-1/2
-                  bg-[#d8d8d8]
-                  lg:block
-                "
-              />
-
-              {/* DESKTOP SIDE AVATARS */}
-              <div
-                className="
-                  absolute
-                  bottom-[70px]
-                  left-0
-                  z-20
-                  hidden
-                  h-[125px]
-                  w-full
-                  lg:block
-                "
-              >
-                {/* LEFT */}
-                <div
-                  className="
-                    absolute
-                    left-0
-                    top-[55px]
-                    flex
-                    items-end
-                    gap-4
-                    xl:gap-8
-                  "
-                >
-                  <AnimatePresence
-                    mode="popLayout"
-                    custom={direction}
-                    initial={false}
-                  >
-                    {leftSide.map((person) => (
-                      <motion.div
-                        key={`left-${person.name}`}
-                        layout
-                        initial={{
-                          opacity: 0,
-                          scale: 0.9,
-                        }}
-                        animate={{
-                          opacity: 1,
-                          scale: 1,
-                        }}
-                        exit={{
-                          opacity: 0,
-                          scale: 0.9,
-                        }}
-                        transition={{
-                          duration: 0.35,
-                          ease: "easeOut",
-                        }}
-                      >
-                        <SideAvatar
-                          person={person}
-                          onClick={() =>
-                            select(experts.indexOf(person))
-                          }
-                        />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </div>
-
-                {/* RIGHT */}
-                <div
-                  className="
-                    absolute
-                    right-0
-                    top-[55px]
-                    flex
-                    items-end
-                    gap-4
-                    xl:gap-8
-                  "
-                >
-                  <AnimatePresence
-                    mode="popLayout"
-                    custom={direction}
-                    initial={false}
-                  >
-                    {rightSide.map((person) => (
-                      <motion.div
-                        key={`right-${person.name}`}
-                        layout
-                        initial={{
-                          opacity: 0,
-                          scale: 0.9,
-                        }}
-                        animate={{
-                          opacity: 1,
-                          scale: 1,
-                        }}
-                        exit={{
-                          opacity: 0,
-                          scale: 0.9,
-                        }}
-                        transition={{
-                          duration: 0.35,
-                          ease: "easeOut",
-                        }}
-                      >
-                        <SideAvatar
-                          person={person}
-                          onClick={() =>
-                            select(experts.indexOf(person))
-                          }
-                        />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              {/* MAIN CENTER IMAGE */}
-              <div
-                className="
-                  absolute
-                  inset-x-0
-                  bottom-0
-                  z-10
-                  mx-auto
-                  h-[300px]
-                  w-[250px]
-                  sm:h-[370px]
-                  sm:w-[310px]
-                  md:h-[440px]
-                  md:w-[370px]
-                  lg:bottom-[105px]
-                  lg:h-[390px]
-                  lg:w-[320px]
-                  xl:bottom-[110px]
-                  xl:h-[440px]
-                  xl:w-[370px]
-                "
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`large-${active}`}
-                    variants={largeImageVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      duration: 0.45,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="relative h-full w-full"
-                  >
-                    <Image
-                      src={current.largeImage}
-                      alt={`${current.name}, ${current.role}`}
-                      fill
-                      priority
-                      sizes="(max-width: 639px) 250px, (max-width: 767px) 310px, (max-width: 1023px) 370px, (max-width: 1279px) 320px, 370px"
-                      className="
-                        object-contain
-                        object-bottom
-                        grayscale
-                      "
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* EXPERT CARD */}
-            <div
-              className="
-                relative
-                z-30
-                mx-auto
-                -mt-3
-                w-full
-                max-w-[500px]
-                sm:-mt-8
-                md:-mt-12
-                lg:-mt-[150px]
-                xl:-mt-[165px]
-              "
-            >
-              <AnimatePresence
-                mode="wait"
+          {/* Main grayscale cutout. */}
+          <div className="relative z-10 mx-auto mt-5 h-[340px] w-[270px] md:absolute md:left-1/2 md:top-[14%] md:mt-0 md:h-[70%] md:w-[30%] md:-translate-x-1/2">
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <motion.div
+                key={`portrait-${active}`}
                 custom={direction}
+                variants={cardVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.25 }}
+                className="absolute inset-0"
               >
-                <motion.article
-                  key={`card-${active}`}
-                  custom={direction}
-                  variants={cardVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{
-                    duration: 0.4,
-                    ease: "easeOut",
-                  }}
-                  className="
-                    relative
-                    w-full
-                    rounded-xl
-                    border
-                    border-[#e6eeee]
-                    bg-white
-                    px-4
-                    pt-5
-                    pb-7
-                    shadow-[0_12px_40px_rgba(40,120,120,0.12)]
-                    sm:px-6
-                    sm:pt-6
-                    sm:pb-8
-                    md:px-8
-                  "
-                >
-                  {/* CARD HEADER */}
-                  <div className="flex items-center gap-3 sm:gap-5">
-                    {/* SMALL PROFILE IMAGE */}
-                    <div
-                      className="
-                        relative
-                        h-[85px]
-                        w-[85px]
-                        shrink-0
-                        overflow-hidden
-                        rounded-[15px]
-                        bg-[#eeeeee]
-                        sm:h-[120px]
-                        sm:w-[120px]
-                        md:h-[140px]
-                        md:w-[140px]
-                      "
-                    >
-                      <Image
-                        src={current.cardImage}
-                        alt={current.name}
-                        fill
-                        sizes="(max-width: 639px) 85px, (max-width: 767px) 120px, 140px"
-                        className="object-cover object-top"
-                      />
-                    </div>
+                <Image
+                  src={current.largeImage}
+                  alt={`${current.name}, ${current.role}`}
+                  fill
+                  preload
+                  sizes="(max-width: 767px) 270px, (min-width: 1600px) 480px, 30vw"
+                  className="object-contain object-top grayscale"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-                    {/* NAME, ROLE, SOCIAL */}
-                    <div className="min-w-0 flex-1">
-                      <h3
-                        className="
-                          font-avenir
-                          text-[18px]
-                          font-extrabold
-                          leading-tight
-                          text-black
-                          sm:text-[22px]
-                          md:text-[24px]
-                        "
-                      >
-                        {current.name}
-                      </h3>
+          {/* The baseline passes through the centers of the circular portraits. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[86.5%] z-0 hidden h-[2px] w-screen -translate-x-1/2 bg-[#d7d7d7] md:block"
+          />
+          <div className="absolute left-[clamp(15px,3vw,50px)] right-[clamp(15px,3vw,50px)] top-[86.5%] z-20 hidden -translate-y-1/2 items-center justify-between md:flex">
+            <div className="flex gap-[clamp(24px,4.8vw,78px)]">
+              {[-2, -1].map(renderAvatar)}
+            </div>
+            <div className="flex gap-[clamp(24px,4.8vw,78px)]">
+              {[1, 2].map(renderAvatar)}
+            </div>
+          </div>
 
-                      <p
-                        className="
-                          mt-1
-                          font-nunito-sans
-                          text-[12px]
-                          leading-[1.5]
-                          tracking-[0.04em]
-                          text-[#5C5C5C]
-                          sm:text-[14px]
-                          md:text-[16px]
-                        "
-                      >
-                        {current.role}
-                      </p>
-
-                      {current.socialLinks?.length ? (
-                        <div className="mt-3 flex items-center gap-4 text-gray-800 sm:mt-4">
-                          {current.socialLinks.map((social) => (
+          {/* Foreground profile card overlaps the large portrait. */}
+          <div className="relative z-30 mx-auto -mt-[104px] w-[86%] max-w-[380px] md:absolute md:left-1/2 md:top-[58.5%] md:mt-0 md:w-[25.5%] md:max-w-none md:-translate-x-1/2">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.article
+                key={`card-${active}`}
+                custom={direction}
+                variants={cardVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.25 }}
+                aria-live="polite"
+                className="relative rounded-[12px] bg-white px-5 pb-6 pt-4 shadow-[0_4px_24px_rgba(37,136,142,0.22)] md:rounded-[clamp(8px,1vw,16px)] md:px-[6.5%] md:pb-[6%] md:pt-[5%]"
+              >
+                <div className="flex items-start gap-3 md:gap-[clamp(6px,0.7vw,12px)]">
+                  <div className="relative -mt-8 h-[100px] w-[100px] shrink-0 overflow-hidden rounded-[10px] bg-[#eeeeee] md:-mt-[14%] md:h-[clamp(68px,7.6vw,122px)] md:w-[clamp(68px,7.6vw,122px)]">
+                    <Image
+                      src={current.cardImage}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767px) 100px, (min-width: 1605px) 122px, 7.6vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-avenir text-[17px] font-extrabold leading-tight text-black md:whitespace-nowrap md:text-[clamp(11px,1.25vw,20px)]">
+                      {current.name}
+                    </h2>
+                    <p className="mt-0.5 font-nunito-sans text-[11px] leading-[1.4] tracking-[0.04em] text-[#666] md:text-[clamp(8px,0.85vw,14px)]">
+                      {current.role}
+                    </p>
+                    <div className="mt-2 flex items-center gap-4 text-black md:mt-[0.5vw] md:gap-[1.2vw]">
+                      {(["Facebook", "Twitter", "Instagram"] as const).map(
+                        (platform) => {
+                          const icon = (
+                            <i
+                              className={`fa-brands ${platform === "Facebook" ? "fa-facebook-f" : platform === "Twitter" ? "fa-twitter" : "fa-instagram"}`}
+                            />
+                          );
+                          const social = current.socialLinks?.find(
+                            (link) => link.platform === platform,
+                          );
+                          return social ? (
                             <a
-                              key={social.platform}
+                              key={platform}
                               href={social.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${current.name} ${social.platform}`}
-                              className="text-[18px] transition-opacity hover:opacity-60 sm:text-[20px]"
+                              aria-label={`${current.name} on ${platform}`}
+                              className="text-[14px] hover:opacity-60 md:text-[clamp(10px,1.2vw,18px)]"
                             >
-                              <i className={`fa-brands ${social.platform === "Facebook" ? "fa-facebook-f" : social.platform === "Twitter" ? "fa-twitter" : "fa-instagram"}`} />
+                              {icon}
                             </a>
-                          ))}
-                        </div>
-                      ) : null}
+                          ) : (
+                            <span
+                              key={platform}
+                              aria-hidden="true"
+                              className="text-[14px] md:text-[clamp(10px,1.2vw,18px)]"
+                            >
+                              {icon}
+                            </span>
+                          );
+                        },
+                      )}
                     </div>
                   </div>
+                </div>
+                <p className="mt-4 font-nunito-sans text-[12px] leading-[1.5] tracking-[0.025em] text-[#2e262e] md:mt-[1.6vw] md:text-[clamp(9px,0.95vw,15px)] md:leading-[1.4]">
+                  {current.bio}
+                </p>
+              </motion.article>
+            </AnimatePresence>
 
-                  {/* BIO */}
-                  <p
-                    className="
-                      mt-5
-                      font-nunito-sans
-                      text-[13px]
-                      font-normal
-                      leading-[1.6]
-                      tracking-[0.02em]
-                      text-[#2E262E]
-                      sm:text-[15px]
-                      md:text-[16px]
-                      lg:text-[18px]
-                      lg:leading-[26px]
-                    "
-                  >
-                    {current.bio}
-                  </p>
-                </motion.article>
-              </AnimatePresence>
-
-              {/* SLIDER ARROWS */}
-              <div
-                className="
-                  absolute
-                  -bottom-4
-                  right-4
-                  z-40
-                  flex
-                  h-[32px]
-                  w-[126px]
-                  items-center
-                  justify-center
-                  rounded-lg
-                  bg-[#FEBC5A]
-                  shadow-lg
-                  sm:-bottom-5
-                  sm:right-8
-                  sm:h-[38px]
-                  sm:w-[150px]
-                  md:h-[40px]
-                "
+            <div className="absolute -bottom-[10px] right-[6.5%] z-40 flex h-[30px] w-[110px] items-center rounded-[5px] bg-[#ffbd58] shadow-[0_4px_12px_rgba(220,160,60,0.2)] md:h-[clamp(20px,2.2vw,36px)] md:w-[clamp(76px,8.5vw,136px)]">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Previous expert"
+                className="flex h-full flex-1 items-center justify-center text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-[#024948]"
               >
-                <button
-                  type="button"
-                  onClick={() => go(-1)}
-                  aria-label="Previous expert"
-                  className="
-                    flex
-                    h-full
-                    flex-1
-                    items-center
-                    justify-center
-                    text-white
-                    transition-opacity
-                    hover:opacity-70
-                  "
+                <svg
+                  viewBox="0 0 32 20"
+                  aria-hidden="true"
+                  className="h-[65%] w-[70%]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
                 >
-                  <i className="fa-solid fa-arrow-left text-[20px] sm:text-[24px] md:text-[28px] lg:text-[30px]" />
-                </button>
-
-                <span className="h-[24px] w-[2px] bg-[#FF9800]" />
-
-                <button
-                  type="button"
-                  onClick={() => go(1)}
-                  aria-label="Next expert"
-                  className="
-                    flex
-                    h-full
-                    flex-1
-                    items-center
-                    justify-center
-                    text-white
-                    transition-opacity
-                    hover:opacity-70
-                  "
+                  <path d="M30 10H3m8-8-8 8 8 8" />
+                </svg>
+              </button>
+              <span aria-hidden="true" className="h-[55%] w-px bg-[#e59728]" />
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Next expert"
+                className="flex h-full flex-1 items-center justify-center text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-[#024948]"
+              >
+                <svg
+                  viewBox="0 0 32 20"
+                  aria-hidden="true"
+                  className="h-[65%] w-[70%]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
                 >
-                  <i className="fa-solid fa-arrow-right text-[20px] sm:text-[24px] md:text-[28px] lg:text-[30px]" />
-                </button>
-              </div>
+                  <path d="M2 10h27m-8-8 8 8-8 8" />
+                </svg>
+              </button>
             </div>
+          </div>
+
+          <div className="relative z-20 mx-auto mt-10 flex w-[86%] flex-wrap justify-center gap-4 md:hidden">
+            {[-2, -1, 1, 2].map(renderAvatar)}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/* SIDE AVATAR — DESKTOP ONLY */
-
-function SideAvatar({
-  person,
-  onClick,
-}: {
-  person: Expert;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={`Show ${person.name}`}
-      className="
-        group
-        relative
-        block
-        h-[90px]
-        w-[90px]
-        shrink-0
-        overflow-hidden
-        rounded-full
-        bg-[#e7e9e9]
-        transition-transform
-        duration-300
-        hover:scale-105
-        xl:h-[115px]
-        xl:w-[115px]
-      "
-    >
-      <Image
-        src={person.avatarImage}
-        alt={person.name}
-        fill
-        sizes="(max-width: 1279px) 90px, 115px"
-        className="
-          object-cover
-          object-top
-          grayscale
-          transition-all
-          duration-300
-          group-hover:grayscale-0
-        "
-      />
-    </button>
   );
 }

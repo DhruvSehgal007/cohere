@@ -226,14 +226,14 @@ export default function EventsDashboard({
     );
   }
   return (
-    <div className="p-6 md:p-8 text-[#0d1e1e]">
+    <div className="p-4 sm:p-6 xl:p-8 text-[#0d1e1e]">
       {addedTitle && (
         <EventAddedDialog
           title={addedTitle}
           onDone={() => router.push("/dashboard/events")}
         />
       )}
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-3xl font-bold">
             {isAdd ? "Add Event" : "All Events"}
@@ -246,7 +246,7 @@ export default function EventsDashboard({
         </div>
         {!isAdd && (
           <Link
-            className="rounded-lg bg-[#439897] px-5 py-3 text-white"
+            className="shrink-0 rounded-lg bg-[#439897] px-5 py-3 text-center text-white"
             href="/dashboard/events/add"
           >
             Add Event
@@ -280,7 +280,7 @@ export default function EventsDashboard({
         </button>
       )}
       {!isAdd && settings && !form && (
-        <details className="mb-6 rounded-xl border border-[#439897]/20 bg-white p-6">
+        <details className="mb-6 rounded-xl border border-[#439897]/20 bg-white p-4 sm:p-6">
           <summary className="cursor-pointer font-bold">
             Events page banner and headings
           </summary>
@@ -353,7 +353,7 @@ export default function EventsDashboard({
       )}
       {!loading && settings && form && (
         <form
-          className="mb-8 rounded-xl border border-[#439897]/20 bg-white p-6"
+          className="mb-8 rounded-xl border border-[#439897]/20 bg-white p-4 sm:p-6"
           onSubmit={(e) => {
             e.preventDefault();
             if (!normalizeEventContent(form.content)) {
@@ -542,7 +542,7 @@ export default function EventsDashboard({
                 {error}
               </p>
             )}
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4">
               <button
                 disabled={uploads > 0 || saving || !!addedTitle}
                 className="rounded-lg bg-[#439897] px-5 py-3 text-white disabled:cursor-not-allowed disabled:opacity-50"
@@ -577,7 +577,7 @@ export default function EventsDashboard({
           {events.map((event) => (
             <div
               key={event.id}
-              className="flex flex-wrap items-center gap-5 rounded-xl border border-[#439897]/20 bg-white p-5"
+              className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 rounded-xl border border-[#439897]/20 bg-white p-5"
             >
               <Image
                 unoptimized
@@ -587,7 +587,7 @@ export default function EventsDashboard({
                 alt=""
                 className="h-20 w-32 rounded-lg object-cover"
               />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 w-full sm:w-auto sm:flex-1">
                 <h2 className="font-bold">{event.title}</h2>
                 <p className="text-sm text-gray-500">Order {event.order}</p>
                 <p className="text-sm text-gray-500">
@@ -613,12 +613,12 @@ export default function EventsDashboard({
                   View event
                 </Link>
               </div>
-              <button disabled={saving} onClick={() => start(event)}>
+              <button className="min-h-11 px-3" disabled={saving} onClick={() => start(event)}>
                 Edit
               </button>
               <button
                 disabled={saving}
-                className="text-red-600"
+                className="min-h-11 px-3 text-red-600"
                 onClick={() => {
                   if (
                     window.confirm(

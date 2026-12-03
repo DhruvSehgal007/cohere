@@ -107,7 +107,7 @@ export default function Journey() {
                 sm:text-[36px]
                 md:text-[40px]
               "
-            >
+              >
               From a Vision for Safer Workplaces to a Leading Compliance Practice
             </h2>
           </div>

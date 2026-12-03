@@ -8,9 +8,7 @@ import { connectDB } from "../modules/db";
 export async function getFAQs() {
   await connectDB();
 
-  const faqs = await FAQ.find()
-    .sort({ order: 1, createdAt: 1 })
-    .lean();
+  const faqs = await FAQ.find().sort({ order: 1, createdAt: 1 }).lean();
 
   return faqs;
 }
@@ -32,10 +30,7 @@ export async function createFAQ(data: {
   const totalFAQs = await FAQ.countDocuments();
 
   // Don't allow an order bigger than the next available position
-  const newOrder = Math.min(
-    requestedOrder,
-    totalFAQs + 1
-  );
+  const newOrder = Math.min(requestedOrder, totalFAQs + 1);
 
   // Shift existing FAQs down
   await FAQ.updateMany(
@@ -48,7 +43,7 @@ export async function createFAQ(data: {
       $inc: {
         order: 1,
       },
-    }
+    },
   );
 
   // Create new FAQ
@@ -71,7 +66,7 @@ export async function updateFAQ(
     question: string;
     answer: string;
     order: number;
-  }
+  },
 ) {
   await connectDB();
 
@@ -88,10 +83,7 @@ export async function updateFAQ(
   const totalFAQs = await FAQ.countDocuments();
 
   // Keep order between 1 and total FAQs
-  const newOrder = Math.min(
-    Math.max(1, data.order),
-    totalFAQs
-  );
+  const newOrder = Math.min(Math.max(1, data.order), totalFAQs);
 
   // ===============================
   // ORDER DID NOT CHANGE
@@ -126,7 +118,7 @@ export async function updateFAQ(
         $inc: {
           order: -1,
         },
-      }
+      },
     );
   }
 
@@ -150,7 +142,7 @@ export async function updateFAQ(
         $inc: {
           order: 1,
         },
-      }
+      },
     );
   }
 
@@ -201,7 +193,7 @@ export async function deleteFAQ(id: string) {
       $inc: {
         order: -1,
       },
-    }
+    },
   );
 
   return faq;
