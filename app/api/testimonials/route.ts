@@ -1,25 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
-import TestimonialSection from "@/utils/models/TestimonialSection";
+import Testimonial from "@/utils/models/Testimonial";
 import { verifyToken } from "@/utils/modules/auth";
 import { connectDB } from "@/utils/modules/db";
-import { defaultRating, defaultTestimonials, starRatings, testimonialLimits } from "@/utils/testimonialDefaults";
+import { defaultRating, starRatings, testimonialLimits } from "@/utils/testimonialDefaults";
 
-const homepage = { _id: "homepage" };
-
-async function initialize() {
-  await connectDB();
-  return TestimonialSection.findOneAndUpdate(
-    homepage,
-    { $setOnInsert: { testimonials: defaultTestimonials } },
-    { upsert: true, returnDocument: "after" }
-  );
+async function listTestimonials() {
+  const testimonials = await Testimonial.find().sort({ createdAt: 1, _id: 1 }).lean();
+  return NextResponse.json({ testimonials });
 }
 
 export async function GET() {
   try {
-    const section = await initialize();
-    return NextResponse.json({ testimonials: section.testimonials });
+    await connectDB();
+    return await listTestimonials();
   } catch (error) {
     console.error("Load testimonials:", error);
     return NextResponse.json({ message: "Unable to load testimonials." }, { status: 500 });
@@ -49,37 +43,36 @@ async function mutate(request: NextRequest) {
     role: typeof role === "string" ? role.trim() : "",
     quote: typeof quote === "string" ? quote.trim() : "",
   };
-  if (method !== "DELETE" && Object.entries(fields).some(([key, value]) =>
-    !value || value.length > testimonialLimits[key as keyof typeof fields]
+  if (method !== "DELETE" && (
+    !fields.name || !fields.quote ||
+    fields.name.length > testimonialLimits.name ||
+    fields.role.length > testimonialLimits.role ||
+    fields.quote.length > testimonialLimits.quote
   )) {
-    return NextResponse.json({ message: "Enter a client name, role and quote within the character limits." }, { status: 400 });
+    return NextResponse.json({ message: "Enter a client name and quote, and keep all fields within their character limits." }, { status: 400 });
   }
   if (method !== "DELETE" && rating !== undefined && !starRatings.some((stars) => stars === rating)) {
     return NextResponse.json({ message: "Choose a rating from 1 to 5 stars." }, { status: 400 });
   }
 
   try {
-    await initialize();
-    const filter = method === "POST" ? homepage : { ...homepage, "testimonials._id": id };
-    const update = method === "POST"
-      ? { $push: { testimonials: { ...fields, rating: rating ?? defaultRating } } }
-      : method === "DELETE"
-        ? { $pull: { testimonials: { _id: id } } }
-        : { $set: {
-            "testimonials.$.name": fields.name,
-            "testimonials.$.role": fields.role,
-            "testimonials.$.quote": fields.quote,
-            ...(rating === undefined ? {} : { "testimonials.$.rating": rating }),
-          } };
-    const section = await TestimonialSection.findOneAndUpdate(filter, update, {
-      returnDocument: "after",
-      runValidators: true,
-    });
-
-    if (!section) {
-      return NextResponse.json({ message: "Testimonial not found." }, { status: 404 });
+    await connectDB();
+    if (method === "POST") {
+      await Testimonial.create({ ...fields, rating: rating ?? defaultRating });
+    } else {
+      const result = method === "DELETE"
+        ? await Testimonial.deleteOne({ _id: id })
+        : await Testimonial.updateOne(
+          { _id: id },
+          { $set: { ...fields, ...(rating === undefined ? {} : { rating }) } },
+          { runValidators: true }
+        );
+      const found = "deletedCount" in result ? result.deletedCount : result.matchedCount;
+      if (!found) {
+        return NextResponse.json({ message: "Testimonial not found." }, { status: 404 });
+      }
     }
-    return NextResponse.json({ testimonials: section.testimonials });
+    return await listTestimonials();
   } catch (error) {
     console.error("Save testimonials:", error);
     return NextResponse.json({ message: "Unable to update testimonials. Please try again." }, { status: 500 });

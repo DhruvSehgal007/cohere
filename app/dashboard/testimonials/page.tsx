@@ -42,7 +42,7 @@ export default function TestimonialsPage() {
   }
 
   function edit(testimonial: Testimonial) {
-    const { _id, name, role, quote, rating = defaultRating } = testimonial;
+    const { _id, name, role = "", quote, rating = defaultRating } = testimonial;
     setEditingId(_id);
     setForm({ name, role, quote, rating });
     setError("");
@@ -100,8 +100,8 @@ export default function TestimonialsPage() {
               onChange={(event) => setForm({ ...form, name: event.target.value })} className={inputClass} />
           </label>
           <label>
-            Role or title
-            <input required maxLength={testimonialLimits.role} value={form.role}
+            Role or title (optional)
+            <input maxLength={testimonialLimits.role} value={form.role}
               onChange={(event) => setForm({ ...form, role: event.target.value })} className={inputClass} />
           </label>
           <label>
