@@ -15,6 +15,7 @@ import {
   RotateCw,
 } from "lucide-react";
 import { FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import ExpertisePostForm from "./ExpertisePostForm";
 
 type SocialPost = {
   _id: string;
@@ -338,13 +339,16 @@ export default function SocialFeedDashboardPage() {
       }
 
       const d = previewData.data;
+      if (typeof d.likes !== "number") {
+        throw new Error("The platform didn’t publish a like count. Your saved count is unchanged.");
+      }
 
       const updateRes = await fetch("/api/social-feed", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           _id: post._id,
-          likes: d.likes ?? post.likes,
+          likes: d.likes,
           title: d.title || post.title,
           username: d.username || post.username,
           avatar: d.avatar || post.avatar,
@@ -355,7 +359,7 @@ export default function SocialFeedDashboardPage() {
 
       const updateData = await updateRes.json();
       if (updateData.success) {
-        setSuccess(`Synced post data (Likes: ${d.likes ?? post.likes}, Author: ${d.title || post.title})!`);
+        setSuccess(`Synced post data (Likes: ${d.likes}, Author: ${d.title || post.title})!`);
         await fetchPosts();
       } else {
         throw new Error(updateData.message || "Failed to update post.");
@@ -483,6 +487,8 @@ export default function SocialFeedDashboardPage() {
           <span>Add New Post</span>
         </button>
       </div>
+
+      <ExpertisePostForm />
 
       {/* Notifications */}
       {error && (

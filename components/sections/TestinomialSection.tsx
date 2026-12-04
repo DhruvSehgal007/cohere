@@ -8,13 +8,13 @@ import Lefticon from "@/assets/images/homepage/Left-icon.svg";
 import whitequote from "@/assets/images/homepage/white-quote.svg";
 import blackquote from "@/assets/images/homepage/black-quote.svg";
 
-import { defaultRating, defaultTestimonials, starRatings, type TestimonialFields } from "@/utils/testimonialDefaults";
+import { defaultRating, starRatings, type TestimonialFields } from "@/utils/testimonialDefaults";
 
 const GAP = 24;
 const REPEATS = 9;
 
 export default function TestimonialsSection() {
-  const [testimonials, setTestimonials] = useState(defaultTestimonials);
+  const [testimonials, setTestimonials] = useState<TestimonialFields[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -25,8 +25,8 @@ export default function TestimonialsSection() {
           if (!controller.signal.aborted) setTestimonials(data.testimonials);
         }
       })
-      .catch(() => {
-        // Keep the original testimonials available when the API is unreachable.
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) console.error("Unable to load testimonials:", error);
       });
     return () => controller.abort();
   }, []);

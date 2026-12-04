@@ -21,7 +21,9 @@ export default function AboutcohereBanner() {
 
           {/* Description */}
           <p className="font-nunito-sans font-normal text-[#6B6B6B] text-[16px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.35] mt-6 mb-6 sm:mt-10 sm:mb-10 max-w-[664px]">
-            Cohere Consultants supports organisations across India through workplace compliance, Internal Committee advisory, investigations, learning programmes, practical resources, and trauma-informed guidance. Our work is centred on helping organisations build workplaces where respect, accountability, and compliance go hand in hand.
+            Cohere is a specialist Indian workplace law practice. Our lawyers serve as External Members, conduct investigations, advise employers and train the people who put workplace policies into effect. HR professionals, counsellors, social workers and healthcare professionals bring additional perspectives to that work.
+Our experience across India includes 5,50,000+ people trained and 10,000+ cases handled.
+
           </p>
 
           {/* Button */}
@@ -44,9 +46,7 @@ export default function AboutcohereBanner() {
     Explore Our Services
   </Link>
 </div>
-
-
-        </div>
+ </div>
       </div>
     </section>
   );

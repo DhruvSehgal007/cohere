@@ -1,37 +1,16 @@
-
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
+import ClientLinkedInCard from "@/components/common/ClientLinkedInCard";
 import NewsletterForm from "@/components/common/NewsletterForm";
 
-import LinkedinImage from "@/assets/images/homepage/linkdin-post.png";
-import CohereLogo from "@/assets/images/homepage/cohere-linkdin-logo.png";
-import LinkedinIcon from "@/assets/images/homepage/linkdinicon.svg";
-import Likeicon from "@/assets/images/homepage/Like-icon.svg";
-import arrowsocial from "@/assets/images/homepage/arrow-social.svg";
+import blogImage from "@/assets/images/Blogs/InnerBlog/bloginner.jpg";
+import { featuredArticles } from "@/components/sections/BlogSections/featuredArticles";
 
+const cardClass = "flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#ECECEC] bg-white shadow-sm";
+const cardContentClass = "p-4 md:p-7";
+export default function ExpertiesSection() {
+  const latestBlog = featuredArticles[0];
 
-const posts = [
-  {
-    id: 1,
-    title: "Cohere Compliance",
-    username: "@coherecompliance",
-    text: "Building safer, more inclusive workplaces starts with awareness and action. Here's to a culture of respect and accountability.",
-    likes: 550,
-    image: LinkedinImage,
-  },
-  {
-    id: 2,
-    title: "Cohere Compliance",
-    username: "@coherecompliance",
-    text: "Building safer, more inclusive workplaces starts with awareness and action. Here's to a culture of respect and accountability.",
-    likes: 550,
-    image: LinkedinImage,
-  },
-];
-
-export default function SocialFeedSection() {
   return (
     <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
       <div className="container-custom mb-10 px-4 sm:px-6">
@@ -51,7 +30,7 @@ export default function SocialFeedSection() {
             md:text-[40px]
           "
         >
-          Her from our Experties
+          Hear from our Experts
         </h2>
 
         {/* RESPONSIVE GRID */}
@@ -60,232 +39,28 @@ export default function SocialFeedSection() {
             grid
             grid-cols-1
             gap-8
-            items-start
+            items-stretch
             sm:grid-cols-2
             xl:grid-cols-3
           "
         >
 
-          {/* LINKEDIN CARDS */}
-          {posts.map((post) => (
-            <div
-              key={post.id}
-              className="
-                flex
-                h-fit
-                min-w-0
-                flex-col
-                overflow-hidden
-                rounded-[24px]
-                border
-                border-[#ECECEC]
-                bg-white
-                shadow-sm
-              "
-            >
+          <ClientLinkedInCard />
 
-              {/* HEADER */}
-              <div
-                className="
-                  pr-[16px]
-                  pt-[16px]
-                  pb-[10px]
-                  pl-[16px]
-                  md:pr-[28px]
-                  md:pt-[28px]
-                  md:pb-[12px]
-                  md:pl-[28px]
-                "
-              >
-                <div className="flex items-center justify-between">
-
-                  <div className="flex min-w-0 items-center gap-1 sm:gap-2 md:gap-3 lg:gap-4">
-
-                    {/* LOGO */}
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#E5E5E5]">
-                      <Image
-                        src={CohereLogo}
-                        alt="Cohere Compliance"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-
-                    {/* NAME */}
-                    <div className="min-w-0">
-                      <h4
-                        className="
-                          font-nunito-sans
-                          font-bold
-                          text-[16px]
-                          sm:text-[16px]
-                          md:text-[18px]
-                          lg:text-[20px]
-                          leading-none
-                          text-[#2E262E]
-                        "
-                      >
-                        {post.title}
-                      </h4>
-
-                      <p
-                        className="
-                          mt-1
-                          font-nunito-sans
-                          text-[14px]
-                          sm:text-[14px]
-                          md:text-[16px]
-                          lg:text-[16px]
-                          font-normal
-                          text-[#777777]
-                        "
-                      >
-                        {post.username}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* LINKEDIN ICON */}
-                  <Image
-                    src={LinkedinIcon}
-                    alt="LinkedIn"
-                    className="
-                      h-5
-                      w-5
-                      shrink-0
-                      object-contain
-                      sm:h-7
-                      sm:w-7
-                      md:h-8
-                      md:w-8
-                      lg:h-8
-                      lg:w-8
-                    "
-                  />
-                </div>
-
-                {/* POST TEXT */}
-                <p
-                  className="
-                    mt-4
-                    font-nunito-sans
-                    text-[16px]
-                    sm:text-[16px]
-                    md:text-[18px]
-                    lg:text-[18px]
-                    font-normal
-                    leading-[24px]
-                    sm:leading-[28px]
-                    md:leading-[32px]
-                    text-[#2E262E]
-                  "
-                >
-                  {post.text}
-                </p>
-
-                {/* READ MORE */}
-                <Link
-                  href="/blog"
-                  className="
-                    mt-5
-                    inline-block
-                    font-nunito-sans
-                    text-[16px]
-                    md:text-[18px]
-                    font-normal
-                    text-[#666666]
-                    transition-colors
-                    hover:text-[#024948]
-                  "
-                >
-                  Read more
-                </Link>
-              </div>
-
-              {/* POST IMAGE */}
-              <Image
-                src={post.image}
-                alt=""
-                className="
-                  aspect-[16/10]
-                  w-full
-                  shrink-0
-                  object-cover
-                "
-              />
-
-              {/* FOOTER */}
-              <div
-                className="
-                  flex
-                  items-center
-                  justify-between
-                  border-t
-                  border-[#F2F2F2]
-                  px-6
-                  py-4
-                "
-              >
-
-                {/* LIKES */}
-                <div className="flex items-center gap-2 text-[#3A3A3A]">
-                  <Image
-                    src={Likeicon}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="h-5 w-5 shrink-0 object-contain"
-                  />
-
-                  <span
-                    className="
-                      font-nunito-sans
-                      text-[16px]
-                      sm:text-[16px]
-                      md:text-[18px]
-                      lg:text-[20px]
-                      font-normal
-                    "
-                  >
-                    {post.likes}
-                  </span>
-                </div>
-
-                {/* SHARE */}
-                <button
-                  type="button"
-                  className="
-                    flex
-                    items-center
-                    gap-2
-                    font-nunito-sans
-                    text-[16px]
-                    sm:text-[16px]
-                    md:text-[18px]
-                    lg:text-[20px]
-                    font-normal
-                    text-[#3A3A3A]
-                    transition-colors
-                    hover:text-[#024948]
-                  "
-                >
-                  <Image
-                    src={arrowsocial}
-                    alt=""
-                    width={26}
-                    height={26}
-                    className="h-[26px] w-[26px] shrink-0 object-contain"
-                  />
-                  Share
-                </button>
-              </div>
+          <Link href={latestBlog.link} className={`${cardClass} group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#439897]`}>
+            <div className={cardContentClass}>
+              <p className="mb-2 font-nunito-sans text-sm font-bold text-[#439897]">Latest blog</p>
+              <h3 className="font-nunito-sans text-xl font-bold text-[#2E262E]">{latestBlog.title}</h3>
+              <p className="mt-4 font-nunito-sans text-base leading-relaxed text-[#2E262E] md:text-lg">{latestBlog.description}</p>
+              <span className="mt-5 inline-block font-nunito-sans text-[#666666] group-hover:text-[#024948] group-hover:underline">Read article</span>
             </div>
-          ))}
+            <Image src={blogImage} alt="" className="mt-0 aspect-[16/10] w-full shrink-0 object-cover" />
+          </Link>
 
           {/* NEWSLETTER CARD */}
           <div
             className="
               flex
-              h-fit
               min-w-0
               flex-col
               rounded-[24px]
@@ -351,7 +126,7 @@ export default function SocialFeedSection() {
 
             {/* BOTTOM TEXT */}
             <p
-              className="ExpertiesSection.tsx
+              className="
                 font-nunito-sans
                 text-[16px]
                 sm:text-[16px]

@@ -61,6 +61,14 @@ function extractMeta(html: string, name: string): string {
   return m ? cleanHtmlText(m[1]) : "";
 }
 
+function extractLinkedInReactions(html: string): number | undefined {
+  const match = html.match(/data-test-id=["']social-actions__reaction-count["'][^>]*>([\s\S]*?)<\/span>/i);
+  if (!match) return undefined;
+
+  const count = cleanHtmlText(match[1]).replace(/,/g, "");
+  return /^\d+$/.test(count) ? Number(count) : undefined;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { url } = await request.json();
@@ -80,7 +88,7 @@ export async function POST(request: NextRequest) {
     let avatar = "";
     let description = "";
     let imageUrl = "";
-    let likes = 0;
+    let likes: number | undefined;
     let postDate = "";
 
     // ==========================================
@@ -177,7 +185,7 @@ export async function POST(request: NextRequest) {
             /* --- PREVIOUS CODE (Basic Instagram metadata matching before emoji/handle parsing) ---
             if (ogDesc) {
               const likeMatch = ogDesc.match(/([\d,]+)\s+likes/i);
-              if (likeMatch && likes === 0) {
+              if (likeMatch && likes === undefined) {
                 const parsed = parseInt(likeMatch[1].replace(/,/g, ""), 10);
                 if (!isNaN(parsed)) likes = parsed;
               }
@@ -227,7 +235,7 @@ export async function POST(request: NextRequest) {
             // Pattern: "43 likes, 10 comments - sehgldhruv on May 3, 2026: "Akhiyaan Udeek Diyaan....""
             if (decodedDesc) {
               const likeMatch = decodedDesc.match(/([\d,]+)\s+likes/i);
-              if (likeMatch && (likes === 0 || !likes)) {
+              if (likeMatch && likes === undefined) {
                 const parsed = parseInt(likeMatch[1].replace(/,/g, ""), 10);
                 if (!isNaN(parsed)) likes = parsed;
               }
@@ -350,15 +358,7 @@ export async function POST(request: NextRequest) {
           }
 
           // Extract real-time reactions / likes
-          const reactionMatch = embedHtml.match(
-            /data-test-id=["']social-actions__reaction-count["'][^>]*>([\s\S]*?)<\/span>/i
-          );
-          if (reactionMatch && reactionMatch[1]) {
-            const parsed = parseInt(reactionMatch[1].replace(/,/g, "").trim(), 10);
-            if (!isNaN(parsed)) {
-              likes = parsed;
-            }
-          }
+          likes = extractLinkedInReactions(embedHtml);
 
           // Extract text from embed if available
           const commentaryMatch = embedHtml.match(
@@ -380,7 +380,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Method 2: Fetch HTML directly pretending to be social crawler for open-graph data
-    if (!description || !imageUrl) {
+    if (!description || !imageUrl || (!isInstagram && likes === undefined)) {
       try {
         const response = await fetch(url, {
           headers: {
@@ -394,6 +394,9 @@ export async function POST(request: NextRequest) {
 
         if (response.ok) {
           const html = await response.text();
+          if (!isInstagram && likes === undefined) {
+            likes = extractLinkedInReactions(html);
+          }
           if (!title) title = extractMeta(html, "title");
           if (!description) description = extractMeta(html, "description");
           if (!imageUrl) imageUrl = extractMeta(html, "image");
@@ -522,7 +525,7 @@ export async function POST(request: NextRequest) {
         image: imageUrl || "",
         postUrl: url,
         date: formattedDate,
-        fetched: Boolean(description || imageUrl || likes > 0 || avatar),
+        fetched: Boolean(description || imageUrl || likes !== undefined || avatar),
       },
     });
   } catch (error: unknown) {
