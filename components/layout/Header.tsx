@@ -597,7 +597,7 @@ export default function Header() {
               {/* ================= CONTACT ================= */}
 
               <Link
-                href="/#contact"
+                href="/contact-us"
                 onClick={closeDropdown}
                 className="
                   shrink-0
@@ -920,7 +920,7 @@ export default function Header() {
           {/* ================= CONTACT ================= */}
 
           <Link
-            href="/#contact"
+            href="/contact-us"
             onClick={() => {
               setIsOpen(false);
               closeDropdown();

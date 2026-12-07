@@ -1,11 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import upcomingProgramme from "@/assets/images/Calender/upcomingprogramme.png";
 import upcomingProgrammeTablet from "@/assets/images/Calender/upcomingprogramme-tablets.png";
 import locationicon from "@/assets/images/Calender/location-icon.svg";
+import { formatProgrammeDate, type Programme } from "@/utils/programmes";
 
-export default function Upcomingprogram() {
+export default function Upcomingprogram({ programme, unavailable }: { programme?: Programme; unavailable: boolean }) {
+  const audience = programme?.audience.split(",").map((item) => item.trim()).filter(Boolean) ?? [];
   return (
     <section id="training-workshops" className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
 
@@ -76,6 +76,7 @@ export default function Upcomingprogram() {
           UPCOMING PROGRAMME CARD
       ========================= */}
    <div className="container-custom px-4 sm:px-6">
+    {programme ? (
   <div
     className="
       grid
@@ -127,7 +128,7 @@ export default function Upcomingprogram() {
           text-white
         "
       >
-        POSH+ MASTERCLASS
+        {programme.title}
       </span>
 
       {/* DATE */}
@@ -143,11 +144,11 @@ export default function Upcomingprogram() {
           md:text-[40px]
         "
       >
-        5 DECEMBER 2024
+        <time dateTime={programme.date} className="uppercase">{formatProgrammeDate(programme.date)}</time>
       </h3>
 
       {/* LOCATION */}
-      <div className="mt-3 flex items-center gap-1">
+      {(programme.location || programme.format) && <div className="mt-3 flex items-center gap-1">
   <Image
     src={locationicon}
     alt="Location"
@@ -165,12 +166,12 @@ export default function Upcomingprogram() {
       text-white
     "
   >
-    GURUGRAM
+    {[programme.location, programme.format].filter(Boolean).join(" · ")}
   </span>
-</div>
+</div>}
 
       {/* DESCRIPTION */}
-      <p
+      {programme.description && <p
         className="
           mt-6
           w-full
@@ -179,6 +180,7 @@ export default function Upcomingprogram() {
           text-[16px]
           leading-[1.55]
           tracking-[0.02em]
+          whitespace-pre-line
           text-[#004140]
 
           sm:text-[16px]
@@ -186,14 +188,12 @@ export default function Upcomingprogram() {
           sm:text-[18px]
         "
       >
-        An interactive learning experience focused on workplace sexual
-        harassment, practical case discussions, and better understanding
-        of PoSH responsibilities.
-      </p>
+        {programme.description}
+      </p>}
 
       {/* AUDIENCE */}
       
-<ul
+{audience.length > 0 && <ul
   className="
     mt-5
     flex
@@ -214,24 +214,17 @@ export default function Upcomingprogram() {
     min-[1201px]:text-[16px]
   "
 >
-  <li className="list-none">
-    For: HR Professionals
-  </li>
-
-  <li className="list-none before:mr-2 before:content-['•'] sm:before:content-none">
-    <span className="hidden sm:inline">• </span>
-    IC Members
-  </li>
-
-  <li className="list-none before:mr-2 before:content-['•'] sm:before:content-none">
-    <span className="hidden sm:inline">• </span>
-    Workplace Leaders
-  </li>
-</ul>
+  <li className="list-none">For: {audience[0]}</li>
+  {audience.slice(1).map((item, index) => (
+    <li key={`${item}-${index}`} className="list-none before:mr-2 before:content-['•'] sm:before:content-none">
+      <span className="hidden sm:inline">• </span>{item}
+    </li>
+  ))}
+</ul>}
 
 
       {/* BUTTON */}
-      <button type="button" className="inline-flex items-center justify-center text-center
+      {programme.bookingUrl && <a href={programme.bookingUrl} className="inline-flex items-center justify-center text-center
           mt-7
           w-fit
           rounded-[6px]
@@ -251,7 +244,7 @@ export default function Upcomingprogram() {
         "
       >
         Book Your Seat →
-      </button>
+      </a>}
     </div>
 
     {/* ================= RIGHT IMAGE ================= */}
@@ -289,6 +282,11 @@ export default function Upcomingprogram() {
   </div>
 </div>
   </div>
+  ) : (
+    <p className="font-nunito-sans text-[#5B5B5B]">
+      {unavailable ? "Upcoming programmes are temporarily unavailable." : "No upcoming programmes are scheduled."}
+    </p>
+  )}
 </div>
 
     </section>

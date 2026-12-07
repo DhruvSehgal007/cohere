@@ -7,6 +7,7 @@ import bannerImage from "@/assets/images/homepage/side-images.png";
 import sliderBackground from "@/assets/images/homepage/slider-background.png";
 import Lefticon from "@/assets/images/homepage/Left-icon.svg";
 import Righticon from "@/assets/images/homepage/Right-icon.svg";
+import Link from "next/link";
 
 const staticContent = {
   line1: "Understand",
@@ -200,15 +201,30 @@ export default function HomeBanner() {
             {active.description}
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <button type="button" className="inline-flex items-center justify-center text-center bg-[#439897] hover:bg-[#357b7a] transition-colors text-[#FFFFFF] font-avenir font-[800] text-[16px] w-full sm:w-auto px-6 py-3 rounded-lg">
-              Talk to an expert 
-            </button>
+          <div className="group mt-8 flex flex-col sm:flex-row gap-4">
+  <Link
+    href="/calender"
+    className="inline-flex items-center justify-center text-center
+    border border-[#FEBC5A] bg-[#FEBC5A] text-[#2E262E]
+    group-has-[.secondary-btn:hover]:bg-white
+    group-has-[.secondary-btn:hover]:border-[#1B3D3C]
+    transition-all duration-300 font-avenir font-[800]
+    text-[16px] w-full sm:w-auto px-6 py-3 rounded-lg"
+  >
+    Schedule a Consultation
+  </Link>
 
-            <button type="button" className="inline-flex items-center justify-center text-center border border-[#1B3D3C] bg-[#FFFFFF] hover:bg-[#357b7a] hover:text-white transition-colors font-avenir font-[800] text-[16px] w-full sm:w-auto px-6 py-3 rounded-lg">
-              Explore our services
-            </button>
-          </div>
+  <Link
+    href="/our-products"
+    className="secondary-btn inline-flex items-center justify-center text-center
+    border border-[#1B3D3C] bg-white text-[#2E262E]
+    hover:bg-[#FEBC5A] hover:border-[#FEBC5A]
+    transition-all duration-300 font-avenir font-[800]
+    text-[16px] w-full sm:w-auto px-6 py-3 rounded-lg"
+  >
+    Explore Cohere Resolve
+  </Link>
+</div>
         </div>
 
         {/* RIGHT: main image */}

@@ -21,7 +21,7 @@ const quickLinks = [
   { label: "Resources", href: "/resources" },
   { label: "Blogs", href: "/blog" },
   { label: "Events", href: "/events" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 const serviceLinks = [

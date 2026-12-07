@@ -15,13 +15,19 @@ export default function Banner() {
           </div>
 
           {/* Heading */}
-          <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[380px] md:max-w-[720px]">
+          {/* <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[380px] md:max-w-[720px]">
             Workplace Advisory That Supports Compliance & People
+          </h1> */}
+          <h1 className="capitalize font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[380px] md:max-w-[720px]">
+            Investigations, dispute resolution and workplace conflict
           </h1>
 
           {/* Description */}
-          <p className="font-nunito-sans font-normal text-[#6B6B6B] text-[16px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.35] mt-6 mb-6 sm:mt-10 sm:mb-10 max-w-[640px]">
+          {/* <p className="font-nunito-sans font-normal text-[#6B6B6B] text-[16px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.35] mt-6 mb-6 sm:mt-10 sm:mb-10 max-w-[640px]">
             Supporting organisations with practical workplace advisory, policy guidance, Internal Committee support, workplace investigations, and compliance-focused solutions that help create respectful and legally compliant workplaces.
+          </p> */}
+          <p className="font-nunito-sans font-normal text-[#6B6B6B] text-[16px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.35] mt-6 mb-6 sm:mt-10 sm:mb-10 max-w-[640px]">
+            A grievance about a supervisor, an anonymous disclosure and an allegation of misconduct can each reach the same HR inbox. We help organisations choose an appropriate process, identify who should conduct it and establish what decision the employer needs to make.
           </p>
 
           {/* Button */}

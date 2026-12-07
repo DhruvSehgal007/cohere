@@ -18,13 +18,11 @@ export default function RelatedServices() {
   return (
     <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
       <div className="container-custom px-6">
-
-<div className="mb-10">
-        <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-end md:justify-between">
-
-          <div className="w-full">
-            <h2
-              className="
+        <div className="mb-10">
+          <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-end md:justify-between">
+            <div className="w-full">
+              <h2
+                className="
                 w-full
                 font-avenir
                 font-extrabold
@@ -35,18 +33,12 @@ export default function RelatedServices() {
                 sm:text-[36px]
                 md:text-[40px]
               "
-            >
-              Related Services
-            </h2>
+              >
+                Related Services
+              </h2>
+            </div>
           </div>
-
-
-
         </div>
-      </div>
-
-
-
 
         <div className="grid grid-cols-1 gap-y-14 gap-x-4 min-[600px]:grid-cols-2 min-[600px]:gap-y-16 md:gap-y-16 xl:grid-cols-4 mt-[64px] sm:mt-[80px] md:mt-[80px] lg:mt-[100px]">
           {/* ================= CARD 1 ================= */}
@@ -112,12 +104,23 @@ object-contain
               />
             </div>
 
+            {/* Previous copy
             <h3 className="max-w-[190px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
               Employee Awareness Workshops
             </h3>
 
             <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
-              Interactive programmes focused on workplace behaviour and respectful communication.
+              Interactive programmes focused on workplace behaviour and
+              respectful communication.
+            </p>
+            */}
+
+            <h3 className="max-w-[190px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
+              Advice on a live concern.
+            </h3>
+
+            <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
+              We help HR and legal teams identify relevant policies, assess evidence and decide who should handle the concern.
             </p>
           </div>
 
@@ -184,12 +187,22 @@ object-contain
               />
             </div>
 
+            {/* Previous copy
             <h3 className="max-w-[220px] lg:max-w-[190px] xl:max-w-[220px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
               Internal Committee Training
             </h3>
 
             <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
               Building confident Internal Committees through practical guidance.
+            </p>
+            */}
+
+            <h3 className="max-w-[220px] lg:max-w-[190px] xl:max-w-[220px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
+              Policies people can use.
+            </h3>
+
+            <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
+              We review workplace policies so people know how to request support, report concerns or seek a review.
             </p>
           </div>
 
@@ -256,12 +269,22 @@ object-contain
               />
             </div>
 
+            {/* Previous copy
             <h3 className="max-w-[210px] lg:max-w-[190px] xl:max-w-[210px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
               Workplace Investigations
             </h3>
 
             <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
               Structured and fair investigation support.
+            </p>
+            */}
+
+            <h3 className="max-w-[210px] lg:max-w-[190px] xl:max-w-[210px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
+              Manager and leadership learning.
+            </h3>
+
+            <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
+              Managers practise handling returns from leave, responding to exclusion and explaining staffing decisions.
             </p>
           </div>
 
@@ -328,12 +351,22 @@ object-contain
               />
             </div>
 
+            {/* Previous copy
             <h3 className="max-w-[190px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
               Compliance Advisory
             </h3>
 
             <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
               Supporting workplace policies and organisational compliance.
+            </p>
+            */}
+
+            <h3 className="max-w-[190px] font-avenir text-[20px] min-[600px]:text-[22px] xl:text-[24px] font-extrabold leading-tight text-[#1B3D3C] transition-colors duration-300 group-hover:text-white">
+              Workplace culture.
+            </h3>
+
+            <p className="mt-5 font-nunito-sans text-[16px] min-[600px]:text-[16px] leading-7 text-[#5B5B5B] transition-colors duration-300 group-hover:text-white">
+              We develop campaigns and learning programmes that address recurring workplace issues.
             </p>
           </div>
         </div>

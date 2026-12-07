@@ -46,9 +46,6 @@ test("runtime configuration fails closed when keys are missing", async () => {
 function setup(options = {}) {
   const calls = { writes: [], connections: 0, verifications: 0, findFilter: null, countFilter: null, skip: null };
   const usedTokens = new Set();
-  const captcha = load("utils/modules/newsletterCaptcha.ts", {
-    "@/utils/models/NewsletterRateLimit": { __esModule: true, default: { findOneAndUpdate: async () => ({ hits: options.hits || 1 }) } },
-  });
   const routeGlobals = {
     ...(options.noSecret ? { process: { env: { JWT_SECRET: "unit-test-secret" } } } : {}),
     fetch: async (url, init) => {
@@ -62,6 +59,9 @@ function setup(options = {}) {
       return { ok: true, json: async () => ({ success, hostname: options.hostname || "example.com" }) };
     },
   };
+  const captcha = load("utils/modules/newsletterCaptcha.ts", {
+    "@/utils/models/NewsletterRateLimit": { __esModule: true, default: { findOneAndUpdate: async () => ({ hits: options.hits || 1 }) } },
+  }, routeGlobals);
   const route = load("app/api/newsletter/route.ts", {
     "next/server": { NextResponse: { json: (body, init) => new Response(JSON.stringify(body), init) } },
     "@/utils/modules/auth": { verifyToken: async () => ({ role: options.role || "visitor" }) },

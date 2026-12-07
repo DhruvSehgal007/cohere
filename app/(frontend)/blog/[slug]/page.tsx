@@ -135,7 +135,7 @@ export default async function BlogDetailPage({
     <article className="min-h-screen bg-white pt-24 sm:pt-32 md:pt-36 lg:pt-40 pb-16 md:pb-24">
       <div className="container-custom">
         {/* Hero Banner Image with Rounded Corners */}
-        <div className="relative w-full h-[260px] sm:h-[380px] md:h-[480px] lg:h-[560px] rounded-[20px] sm:rounded-[28px] overflow-hidden shadow-sm">
+        <div className="relative w-full h-[260px] sm:h-[380px] md:h-[400px] lg:h-[400px] rounded-[20px] sm:rounded-[20px] overflow-hidden shadow-sm">
           <Image
             src={article.heroImage}
             alt={article.title}
@@ -166,7 +166,10 @@ export default async function BlogDetailPage({
         <div className="mt-12 sm:mt-14 md:mt-16">
           <div className="flex flex-wrap items-start justify-start gap-6 sm:gap-8 lg:gap-[36px] xl:gap-[50px]">
             {authorsList.map((author) => (
-              <div key={author.id} className="flex flex-col w-[140px] sm:w-[170px] lg:w-[198px] gap-[20px]">
+              <div
+                key={author.id}
+                className="flex flex-col w-[140px] sm:w-[170px] lg:w-[198px] gap-[20px]"
+              >
                 {/* Photo container */}
                 <div className="relative w-full aspect-square rounded-[18px] overflow-hidden bg-[#F4F4F4] border border-gray-100 shadow-xs">
                   <Image

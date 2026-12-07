@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyToken } from "@/utils/modules/auth";
 import { connectDB } from "@/utils/modules/db";
 import NewsletterSubscriber from "@/utils/models/NewsletterSubscriber";
-import { newsletterLimit } from "@/utils/modules/newsletterCaptcha";
+import { isRecaptchaToken, newsletterLimit, verifyRecaptcha } from "@/utils/modules/newsletterCaptcha";
 import { normalizeNewsletterEmail } from "@/utils/newsletter";
 
 export const runtime = "nodejs";
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     const email = normalizeNewsletterEmail(body.email);
     if (!email) return json({ message: "Please enter a valid email address." }, 400);
     if (body.website) return json({ message: "Unable to accept this submission." }, 400);
-    if (typeof body.captchaToken !== "string" || !body.captchaToken.trim() || body.captchaToken.length > 4096) {
+    if (!isRecaptchaToken(body.captchaToken)) {
       return json({ message: "Please check the reCAPTCHA checkbox." }, 400);
     }
     const secret = process.env.RECAPTCHA_SECRET_KEY?.trim();
@@ -29,22 +29,13 @@ export async function POST(request: NextRequest) {
       response.headers.set("Retry-After", String(retryAfter));
       return response;
     }
-    let verification;
+    let verified;
     try {
-      const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ secret, response: body.captchaToken }),
-        signal: AbortSignal.timeout(10000),
-        cache: "no-store",
-      });
-      if (!response.ok) throw new Error("Verification unavailable");
-      verification = await response.json();
+      verified = await verifyRecaptcha(secret, body.captchaToken);
     } catch {
       return json({ message: "Unable to verify reCAPTCHA. Please try again." }, 503);
     }
-    const allowedHosts = process.env.RECAPTCHA_ALLOWED_HOSTNAMES?.split(",").map((host) => host.trim()).filter(Boolean);
-    if (verification?.success !== true || (allowedHosts?.length && !allowedHosts.includes(verification.hostname))) {
+    if (!verified) {
       return json({ message: "reCAPTCHA failed or expired. Please check the checkbox again." }, 400);
     }
     // Wait for the unique index before accepting writes, including concurrent first submissions.

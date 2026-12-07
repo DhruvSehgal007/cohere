@@ -82,12 +82,23 @@ export default function OurServiceSection() {
                 </div>
 
                 <div className="flex flex-1 flex-col justify-start">
+                  {/* Previous copy
                   <h3 className={headingStyle(0)}>PoSH Compliance</h3>
 
                   <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] tracking-[0.04em] text-[#5B5B5B]">
                     Supporting organisations in understanding and implementing
                     workplace compliance responsibilities under the PoSH
                     framework.
+                  </p>
+                  */}
+
+                  <h3 className={headingStyle(0)}>Set up the framework.</h3>
+
+                  <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] tracking-[0.04em] text-[#5B5B5B]">
+                    We review the policy, IC constitution orders, workplace notices and
+                    reporting channels. For organisations with several locations, we help
+                    map the relevant committees and identify who keeps appointments and
+                    contact details current.
                   </p>
                 </div>
               </div>
@@ -107,6 +118,7 @@ export default function OurServiceSection() {
                   className="w-full object-contain rounded-[12px]"
                 />
 
+                {/* Previous copy
                 <h3 className={`mt-5 ${headingStyle(2)}`}>
                   PoSH Masterclasses
                 </h3>
@@ -114,6 +126,16 @@ export default function OurServiceSection() {
                 <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
                   Advanced learning programmes for HR professionals, Internal
                   Committee members, managers, and workplace leaders.
+                </p>
+                */}
+
+                <h3 className={`mt-5 ${headingStyle(2)}`}>
+                  Build capability.
+                </h3>
+
+                <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
+                  Choose employee awareness sessions, manager workshops or advanced
+                  IC masterclasses. We also offer web-based learning through Keep It Right®.
                 </p>
               </div>
               {/* Small Card 1 */}
@@ -129,6 +151,7 @@ export default function OurServiceSection() {
                   className="w-full object-contain rounded-[12px]"
                 />
 
+                {/* Previous copy
                 <h3 className={`mt-5 ${headingStyle(4)}`}>
                   Workplace Investigations
                 </h3>
@@ -136,6 +159,18 @@ export default function OurServiceSection() {
                 <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
                   Structured, confidential, and trauma-informed investigation
                   support that encourages fairness and procedural integrity.
+                </p>
+                */}
+
+                <h3 className={`mt-5 ${headingStyle(4)}`}>
+                  Conduct an inquiry.
+                </h3>
+
+                <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
+                  Our support covers notices, hearing preparation, witness accounts,
+                  electronic records, assessment of evidence and reasoned reporting.
+                  Members practise asking open questions and giving each party a fair
+                  opportunity to address material relevant to the findings.
                 </p>
               </div>
 
@@ -160,6 +195,7 @@ export default function OurServiceSection() {
                   className="w-full object-contain rounded-[12px]"
                 />
 
+                {/* Previous copy
                 <h3 className={`mt-5 ${headingStyle(3)} leading-[24px]`}>
                   Internal Committee Support
                 </h3>
@@ -167,6 +203,17 @@ export default function OurServiceSection() {
                 <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
                   Guidance on Internal Committee constitution, orientation,
                   capability building, and ongoing advisory support.
+                </p>
+                */}
+
+                <h3 className={`mt-5 ${headingStyle(3)} leading-[24px]`}>
+                  Appoint an External Member.
+                </h3>
+
+                <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
+                  Cohere lawyers serve on ICs and bring experience of conciliation,
+                  inquiries and the practical questions committees face. We agree the
+                  appointment and support arrangements with the employer.
                 </p>
               </div>
 
@@ -184,6 +231,7 @@ export default function OurServiceSection() {
                   className="w-full object-contain rounded-[12px]"
                 />
 
+                {/* Previous copy
                 <h3 className={`mt-5 ${headingStyle(1)}`}>
                   Awareness Programmes
                 </h3>
@@ -191,6 +239,18 @@ export default function OurServiceSection() {
                 <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
                   Interactive employee awareness sessions promoting respectful
                   workplace behaviour.
+                </p>
+                */}
+
+                <h3 className={`mt-5 ${headingStyle(1)}`}>
+                  Receive and respond.
+                </h3>
+
+                <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] text-[#5B5B5B]">
+                  We help committees clarify the concern, identify immediate procedural
+                  steps, consider requests for support and communicate what happens next.
+                  Where the aggrieved woman requests conciliation, the committee can
+                  consider that route and document the terms reached.
                 </p>
               </div>
             </div>
@@ -212,6 +272,7 @@ export default function OurServiceSection() {
                 </div>
 
                 <div className="flex flex-1 flex-col justify-start">
+                  {/* Previous copy
                   <h3 className={`${headingStyle(5)} leading-[24px]`}>
                     Annual Reporting & Resources
                   </h3>
@@ -219,6 +280,17 @@ export default function OurServiceSection() {
                   <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] tracking-[0.04em] text-[#5B5B5B]">
                     Practical guidance, templates and workplace resources to
                     strengthen organisational compliance.
+                  </p>
+                  */}
+
+                  <h3 className={`${headingStyle(5)} leading-[24px]`}>
+                    Follow through.
+                  </h3>
+
+                  <p className="mt-5 font-nunito-sans text-[16px] leading-[26px] tracking-[0.04em] text-[#5B5B5B]">
+                    We advise on communications after the inquiry, recording action on
+                    recommendations, maintaining confidential records and preparing for
+                    annual reporting.
                   </p>
                 </div>
               </div>

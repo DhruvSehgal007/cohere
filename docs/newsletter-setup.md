@@ -4,6 +4,8 @@ The homepage newsletter form uses Google's actual **I'm not a robot** checkbox. 
 
 ## Activate reCAPTCHA
 
+The contact enquiry form uses the same checkbox, site key, secret, and hostname settings as the newsletter. Google verification must pass before a new enquiry is saved or emailed.
+
 1. Register your website in the [Google reCAPTCHA admin console](https://www.google.com/recaptcha/admin/create).
 2. Choose **reCAPTCHA v2 → I'm not a robot Checkbox** (classic SiteVerify-compatible keys, not v3 or invisible reCAPTCHA).
 3. Add your production hostname and `localhost` for development.

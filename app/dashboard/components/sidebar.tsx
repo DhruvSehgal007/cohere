@@ -24,8 +24,10 @@ import {
 import cohereLogo from "@/assets/images/logos/cohere-logo.png";
 
 const menuItems = [
+  { label: "Enquiries", href: "/dashboard/enquiries", icon: Mail },
   { label: "Newsletter mails", href: "/dashboard/newsletter", icon: Mail },
   { label: "Events", href: "/dashboard/events", icon: CalendarDays },
+  { label: "Programmes", href: "/dashboard/programmes", icon: CalendarDays },
   {
     label: "Dashboard",
     href: "/dashboard",

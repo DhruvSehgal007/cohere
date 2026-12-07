@@ -1,73 +1,28 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Video } from "lucide-react";
 
-type Programme = {
-  name: string;
-  badge: string;
-  title: string;
-  description: string;
-  date: string;
-  location: string;
-  format: string;
-};
+import { formatProgrammeDate, programmeCategories, type Programme } from "@/utils/programmes";
 
-const programmes: Programme[] = [
-  {
-    name: "PoSH+ Masterclasses",
-    badge: "POSH MASTERCLASS",
-    title: "PoSH+ Masterclass",
-    description: "Practical learning and case-based discussions for workplace professionals.",
-    date: "5 DECEMBER 2024",
-    location: "Gurugram",
-    format: "In-person",
-  },
-  {
-    name: "Workshops",
-    badge: "WORKSHOPS",
-    title: "Workplace Workshops",
-    description: "Interactive workshops focused on safer and more inclusive workplaces.",
-    date: "DATE TO BE ANNOUNCED",
-    location: "To be announced",
-    format: "In-person",
-  },
-  {
-    name: "Employee Awareness",
-    badge: "EMPLOYEE AWARENESS",
-    title: "Employee Awareness",
-    description: "Practical awareness sessions on workplace rights and responsibilities.",
-    date: "DATE TO BE ANNOUNCED",
-    location: "To be announced",
-    format: "Online / In-person",
-  },
-  {
-    name: "Internal Committee Training",
-    badge: "IC TRAINING",
-    title: "Internal Committee Training",
-    description: "Training sessions for Internal Committee members and workplace leaders.",
-    date: "DATE TO BE ANNOUNCED",
-    location: "To be announced",
-    format: "Online / In-person",
-  },
-  {
-    name: "Expert Sessions",
-    badge: "EXPERT SESSIONS",
-    title: "Expert Sessions",
-    description: "Learn from experienced legal, HR and workplace compliance experts.",
-    date: "DATE TO BE ANNOUNCED",
-    location: "To be announced",
-    format: "Online / In-person",
-  },
-];
-
-const filterNames = ["All Programmes", ...programmes.map((item) => item.name)];
+const filterNames = ["All Programmes", ...programmeCategories];
 const weekDays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 
-export default function Programmes() {
-  const [month, setMonth] = useState(new Date(2026, 7, 1));
-  const [selectedDay, setSelectedDay] = useState(5);
+function calendarDateKey(date: Date) {
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0")).join("-");
+}
+
+export default function Programmes({ programmes, initialDate, unavailable }: {
+  programmes: Programme[];
+  initialDate: string;
+  unavailable: boolean;
+}) {
+  const [month, setMonth] = useState(() => new Date(`${initialDate.slice(0, 7)}-01T00:00:00`));
+  const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedFilter, setSelectedFilter] = useState("All Programmes");
+  const details = useRef<HTMLDialogElement>(null);
 
   const dates = useMemo(() => {
     const year = month.getFullYear();
@@ -81,12 +36,17 @@ export default function Programmes() {
     });
   }, [month]);
 
-  const displayedProgramme =
-    programmes.find((item) => item.name === selectedFilter) ?? programmes[0];
+  const filtered = programmes.filter((item) => selectedFilter === "All Programmes" || item.category === selectedFilter);
+  const eventDates = new Set(filtered.map((item) => item.date));
+  const monthKey = calendarDateKey(month).slice(0, 7);
+  const displayDate = selectedDate ?? filtered.find((item) => item.date.startsWith(monthKey))?.date;
+  const dayProgrammes = filtered.filter((item) => item.date === displayDate);
+  const displayedProgramme = dayProgrammes.find((item) => item.id === selectedId) ?? dayProgrammes[0];
 
   const changeMonth = (amount: number) => {
     setMonth((current) => new Date(current.getFullYear(), current.getMonth() + amount, 1));
-    setSelectedDay(0);
+    setSelectedDate(null);
+    setSelectedId(null);
   };
 
   return (
@@ -105,7 +65,11 @@ export default function Programmes() {
                   <button
                     key={name}
                     type="button"
-                    onClick={() => setSelectedFilter(name)}
+                    onClick={() => {
+                      setSelectedFilter(name);
+                      setSelectedDate(null);
+                      setSelectedId(null);
+                    }}
                     aria-pressed={isActive}
                     className={`flex min-h-[36px] w-full items-center gap-2 rounded-[9px] border px-2 py-2 text-left font-avenir font-bold text-[14px] transition-colors sm:text-[14px] ${
                       isActive
@@ -153,23 +117,26 @@ export default function Programmes() {
               ))}
             </div>
             <div className="grid grid-cols-7">
-              {dates.map(({ date, current }, index) => {
-                const active = current && date.getDate() === selectedDay;
+              {dates.map(({ date, current }) => {
+                const dateKey = calendarDateKey(date);
+                const active = dateKey === displayDate;
+                const hasProgramme = eventDates.has(dateKey);
                 return (
                   <button
-                    key={`${date.toISOString()}-${index}`}
+                    key={dateKey}
                     type="button"
                     onClick={() => {
                       if (!current) {
                         setMonth(new Date(date.getFullYear(), date.getMonth(), 1));
                       }
-                      setSelectedDay(date.getDate());
+                      setSelectedDate(dateKey);
+                      setSelectedId(null);
                     }}
-                    aria-label={date.toDateString()}
+                    aria-label={`${date.toDateString()}${hasProgramme ? ", programmes scheduled" : ""}`}
                     aria-pressed={active}
                     className="flex h-[45px] items-center justify-center font-avenir font-bold text-[14px] text-[#1B3D3C] transition-colors hover:bg-[#E9F6F5] sm:h-[54px] sm:text-[14px]"
                   >
-                    <span className={`flex h-[27px] w-[27px] font-avenir font-bold text-[14px] items-center justify-center rounded-[8px] ${active ? "bg-[#FEBC5A] text-[#1B3D3C]" : ""}`}>
+                    <span className={`flex h-[27px] w-[27px] font-avenir font-bold text-[14px] items-center justify-center rounded-[8px] ${active ? "bg-[#FEBC5A] text-[#1B3D3C]" : ""} ${hasProgramme ? "underline decoration-[#439897] decoration-2 underline-offset-4" : ""}`}>
                       {date.getDate()}
                     </span>
                   </button>
@@ -180,8 +147,18 @@ export default function Programmes() {
 
           {/* PROGRAMME DETAILS */}
           <aside className="flex flex-col rounded-[15px] border border-[#EBEEEE] bg-white p-5 shadow-[0_8px_16px_rgba(17,36,39,0.12)] sm:p-6 md:col-span-2 lg:col-span-1 lg:min-h-[388px]">
+            {dayProgrammes.length > 1 && (
+              <label className="mb-4 font-avenir text-sm text-[#1B3D3C]">
+                Programmes on this date
+                <select value={displayedProgramme.id} onChange={(event) => setSelectedId(event.target.value)}
+                  className="mt-1 w-full rounded-[9px] border border-[#B8D5D5] p-2">
+                  {dayProgrammes.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+                </select>
+              </label>
+            )}
+            {displayedProgramme ? <>
             <span className="mb-3 w-fit rounded-[50px] bg-[#439897] px-3 py-1 font-avenir font-semibold text-[14px] sm:text-[16px] uppercase text-[#88FFFE]">
-              {displayedProgramme.badge}
+              {displayedProgramme.category}
             </span>
             <h3 className="font-avenir font-bold text-[20px] font-bold text-[#101010] sm:text-[24px]">
               {displayedProgramme.title}
@@ -191,22 +168,39 @@ export default function Programmes() {
             </p>
             <div className="mt-3 flex flex-col items-start gap-2 mb-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8FFFF] px-2 py-1 font-nunito-sans-extra-bold text-[12px] font-semibold text-[#20ADA9]">
-                <CalendarDays size={13} /> {displayedProgramme.date}
+                <CalendarDays size={13} /> <time dateTime={displayedProgramme.date}>{formatProgrammeDate(displayedProgramme.date)}</time>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8FFFF] px-2 py-1 font-nunito-sans-extra-bold text-[12px] font-semibold text-[#20ADA9]">
+              {displayedProgramme.location && <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8FFFF] px-2 py-1 font-nunito-sans-extra-bold text-[12px] font-semibold text-[#20ADA9]">
                 <MapPin size={13} /> {displayedProgramme.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8FFFF] px-2 py-1 font-nunito-sans-extra-bold text-[12px] font-semibold text-[#20ADA9]">
+              </span>}
+              {displayedProgramme.format && <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8FFFF] px-2 py-1 font-nunito-sans-extra-bold text-[12px] font-semibold text-[#20ADA9]">
                 <Video size={13} /> {displayedProgramme.format}
-              </span>
+              </span>}
             </div>
             <button
               type="button"
-              onClick={() => document.getElementById("programme-details")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => details.current?.showModal()}
               className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[7px] bg-[#FEBC5A] px-4 font-nunito-sans text-[14px] font-bold text-black transition-colors hover:bg-[#F2AD43] lg:mt-auto"
             >
               View Details →
             </button>
+            <dialog ref={details} aria-labelledby="programme-dialog-title"
+              className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-[15px] bg-white p-6 text-[#1B3D3C] shadow-xl backdrop:bg-black/40">
+              <h3 id="programme-dialog-title" className="font-avenir text-xl font-bold">{displayedProgramme.title}</h3>
+              <p className="mt-2">{[formatProgrammeDate(displayedProgramme.date), displayedProgramme.location, displayedProgramme.format].filter(Boolean).join(" · ")}</p>
+              {displayedProgramme.description && <p className="mt-3 whitespace-pre-line">{displayedProgramme.description}</p>}
+              {displayedProgramme.audience && <p className="mt-3">For: {displayedProgramme.audience}</p>}
+              {displayedProgramme.bookingUrl && <a className="mt-4 inline-block font-bold underline" href={displayedProgramme.bookingUrl}>Book Your Seat →</a>}
+              <form method="dialog" className="mt-4">
+                <button className="rounded-[7px] bg-[#FEBC5A] px-4 py-2 font-bold">Close</button>
+              </form>
+            </dialog>
+            </> : (
+              <p role="status" className="font-nunito-sans text-[#5B5B5B]">
+                {unavailable ? "The programme calendar is temporarily unavailable." :
+                  selectedDate ? "No programmes scheduled for this date." : "No programmes scheduled this month."}
+              </p>
+            )}
           </aside>
         </div>
       </div>

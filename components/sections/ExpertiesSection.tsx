@@ -6,7 +6,8 @@ import NewsletterForm from "@/components/common/NewsletterForm";
 import blogImage from "@/assets/images/Blogs/InnerBlog/bloginner.jpg";
 import { featuredArticles } from "@/components/sections/BlogSections/featuredArticles";
 
-const cardClass = "flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#ECECEC] bg-white shadow-sm";
+const cardClass =
+  "flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#ECECEC] bg-white shadow-sm";
 const cardContentClass = "p-4 md:p-7";
 export default function ExpertiesSection() {
   const latestBlog = featuredArticles[0];
@@ -14,24 +15,43 @@ export default function ExpertiesSection() {
   return (
     <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
       <div className="container-custom mb-10 px-4 sm:px-6">
-
         {/* HEADING */}
-        <h2
-          className="
-            mb-10
-            w-full
-            font-avenir
-            font-extrabold
-            leading-[1.15]
-            text-[#101C1C]
-            md:mt-4
-            text-[32px]
-            sm:text-[36px]
-            md:text-[40px]
-          "
-        >
-          Hear from our Experts
-        </h2>
+        {/* HEADING WITH BUTTON */}
+<div className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 md:mt-4">
+
+  <h2
+    className="
+      font-avenir
+      font-extrabold
+      leading-[1.15]
+      text-[#101C1C]
+      text-[32px]
+      sm:text-[36px]
+      md:text-[40px]
+    "
+  >
+    Hear from our Experts
+  </h2>
+
+  <Link
+    href="/blog"
+    className="
+      inline-flex items-center justify-center
+      w-fit shrink-0
+      bg-[#FEBC5A]
+      hover:bg-[#F5AC40]
+      text-[#2E262E]
+      font-nunito-sans-extra-bold
+      text-[14px] sm:text-[14px]
+      px-6 py-3
+      rounded-[8px]
+      transition-all duration-300
+    "
+  >
+    VIEW ALL BLOGS
+  </Link>
+
+</div>
 
         {/* RESPONSIVE GRID */}
         <div
@@ -44,17 +64,31 @@ export default function ExpertiesSection() {
             xl:grid-cols-3
           "
         >
-
           <ClientLinkedInCard />
 
-          <Link href={latestBlog.link} className={`${cardClass} group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#439897]`}>
+          <Link
+            href={latestBlog.link}
+            className={`${cardClass} group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#439897]`}
+          >
             <div className={cardContentClass}>
-              <p className="mb-2 font-nunito-sans text-sm font-bold text-[#439897]">Latest blog</p>
-              <h3 className="font-nunito-sans text-xl font-bold text-[#2E262E]">{latestBlog.title}</h3>
-              <p className="mt-4 font-nunito-sans text-base leading-relaxed text-[#2E262E] md:text-lg">{latestBlog.description}</p>
-              <span className="mt-5 inline-block font-nunito-sans text-[#666666] group-hover:text-[#024948] group-hover:underline">Read article</span>
+              <p className="mb-2 font-nunito-sans text-sm font-bold text-[#439897]">
+                Latest blog
+              </p>
+              <h3 className="font-nunito-sans text-xl font-bold text-[#2E262E]">
+                {latestBlog.title}
+              </h3>
+              <p className="mt-4 font-nunito-sans text-base leading-relaxed text-[#2E262E] md:text-lg">
+                {latestBlog.description}
+              </p>
+              <span className="mt-5 inline-block font-nunito-sans text-[#666666] group-hover:text-[#024948] group-hover:underline">
+                Read article
+              </span>
             </div>
-            <Image src={blogImage} alt="" className="mt-0 aspect-[16/10] w-full shrink-0 object-cover" />
+            <Image
+              src={blogImage}
+              alt=""
+              className="mt-0 aspect-[16/10] w-full shrink-0 object-cover"
+            />
           </Link>
 
           {/* NEWSLETTER CARD */}
@@ -70,7 +104,6 @@ export default function ExpertiesSection() {
               xl:col-span-1
             "
           >
-
             {/* LABEL */}
             <span
               className="
@@ -142,7 +175,6 @@ export default function ExpertiesSection() {
               You can unsubscribe at any time.
             </p>
           </div>
-
         </div>
       </div>
     </section>
