@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import EmploymentLabourBanner from "@/assets/images/EmployeementLabour/Employement-Labour-Banner.png";
+import EmploymentLabourBanner from "@/assets/images/Employeementlabour/Employement-Labour-Banner.png";
 
 export default function Banner() {
   return (
