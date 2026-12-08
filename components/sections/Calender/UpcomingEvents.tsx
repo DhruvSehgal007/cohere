@@ -1,8 +1,17 @@
 import Link from "next/link";
+import Image from "next/image";
+import AgilityIcon from "@/assets/images/Calender/agility.svg";
+import BusinessIcon from "@/assets/images/Calender/business.svg";
+import ConnectionIcon from "@/assets/images/Calender/connection.svg";
+import GroupThreeIcon from "@/assets/images/Calender/Group-three.svg";
+import MessageIcon from "@/assets/images/Calender/message.svg";
+import OnlineConferenceIcon from "@/assets/images/Calender/online-conference.svg";
+import StaffIcon from "@/assets/images/Calender/staff.svg";
 
 const programmeCards = [
   {
     id: 1,
+    icon: OnlineConferenceIcon,
     title: "POSH+ Masterclasses",
     description:
       "Practical learning and case-based discussions for workplace professionals.",
@@ -10,6 +19,7 @@ const programmeCards = [
   },
   {
     id: 2,
+    icon: StaffIcon,
     title: "POSH+ Masterclasses",
     description:
       "Practical learning and case-based discussions for workplace professionals.",
@@ -17,6 +27,7 @@ const programmeCards = [
   },
   {
     id: 3,
+    icon: GroupThreeIcon,
     title: "POSH+ Masterclasses",
     description:
       "Practical learning and case-based discussions for workplace professionals.",
@@ -24,6 +35,7 @@ const programmeCards = [
   },
   {
     id: 4,
+    icon: ConnectionIcon,
     title: "POSH+ Masterclasses",
     description:
       "Practical learning and case-based discussions for workplace professionals.",
@@ -198,8 +210,11 @@ export default function UpcomingEvents() {
           w-[55px]
           rounded-[8px]
           bg-[#078B87]
+        flex items-center justify-center
         "
-      />
+      >
+        <Image src={card.icon} alt="" width={32} height={32} className="object-contain" />
+      </div>
 
 
       {/* TITLE */}
@@ -322,8 +337,11 @@ export default function UpcomingEvents() {
             -translate-x-1/2
             rounded-full
             bg-[#439897]
+          flex items-center justify-center
           "
-        />
+        >
+          <Image src={AgilityIcon} alt="" width={38} height={38} className="object-contain" />
+        </div>
 
         {/* CONTENT */}
         <div
@@ -402,8 +420,11 @@ export default function UpcomingEvents() {
             -translate-x-1/2
             rounded-full
             bg-[#439897]
+          flex items-center justify-center
           "
-        />
+        >
+          <Image src={MessageIcon} alt="" width={38} height={38} className="object-contain" />
+        </div>
 
         {/* CONTENT */}
         <div
@@ -482,8 +503,11 @@ export default function UpcomingEvents() {
             -translate-x-1/2
             rounded-full
             bg-[#439897]
+          flex items-center justify-center
           "
-        />
+        >
+          <Image src={BusinessIcon} alt="" width={38} height={38} className="object-contain" />
+        </div>
 
         {/* CONTENT */}
         <div
@@ -583,8 +607,11 @@ export default function UpcomingEvents() {
           -translate-x-1/2
           rounded-full
           bg-[#439897]
+        flex items-center justify-center
         "
-      />
+      >
+        <Image src={AgilityIcon} alt="" width={38} height={38} className="object-contain" />
+      </div>
 
       {/* TOP CONTENT */}
       <div
@@ -663,8 +690,11 @@ export default function UpcomingEvents() {
           w-[76px]
           rounded-full
           bg-[#439897]
+        flex items-center justify-center
         "
-      />
+      >
+        <Image src={MessageIcon} alt="" width={38} height={38} className="object-contain" />
+      </div>
 
       {/* LEFT CONTENT */}
       <div
@@ -750,8 +780,11 @@ export default function UpcomingEvents() {
           w-[76px]
           rounded-full
           bg-[#439897]
+        flex items-center justify-center
         "
-      />
+      >
+        <Image src={BusinessIcon} alt="" width={38} height={38} className="object-contain" />
+      </div>
 
       {/* RIGHT CONTENT */}
       <div

@@ -135,7 +135,7 @@ export default function EnquiryForm() {
   `;
 
   return (
-    <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
+    <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24" id="enquiryform">
       <div className="container-custom">
 
         {/* Heading */}

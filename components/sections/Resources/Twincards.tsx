@@ -1,9 +1,9 @@
-
 "use client";
 
 import Image from "next/image";
 import downloadIcon from "@/assets/images/Keepitright/download-icon.png";
-
+import JudgementsImage from "@/assets/images/Resources/Judgements.png";
+import AdvisoriesImage from "@/assets/images/Resources/Advisories.png";
 
 export default function Twincards() {
   return (
@@ -19,7 +19,8 @@ export default function Twincards() {
         <div className="grid grid-cols-1 md:grid-cols-2">
 
           {/* ================= LEFT CARD ================= */}
-          <div id="judgments"
+          <div
+            id="judgments"
             className="
               flex
               flex-col
@@ -39,14 +40,23 @@ export default function Twincards() {
               lg:py-16
             "
           >
-            {/* IMAGE PLACEHOLDER */}
+            {/* JUDGMENTS IMAGE */}
             <div
               className="
+                relative
                 w-full max-w-[680px] aspect-[680/328]
                 rounded-[12px]
-                bg-[#D9D9D9]
+                overflow-hidden
               "
-            />
+            >
+              <Image
+                src={JudgementsImage}
+                alt="Landmark Judgments"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+            </div>
 
             {/* CATEGORY LABEL */}
             <span
@@ -94,7 +104,7 @@ export default function Twincards() {
                 font-normal
                 leading-[1.6]
                 text-white
-               mt-[18px]
+                mt-[18px]
                 sm:mt-[18px]
                 md:mt-[18px]
                 lg:mt-[30px]
@@ -110,7 +120,10 @@ export default function Twincards() {
             </p>
 
             {/* BUTTON */}
-            <button type="button" className="inline-flex items-center justify-center text-center
+            <button
+              type="button"
+              className="
+                inline-flex items-center justify-center text-center
                 mt-6
                 sm:mt-10
                 md:mt-10
@@ -156,7 +169,8 @@ export default function Twincards() {
           </div>
 
           {/* ================= RIGHT CARD ================= */}
-          <div id="advisories"
+          <div
+            id="advisories"
             className="
               flex
               flex-col
@@ -176,14 +190,23 @@ export default function Twincards() {
               lg:py-16
             "
           >
-            {/* IMAGE PLACEHOLDER */}
+            {/* ADVISORIES IMAGE */}
             <div
               className="
+                relative
                 w-full max-w-[680px] aspect-[680/328]
                 rounded-[12px]
-                bg-[#D9D9D9]
+                overflow-hidden
               "
-            />
+            >
+              <Image
+                src={AdvisoriesImage}
+                alt="Workplace Advisories"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+            </div>
 
             {/* CATEGORY LABEL */}
             <span
@@ -249,7 +272,10 @@ export default function Twincards() {
             </p>
 
             {/* BUTTON */}
-            <button type="button" className="inline-flex items-center justify-center text-center
+            <button
+              type="button"
+              className="
+                inline-flex items-center justify-center text-center
                 mt-6
                 sm:mt-8
                 md:mt-8

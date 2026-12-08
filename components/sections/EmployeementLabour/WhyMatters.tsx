@@ -31,17 +31,52 @@ export default function WhyMatters() {
               Effective workplace practices go beyond compliance. They encourage awareness, strengthen accountability, support fair processes, and help organisations build environments where employees feel respected, heard, and supported.
             </p>
 
-            <div className="mt-10 lg:mt-16 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <div className="group mt-10 lg:mt-16 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center">
 
-              <button type="button" className="inline-flex items-center justify-center text-center uppercase w-full max-w-[290px] rounded-[10px] bg-[#FEBC5A] px-6 py-3 font-nunito-sans-extra-bold text-[14px] sm:text-[16px] md:text-[18px] lg:text-[18px] text-[#0D1E1E] transition hover:bg-gray-100">
-                Talk to an Expert
-              </button>
+  {/* First Button */}
+  <Link
+    href="/contact-us#enquiryform"
+    className="
+      inline-flex items-center justify-center text-center uppercase
+      w-full max-w-[290px] rounded-[10px]
+      border border-[#FEBC5A] bg-[#FEBC5A]
+      px-6 py-3
+      font-nunito-sans-extra-bold
+      text-[14px] sm:text-[16px] md:text-[18px] lg:text-[18px]
+      text-[#0D1E1E]
+      hover:bg-[#F5AC40]
+      hover:border-[#F5AC40]
+      group-has-[.secondary-btn:hover]:bg-transparent
+      group-has-[.secondary-btn:hover]:border-white
+      group-has-[.secondary-btn:hover]:text-white
+      transition-all duration-300 ease-in-out
+    "
+  >
+    Talk to an Expert
+  </Link>
 
-              <Link href="/#contact" className="inline-flex items-center justify-center text-center w-full max-w-[290px] rounded-[10px] border border-white bg-transparent px-6 py-3 font-nunito-sans-extra-bold text-[14px] sm:text-[16px] md:text-[18px] lg:text-[18px] text-white transition hover:bg-white/10">
-                CONTACT US
-              </Link>
+  {/* Second Button */}
+  <Link
+    href="/contact-us"
+    className="
+      secondary-btn
+      inline-flex items-center justify-center text-center
+      w-full max-w-[290px] rounded-[10px]
+      border border-white bg-transparent
+      px-6 py-3
+      font-nunito-sans-extra-bold
+      text-[14px] sm:text-[16px] md:text-[18px] lg:text-[18px]
+      text-white
+      hover:bg-[#FEBC5A]
+      hover:border-[#FEBC5A]
+      hover:text-[#0D1E1E]
+      transition-all duration-300 ease-in-out
+    "
+  >
+    CONTACT US
+  </Link>
 
-            </div>
+</div>
           </div>
         </div>
       </div>

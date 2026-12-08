@@ -1,5 +1,5 @@
 import Image from "next/image";
-
+import Link from "next/link";
 import backgroundImage from "@/assets/images/Servicepage/abstract-marble-texture-black-white-grey-background-handmade-technique 1.png";
 import cohereLogo from "@/assets/images/Servicepage/fourcardicon.png";
 import calendarIcon from "@/assets/images/Servicepage/calender.svg";
@@ -131,31 +131,37 @@ export default function WhyitMatter() {
               </p>
 
               {/* BUTTON */}
-              <button
-                type="button"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-[10px]
-                  bg-[#FEBC5A]
-                  px-5
-                  py-2.5
-                  text-center
-                  font-avenir
-                  text-[14px]
-                  font-bold
-                  text-[#2C5D5D]
+              <Link
+  href="/contact-us#enquiryform"
+  className="
+    inline-flex
+    items-center
+    justify-center
+    rounded-[10px]
+    bg-[#FEBC5A]
+    px-5
+    py-2.5
+    text-center
+    font-avenir
+    text-[14px]
+    font-bold
+    text-[#2C5D5D]
 
-                  sm:px-6
-                  sm:py-3
-                  sm:text-[14px]
+    hover:bg-[#195D60]
+    hover:text-white
+    transition-colors
+    duration-300
+    ease-in-out
 
-                  md:text-[16px]
-                "
-              >
-                Talk to an Expert
-              </button>
+    sm:px-6
+    sm:py-3
+    sm:text-[14px]
+
+    md:text-[16px]
+  "
+>
+  Talk to an Expert
+</Link>
             </div>
 
             {/* RIGHT DIV */}
