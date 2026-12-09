@@ -3,24 +3,24 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 
-import { featuredArticles } from "./featuredArticles";
+import type { BlogSummary } from "@/utils/blogs";
 
 // 5 sets to create a seamless infinite loop in both directions
 const SETS_COUNT = 5;
-const allArticles = Array.from({ length: SETS_COUNT }).flatMap((_, setIdx) =>
-  featuredArticles.map((article, articleIdx) => ({
-    ...article,
-    uniqueId: `set-${setIdx}-item-${article.id}`,
-    originalIndex: articleIdx,
-  }))
-);
-
-export default function FeaturedSlider() {
+export default function FeaturedSlider({ featuredArticles }: { featuredArticles: Pick<BlogSummary, "slug" | "title" | "description">[] }) {
+  const hasMultiple = featuredArticles.length > 1;
+  const allArticles = Array.from({ length: hasMultiple ? SETS_COUNT : 1 }).flatMap((_, setIdx) =>
+    featuredArticles.map((article) => ({
+      ...article,
+      link: `/blog/${article.slug}`,
+      uniqueId: `set-${setIdx}-item-${article.slug}`,
+    }))
+  );
   const sliderRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Start with middle set's first article (id: 1)
-  const initialIndex = featuredArticles.length * 2;
+  const initialIndex = hasMultiple ? featuredArticles.length * 2 : 0;
   const [closestIdx, setClosestIdx] = useState(initialIndex);
 
   // Hover and pause state
@@ -76,7 +76,7 @@ export default function FeaturedSlider() {
       container.scrollLeft += setWidth;
       updateActiveCard();
     }
-  }, [updateActiveCard]);
+  }, [featuredArticles.length, updateActiveCard]);
 
   // Mount setup: center into middle set
   useEffect(() => {
@@ -168,7 +168,7 @@ export default function FeaturedSlider() {
 
       animRef.current = requestAnimationFrame(step);
     },
-    [initialIndex, updateActiveCard, normalizeScroll]
+    [allArticles.length, initialIndex, updateActiveCard, normalizeScroll]
   );
 
   // Cleanup animation on unmount
@@ -182,14 +182,14 @@ export default function FeaturedSlider() {
 
   // Automatic sliding interval: pauses on hover, drag, or tab switch
   useEffect(() => {
-    if (isPaused || isMouseDown || isDragging || hoveredIdx !== null) return;
+    if (!hasMultiple || isPaused || isMouseDown || isDragging || hoveredIdx !== null) return;
 
     const interval = setInterval(() => {
       scrollToCard(closestIdx + 1, 450);
     }, 1500);
 
     return () => clearInterval(interval);
-  }, [closestIdx, isPaused, isMouseDown, isDragging, hoveredIdx, scrollToCard]);
+  }, [hasMultiple, closestIdx, isPaused, isMouseDown, isDragging, hoveredIdx, scrollToCard]);
 
   // Pause when the browser tab is hidden
   useEffect(() => {

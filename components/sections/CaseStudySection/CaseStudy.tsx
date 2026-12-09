@@ -4,61 +4,32 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail } from "lucide-react";
 import Image from "next/image";
 
-import {
-  CASES,
-  DETAIL_ICONS,
-  HEX_CLIP,
-} from "@/components/CaseStudy/CaseStudy.data";
-
-import attorneyPhoto from "@/assets/images/CaseStudy/summay-image.png";
+import EventContent from "@/components/common/EventContent";
+import { caseSections, type CaseStudyText, type CaseStudyEntry } from "@/utils/caseStudies";
 import clientIcon from "@/assets/images/CaseStudy/client-icon.svg";
-import summaryimage from "@/assets/images/CaseStudy/summay-image.png";
-import attorneyBackground from "@/assets/images/CaseStudy/attorney-background.png";
-import attorneySideImage from "@/assets/images/CaseStudy/Attorney-side-image.png";
-import Downloadiconcasestudy from "@/assets/images/CaseStudy/Download-icon-case-study.svg";
+import summaryImage from "@/assets/images/CaseStudy/summay-image.png";
+import practiceBackground from "@/assets/images/CaseStudy/attorney-background.png";
 
+import practiceSideImage from "@/assets/images/CaseStudy/Attorney-side-image.png";
 
-export function CaseStudy() {
-  const [activeId, setActiveId] = useState(CASES[0]!.id);
-  const [activeSolution, setActiveSolution] = useState(0);
+function CaseContent({ value }: { value: CaseStudyText }) {
+  return typeof value === "string"
+    ? <EventContent paragraphs={[value]} />
+    : <EventContent content={value} paragraphs={[]} />;
+}
 
-  const active = CASES.find((c) => c.id === activeId)!;
+export function CaseStudy({ entries }: { entries: CaseStudyEntry[] }) {
+  const [selectedId, setSelectedId] = useState<string>();
+  const [selectedLearning, setSelectedLearning] = useState(0);
+  const active = entries.find(({ id }) => id === selectedId) ?? entries[0];
 
-  const detailItems = [
-    {
-      label: "Client",
-      value: active.details.client,
-      icon: clientIcon,
-    },
-    {
-      label: "Attorney",
-      value: active.details.attorney,
-      icon: clientIcon,
-    },
-    {
-      label: "Case Start",
-      value: active.details.start,
-      icon: clientIcon,
-    },
-    {
-      label: "Execution Time",
-      value: active.details.time,
-      icon: clientIcon,
-    },
-    {
-      label: "Result",
-      value: active.details.result,
-      icon: clientIcon,
-    },
-    {
-      label: "Other",
-      value: active.details.other,
-      icon: clientIcon,
-    },
-  ];
+  if (!active) {
+    return <p className="container-custom pb-16">No case studies are available yet.</p>;
+  }
+
+  const activeLearning = selectedLearning < active.learnings.length ? selectedLearning : 0;
 
   const contentVariants = {
     hidden: {
@@ -81,7 +52,7 @@ export function CaseStudy() {
     },
   };
 
-  const solutionVariants = {
+  const learningVariants = {
     hidden: {
       opacity: 0,
       y: 16,
@@ -159,117 +130,25 @@ export function CaseStudy() {
         </div>
       </div>
 
-      {/* =====================================================
-          CATEGORY TABS
-      ===================================================== */}
-      <nav className="container-custom flex flex-col items-center gap-5">
-        {/* First row */}
-        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:gap-[37px]">
-          {CASES.slice(0, 4).map((c) => {
-            const isActive = c.id === activeId;
-
-            return (
-              <button
-                key={c.id}
-                onClick={() => {
-                  setActiveId(c.id);
-                  setActiveSolution(0);
-                }}
-                aria-pressed={isActive}
-                className={`
-                  flex
-                  h-[70px]
-                  w-full
-                  items-center
-                  justify-center
-                  rounded-[5px]
-                  border
-                  px-5
-                  font-nunito-sans-bold
-                  text-[14px]
-                  leading-[20px]
-                  tracking-[2%]
-
-                  transition-all
-                  duration-300
-                  ease-out
-
-                  sm:h-[80px]
-                  sm:text-[16px]
-                  sm:leading-[23px]
-
-                  lg:h-[91px]
-                  lg:w-[348px]
-                  lg:text-[18px]
-                  lg:leading-[26px]
-                  lg:tracking-[4%]
-
-                  ${
-                    isActive
-                      ? "scale-[1.015] border-transparent bg-[#FEBC5A] text-black shadow-[0_8px_20px_rgba(254,188,90,0.22)]"
-                      : "border-[#D9D9D9] bg-white text-[#5B5B5B] shadow-[0_3px_8px_rgba(0,0,0,0.12)] hover:-translate-y-[2px] hover:border-transparent hover:bg-[#FEBC5A] hover:text-black hover:shadow-[0_8px_18px_rgba(254,188,90,0.2)]"
-                  }
-                `}
-              >
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Second row */}
-        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:flex lg:justify-center lg:gap-[37px]">
-          {CASES.slice(4, 7).map((c) => {
-            const isActive = c.id === activeId;
-
-            return (
-              <button
-                key={c.id}
-                onClick={() => {
-                  setActiveId(c.id);
-                  setActiveSolution(0);
-                }}
-                aria-pressed={isActive}
-                className={`
-                  flex
-                  h-[70px]
-                  w-full
-                  items-center
-                  justify-center
-                  rounded-[5px]
-                  border
-                  px-5
-                  font-nunito-sans-bold
-                  text-[14px]
-                  leading-[20px]
-                  tracking-[2%]
-
-                  transition-all
-                  duration-300
-                  ease-out
-
-                  sm:h-[80px]
-                  sm:text-[16px]
-                  sm:leading-[23px]
-
-                  lg:h-[91px]
-                  lg:w-[348px]
-                  lg:text-[18px]
-                  lg:leading-[26px]
-                  lg:tracking-[4%]
-
-                  ${
-                    isActive
-                      ? "scale-[1.015] border-transparent bg-[#FEBC5A] text-black shadow-[0_8px_20px_rgba(254,188,90,0.22)]"
-                      : "border-[#D9D9D9] bg-white text-[#5B5B5B] shadow-[0_3px_8px_rgba(0,0,0,0.12)] hover:-translate-y-[2px] hover:border-transparent hover:bg-[#FEBC5A] hover:text-black hover:shadow-[0_8px_18px_rgba(254,188,90,0.2)]"
-                  }
-                `}
-              >
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
+      <nav aria-label="Case study categories" className="container-custom flex flex-wrap justify-center gap-4">
+        {entries.map((entry) => (
+          <button
+            type="button"
+            key={entry.id}
+            onClick={() => {
+              setSelectedId(entry.id);
+              setSelectedLearning(0);
+            }}
+            aria-pressed={entry.id === active.id}
+            className={`min-h-[70px] w-full rounded-[5px] border px-5 py-3 font-nunito-sans-bold shadow-sm transition-colors sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] ${
+              entry.id === active.id
+                ? "border-transparent bg-[#FEBC5A] text-black"
+                : "border-[#D9D9D9] bg-white text-[#5B5B5B] hover:bg-[#FEBC5A] hover:text-black"
+            }`}
+          >
+            {entry.category}
+          </button>
+        ))}
       </nav>
 
       {/* =====================================================
@@ -277,7 +156,7 @@ export function CaseStudy() {
       ===================================================== */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={activeId}
+          key={active.id}
           variants={contentVariants}
           initial="hidden"
           animate="visible"
@@ -290,7 +169,7 @@ export function CaseStudy() {
           {/* =================================================
               HERO
           ================================================= */}
-          <section className="relative mt-24 bg-[#439897] pt-8 pb-24 sm:pt-10 sm:pb-28 lg:pt-10 lg:pb-32">
+          <section className="relative mt-24 bg-[#439897] pt-8 pb-44 sm:pt-10 sm:pb-28 lg:pt-10 lg:pb-44">
             <div className="container-custom relative z-10 flex flex-col items-center justify-around gap-3 px-4 text-center sm:flex-row sm:text-left">
               <h1 className="font-avenir tracking-tight text-white">
                 <span className="text-[32px] font-bold leading-[40px] sm:text-[40px] sm:leading-[48px] lg:text-[48px] lg:leading-[58px]">
@@ -316,7 +195,7 @@ export function CaseStudy() {
                 }}
                 className="font-nunito-sans-bold text-[16px] leading-[22px] tracking-[2%] text-white sm:text-[18px] sm:leading-[24px] lg:text-[22px] lg:leading-[26px]"
               >
-                {active.badge}
+                {active.title}
               </motion.p>
             </div>
           </section>
@@ -325,7 +204,7 @@ export function CaseStudy() {
               CASE DETAILS
           ================================================= */}
           <section className="casestudydiv">
-            <div className="container-custom relative z-20 -top-[100px] lg:-top-[100px]">
+            <div className="container-custom relative z-20 -top-[100px] lg:-top-[148px]">
               <motion.div
                 initial={{
                   opacity: 0,
@@ -340,16 +219,16 @@ export function CaseStudy() {
                   delay: 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="rounded-[5px] bg-white px-6 py-6 shadow-[0_4px_12px_rgba(0,0,0,0.12)] sm:px-8 sm:py-7 lg:px-11 lg:py-8"
+                className="rounded-[12px] border border-[#0000001C] bg-white px-6 py-6 shadow-[4px_4px_12px_rgba(0,0,0,0.12)] sm:px-8 sm:py-7 lg:px-11 lg:py-8"
               >
                 <h2 className="font-nunito-sans-bold text-[28px] leading-[36px] text-[#0D1E1E] sm:text-[34px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px]">
                   Case Details
                 </h2>
 
-                <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-6 lg:gap-x-8 lg:gap-y-0">
-                  {detailItems.map((item, index) => (
+                <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-4 lg:gap-x-8">
+                  {active.details.map((item, index) => (
                     <motion.div
-                      key={item.label}
+                      key={index}
                       initial={{
                         opacity: 0,
                         y: 18,
@@ -365,8 +244,10 @@ export function CaseStudy() {
                       className="flex flex-col items-center text-center"
                     >
                       <span className="flex h-[60px] w-[60px] items-center justify-center rounded-[5px] bg-[#439897] sm:h-[70px] sm:w-[70px] lg:h-[80px] lg:w-[80px]">
-                        <img
-                          src={item.icon.src}
+                        <Image
+                          src={clientIcon.src}
+                          width={44}
+                          height={44}
                           alt=""
                           className="h-[34px] w-[34px] object-contain sm:h-[40px] sm:w-[40px] lg:h-[44px] lg:w-[44px]"
                         />
@@ -383,132 +264,6 @@ export function CaseStudy() {
                   ))}
                 </div>
 
-                {/* BROCHURE */}
-                <div className="mt-7 flex flex-col gap-5 border-t border-[#E5E5E5] pt-6 sm:flex-row sm:items-center sm:justify-between lg:mt-8 lg:pt-7">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-                    <span className="font-nunito-sans-bold text-[28px] leading-[36px] text-[#0D1E1E] sm:text-[34px] sm:leading-[42px] lg:text-[40px] lg:leading-[48px]">
-                      BROCHURE
-                    </span>
-
-                    <span className="max-w-[380px] font-nunito-sans text-[18px] tracking-[2%] text-[#5B5B5B] sm:text-[16px] lg:text-[18px] lg:tracking-[4%]">
-                      Service documents and brochures will be available here.
-                    </span>
-                  </div>
-
-<div className="flex flex-wrap gap-[14px]">
-  <button
-    type="button"
-    className="
-      inline-flex
-      h-[50px]
-      w-full
-      max-w-[260px]
-      items-center
-      justify-center
-      gap-3
-      rounded-[5px]
-      bg-gradient-to-r
-      from-[#FEBC5A]
-      to-[#FEBC5A]
-      px-4
-      font-nunito-sans
-      text-[15px]
-      tracking-[2%]
-      text-black
-
-      transition-all
-      duration-300
-
-      hover:-translate-y-[2px]
-      hover:shadow-lg
-
-      sm:h-[55px]
-      sm:text-[16px]
-      sm:tracking-[3%]
-
-      lg:w-[260px]
-      lg:text-[18px]
-      lg:tracking-[4%]
-    "
-  >
-    BROCHURE.DOC
-
-    <Image
-      src={Downloadiconcasestudy}
-      alt=""
-      width={24}
-      height={24}
-      className="
-        h-[18px]
-        w-[18px]
-        object-contain
-
-        sm:h-[21px]
-        sm:w-[21px]
-
-        lg:h-[24px]
-        lg:w-[24px]
-      "
-    />
-  </button>
-
-  <button
-    type="button"
-    className="
-      inline-flex
-      h-[50px]
-      w-full
-      max-w-[260px]
-      items-center
-      justify-center
-      gap-3
-      rounded-[5px]
-      bg-gradient-to-r
-      from-[#FEBC5A]
-      to-[#FEBC5A]
-      px-4
-      font-nunito-sans
-      text-[15px]
-      tracking-[2%]
-      text-black
-
-      transition-all
-      duration-300
-
-      hover:-translate-y-[2px]
-      hover:shadow-lg
-
-      sm:h-[55px]
-      sm:text-[16px]
-      sm:tracking-[3%]
-
-      lg:w-[260px]
-      lg:text-[18px]
-      lg:tracking-[4%]
-    "
-  >
-    BROCHURE.PDF
-
-    <Image
-      src={Downloadiconcasestudy}
-      alt=""
-      width={24}
-      height={24}
-      className="
-        h-[18px]
-        w-[18px]
-        object-contain
-
-        sm:h-[21px]
-        sm:w-[21px]
-
-        lg:h-[24px]
-        lg:w-[24px]
-      "
-    />
-  </button>
-</div>
-                </div>
               </motion.div>
             </div>
           </section>
@@ -535,8 +290,8 @@ export function CaseStudy() {
               className="relative mx-auto w-full min-w-0 max-w-[430px] overflow-hidden"
             >
               <Image
-                src={summaryimage}
-                alt={`Case work for ${active.badge}`}
+                src={summaryImage}
+                alt=""
                 width={900}
                 height={900}
                 sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 430px, 430px"
@@ -561,75 +316,27 @@ export function CaseStudy() {
               }}
               className="w-full min-w-0 max-w-full"
             >
-              <h2 className="font-avenir text-[28px] font-extrabold leading-[36px] tracking-normal text-[#0D1E1E] sm:text-[34px] sm:leading-[42px] lg:text-[40px] lg:leading-[49px]">
-                Summary Of The{" "}
-                <span className="text-[#439897]">
-                  {active.summaryTitle.replace("Summary Of The ", "")}
-                </span>
+              <h2 className="font-avenir text-[28px] font-extrabold text-[#0D1E1E] sm:text-[34px] lg:text-[40px]">
+                {caseSections.summary}
               </h2>
-
-              <div className="mt-5 space-y-4">
-                {active.intro.map((p) => (
-                  <p
-                    key={p}
-                    className="font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[15px] sm:leading-[24px] lg:text-[16px] lg:leading-[26px]"
-                  >
-                    {p}
-                  </p>
-                ))}
+              <div className="mt-5 whitespace-pre-line font-nunito-sans leading-relaxed text-[#5B5B5B]">
+                <CaseContent value={active.summary} />
               </div>
-
-              <h3 className="mt-8 font-nunito-sans-bold text-[17px] leading-[23px] tracking-[0.04em] text-[#000000] sm:text-[18px] sm:leading-[24px] lg:text-[20px] lg:leading-[26px]">
-                {active.problemTitle}
-              </h3>
-
-              <p className="mt-3 font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[15px] sm:leading-[24px] lg:text-[16px] lg:leading-[26px]">
-                {active.problem}
-              </p>
-
-              <ul className="mt-4 space-y-2">
-                {active.bullets.map((b) => (
-                  <li
-                    key={b}
-                    className="flex items-center gap-3 font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[15px] sm:leading-[24px] lg:text-[16px] lg:leading-[26px]"
-                  >
-                    <span className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#000000]">
-                      <span className="h-[8px] w-[8px] rounded-full bg-[#439897]" />
-                    </span>
-
-                    <span>
-                      {b.includes("2 million dollars") ? (
-                        <>
-                          Litigation amount up to{" "}
-                          <span className="text-[#439897]">
-                            2 million dollars
-                          </span>
-                        </>
-                      ) : (
-                        b
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <h3 className="mt-8 font-nunito-sans-bold text-[17px] leading-[23px] tracking-[0.04em] text-[#000000] sm:text-[18px] sm:leading-[24px] lg:text-[20px] lg:leading-[26px]">
-                {active.approachTitle}
-              </h3>
-
-              <p className="mt-3 font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[15px] sm:leading-[24px] lg:text-[16px] lg:leading-[26px]">
-                {active.approach}
-              </p>
+              {(["problem", "approach"] as const).map((section) => (
+                <div key={section} className="mt-8">
+                  <h3 className="font-nunito-sans-bold text-xl text-[#0D1E1E]">{caseSections[section]}</h3>
+                  <div className="mt-3 whitespace-pre-line font-nunito-sans leading-relaxed text-[#5B5B5B]">
+                    <CaseContent value={active[section]} />
+                  </div>
+                </div>
+              ))}
             </motion.div>
           </section>
 
-          {/* =================================================
-              ATTORNEY
-          ================================================= */}
           <section
             className="mt-14 bg-cover bg-center bg-no-repeat"
             style={{
-              backgroundImage: `url(${attorneyBackground.src})`,
+              backgroundImage: `url(${practiceBackground.src})`,
             }}
           >
             <div className="container-custom mx-auto flex min-h-[300px] items-center px-4 py-12 sm:min-h-[330px] sm:py-14 lg:min-h-[360px] lg:py-16">
@@ -654,23 +361,12 @@ export function CaseStudy() {
                   className="w-full max-w-[900px] min-w-0"
                 >
                   <h2 className="font-avenir text-[28px] font-extrabold leading-[36px] text-[#0D1E1E] sm:text-[34px] sm:leading-[42px] lg:text-[40px] lg:leading-[49px]">
-                    Attorney In This Case:
+                    {caseSections.goodPractice}
                   </h2>
 
-                  <p className="mt-5 font-nunito-sans-bold text-[16px] leading-[22px] tracking-[0.04em] text-[#006C6E] sm:mt-6 sm:text-[18px] sm:leading-[24px] lg:text-[20px] lg:leading-[26px]">
-                    {active.attorney.name}
-                  </p>
-
-                  <p className="mt-1 font-nunito-sans text-[14px] leading-[21px] tracking-[0.04em] text-[#5B5B5B] sm:text-[16px] sm:leading-[24px] lg:text-[18px] lg:leading-[26px]">
-                    {active.attorney.role}
-                  </p>
-
-                  <p className="mt-5 max-w-[850px] font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:mt-6 sm:text-[16px] sm:leading-[24px] lg:text-[18px] lg:leading-[26px]">
-                    <span className="font-nunito-sans-bold text-[#0D1E1E]">
-                      Why choose this Lawyer:
-                    </span>{" "}
-                    {active.attorney.why}
-                  </p>
+                  <div className="mt-5 max-w-[850px] whitespace-pre-line font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:mt-6 sm:text-[16px] sm:leading-[24px] lg:text-[18px] lg:leading-[26px]">
+                    <CaseContent value={active.goodPractice} />
+                  </div>
                 </motion.div>
 
                 {/* IMAGE */}
@@ -693,8 +389,8 @@ export function CaseStudy() {
                   className="relative mx-auto h-auto w-full max-w-[300px] shrink-0 sm:max-w-[345px] lg:h-[340px] lg:w-[380px] lg:max-w-none"
                 >
                   <Image
-                    src={attorneySideImage}
-                    alt={active.attorney.name}
+                    src={practiceSideImage}
+                    alt=""
                     width={380}
                     height={340}
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 345px, 380px"
@@ -705,20 +401,21 @@ export function CaseStudy() {
             </div>
           </section>
 
-          {/* =================================================
-              SOLUTIONS
-          ================================================= */}
           <section className="container-custom mx-auto mt-16 px-4 sm:mt-20 lg:mt-24">
-            {/* Tabs */}
+            {/* <h2 className="mb-5 font-avenir text-[28px] font-extrabold text-[#0D1E1E] sm:text-[34px] lg:text-[40px]">
+              Key Learnings
+            </h2> */}
             <div className="flex justify-start lg:justify-end">
-              <div className="flex w-fit border-b border-dashed border-[#8A8A8A]">
-                {active.solutions.map((s, i) => {
-                  const isActive = i === activeSolution;
+              <div className="flex w-fit max-w-full flex-wrap border-b border-dashed border-[#8A8A8A]">
+                {active.learnings.map((_, i) => {
+                  const isActive = i === activeLearning;
 
                   return (
                     <button
-                      key={s.label}
-                      onClick={() => setActiveSolution(i)}
+                      type="button"
+                      key={i}
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedLearning(i)}
                       className={`
                         relative
                         min-w-[95px]
@@ -750,11 +447,11 @@ export function CaseStudy() {
                         }
                       `}
                     >
-                      {s.label}
+                      Learning {i + 1}
 
                       {isActive && (
                         <motion.span
-                          layoutId="solution-active-line"
+                          layoutId="learning-active-line"
                           transition={{
                             type: "spring",
                             stiffness: 450,
@@ -769,12 +466,11 @@ export function CaseStudy() {
               </div>
             </div>
 
-            {/* SOLUTION CONTENT */}
-            <div className="mt-7 sm:mt-8 lg:mt-9">
+            <div aria-live="polite" className="mt-7 sm:mt-8 lg:mt-9">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeSolution}
-                  variants={solutionVariants}
+                  key={activeLearning}
+                  variants={learningVariants}
                   initial="hidden"
                   animate="visible"
                   exit="exit"
@@ -783,17 +479,9 @@ export function CaseStudy() {
                     ease: "easeOut",
                   }}
                 >
-                  <p className="font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[16px] sm:leading-[24px] lg:text-[18px] lg:leading-[26px]">
-                    {active.solutions[activeSolution]!.body}
-                  </p>
-
-                  <h3 className="mt-7 font-nunito-sans-bold text-[17px] leading-[23px] tracking-[0.04em] text-[#000000] sm:mt-8 sm:text-[18px] sm:leading-[24px] lg:mt-9 lg:text-[20px] lg:leading-[26px]">
-                    {active.solutions[activeSolution]!.heading}
-                  </h3>
-
-                  <p className="mt-3 font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[16px] sm:leading-[24px] lg:text-[18px] lg:leading-[26px]">
-                    {active.solutions[activeSolution]!.outcome}
-                  </p>
+                  <div className="font-nunito-sans text-[14px] leading-[22px] tracking-[0.04em] text-[#5B5B5B] sm:text-[16px] sm:leading-[24px] lg:text-[18px] lg:leading-[26px]">
+                    <CaseContent value={active.learnings[activeLearning]} />
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>

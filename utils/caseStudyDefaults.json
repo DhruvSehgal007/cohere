@@ -1,0 +1,418 @@
+[
+  {
+    "id": "trauma-informed-practice",
+    "category": "Trauma-Informed Practice",
+    "title": "When a smile is mistaken for an absence of trauma",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Workplace sexual harassment inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Trauma-informed evidence assessment and mitigation of unconscious bias"
+      }
+    ],
+    "summary": "During an inquiry into a complaint of workplace sexual harassment, the Internal Committee reviewed CCTV footage capturing the conduct of the aggrieved woman shortly after the alleged incident. The footage showed the woman smiling. This led some members to question whether the alleged incident had indeed been unwelcome or distressing. There was an implicit expectation that a person who had experienced sexual harassment would display visible signs of distress. The footage, rather than being assessed for its evidentiary value, was beginning to influence perceptions about the credibility of the complainant.",
+    "problem": "The challenge was not the availability of evidence but the lens through which the evidence was being interpreted. The assessment was being influenced by preconceived notions of how a person experiencing sexual harassment should behave. Such expectations can introduce unconscious bias into an inquiry, particularly when members are unfamiliar with the diversity of human responses to trauma and distress.",
+    "approach": "Our expert facilitated a discussion with the Internal Committee on the complexities of human behavioural responses to distressing experiences. The Committee was sensitised to the fact that smiling, nervous laughter, maintaining social composure or continuing with routine activities may be ways in which individuals attempt to regulate their emotions, regain a sense of control or restore a sense of normalcy. Equally, the Committee was advised that such behaviour cannot, by itself, establish that a person has experienced trauma. The focus was redirected towards an objective assessment of the evidence, rather than speculative interpretations of the complainant’s emotional state or outward demeanour.",
+    "learnings": [
+      "There is no prescribed response to trauma. Human responses to distress are diverse. The absence of visible distress does not necessarily indicate the absence of an unwelcome experience.",
+      "Evidence and its interpretation are distinct. CCTV footage may objectively capture behaviour, but the meaning attributed to that behaviour can be highly subjective. Investigators must distinguish observation from inference.",
+      "Trauma-informed practice is not a presumption of guilt. Being trauma-informed does not require investigators to accept an allegation as established. It requires them to eliminate stereotypical expectations and unsupported assumptions from their assessment of credibility and evidence."
+    ],
+    "goodPractice": "Internal Committees should consciously examine whether their assessment of evidence is being influenced by expectations of how an aggrieved person ought to behave. Where behavioural responses appear inconsistent with such expectations, the Committee should seek contextual clarification rather than draw adverse inferences based on demeanour alone. A trauma-informed inquiry strengthens procedural fairness by ensuring that findings are based on evidence rather than stereotypes about human behaviour."
+  },
+  {
+    "id": "jurisdiction",
+    "category": "Jurisdiction",
+    "title": "When a workplace complaint extends beyond sexual harassment",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Statutory inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Determination of jurisdiction and scope of inquiry"
+      }
+    ],
+    "summary": "An employee raised a complaint encompassing several workplace interactions and grievances. While some allegations potentially fell within the statutory definition of sexual harassment, others concerned broader interpersonal and workplace issues.",
+    "problem": "The Internal Committee needed to distinguish between allegations attracting its statutory jurisdiction and other workplace grievances, without dismissing contextual information that could be relevant to understanding the complaint.",
+    "approach": "The jurisdictional assessment focused on the nature of the alleged conduct, its workplace nexus and the statutory definition of sexual harassment. The distinction between a prima facie determination of jurisdiction and a determination on the merits of an allegation was maintained.",
+    "learnings": [
+      "Assuming jurisdiction does not amount to substantiating an allegation.",
+      "Not every instance of inappropriate workplace conduct constitutes sexual harassment.",
+      "Conduct that does not independently constitute sexual harassment may nevertheless provide relevant context."
+    ],
+    "goodPractice": "Internal Committees should undertake and document a reasoned jurisdictional assessment before proceeding with an inquiry, without prematurely determining the merits of the complaint."
+  },
+  {
+    "id": "third-party-investigations",
+    "category": "Third-Party Investigations",
+    "title": "When the workplace extends beyond the employer’s own workforce",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member and Legal Advisor"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Third-party workplace sexual harassment complaint"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Cross-organisational responsibilities"
+      }
+    ],
+    "summary": "A complaint of sexual harassment involved individuals engaged by different organisations operating within a shared commercial ecosystem. The employment relationship of the complainant differed from that of the person against whom the allegations were raised.",
+    "problem": "The employment arrangements complicated access to records, coordination between organisations, implementation of protective measures and determination of the appropriate statutory response. There was a risk that each organisation would regard the matter as the responsibility of the other.",
+    "approach": "Our expert advised on distinguishing the respective statutory and contractual responsibilities of the organisations involved. Attention was directed towards establishing the workplace nexus, securing relevant records, identifying appropriate protective measures and examining the mechanisms available for obtaining cooperation from the third-party organisation.",
+    "learnings": [
+      "Workplace sexual harassment obligations are not confined to direct employment relationships.",
+      "Contractual arrangements must be examined alongside statutory responsibilities.",
+      "Organisational boundaries should not become barriers to accessing redressal."
+    ],
+    "goodPractice": "Organisations should establish third-party complaint-handling protocols and incorporate appropriate cooperation, evidence preservation and workplace safety obligations into their commercial agreements."
+  },
+  {
+    "id": "internal-committee-constitution",
+    "category": "Internal Committee Constitution",
+    "title": "When members of the Internal Committee are themselves potential witnesses",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Statutory inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Conflict management and statutory constitution"
+      }
+    ],
+    "summary": "Following receipt of a complaint of workplace sexual harassment, the Internal Committee undertook a preliminary review of its constitution and the involvement of its members in the circumstances surrounding the complaint. It emerged that certain members could themselves be direct or indirect witnesses to the allegations.",
+    "problem": "Their continued participation could compromise the independence of the inquiry. However, their recusal also created a concern regarding the statutory composition of the Committee. Simply proceeding with the remaining members was not an appropriate solution.",
+    "approach": "A conflict check was undertaken before the substantive inquiry commenced. Members identified as potential witnesses were excluded from participation in the inquiry. The resulting requirement for additional membership was referred to the employer as the constituting authority. Following reconstitution, the members undertook a fresh conflict check.",
+    "learnings": [
+      "Statutory constitution and case-specific impartiality are distinct requirements.",
+      "An IC member cannot appropriately discharge both adjudicatory and evidentiary roles in the same inquiry.",
+      "Recusal must be accompanied by an assessment of whether the Committee remains validly constituted."
+    ],
+    "goodPractice": "Every inquiry should commence with a documented conflict check. Employers should have mechanisms for timely reconstitution of Internal Committees where conflicts arise."
+  },
+  {
+    "id": "cross-examination",
+    "category": "Cross-Examination",
+    "title": "Protecting the right to cross-examine without permitting an oppressive inquiry",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Statutory inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Natural justice and management of cross-examination"
+      }
+    ],
+    "summary": "During an inquiry, a party submitted an extensive questionnaire for cross-examination of a witness. The questions included relevant evidentiary queries alongside repetitive and potentially irrelevant questions. The party subsequently raised objections concerning the restriction of questions and access to witness responses.",
+    "problem": "The Internal Committee was required to preserve a meaningful opportunity to challenge evidence while preventing the cross-examination process from becoming repetitive, oppressive or unnecessarily prolonged.",
+    "approach": "The Committee reviewed the questions for relevance and permitted those that materially assisted the inquiry. The reasons for regulating the scope of cross-examination were documented. The Committee also resolved to provide the witness responses to both parties and permit limited follow-up questions arising from those responses.",
+    "learnings": [
+      "The right to cross-examine is not an unrestricted right to ask every question proposed.",
+      "Restrictions on cross-examination must be reasoned rather than arbitrary.",
+      "Trauma-sensitive procedures and principles of natural justice can coexist."
+    ],
+    "goodPractice": "Internal Committees should establish a structured cross-examination protocol that provides meaningful opportunities to challenge evidence while excluding irrelevant, repetitive, intimidating or badgering questions."
+  },
+  {
+    "id": "evidence-assessment",
+    "category": "Evidence Assessment",
+    "title": "Reading digital evidence beyond the screenshot",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Workplace investigation"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Electronic and circumstantial evidence"
+      }
+    ],
+    "summary": "An inquiry involved allegations supported by electronic communications, screenshots, call records and witness accounts. The Committee was required to assess these materials alongside the parties’ respective explanations and the chronology of their interactions.",
+    "problem": "Different forms of electronic evidence establish different things. A call record may establish that communication occurred without establishing its contents. A screenshot may capture a particular exchange without reflecting its wider context. Treating all electronic evidence as equally conclusive could distort the assessment.",
+    "approach": "The Committee examined the documentary and electronic material alongside the parties’ depositions, chronology of disclosures and witness evidence. The assessment distinguished between what the records directly established and what required further corroboration or inference.",
+    "learnings": [
+      "The existence of digital evidence does not automatically establish the interpretation placed upon it.",
+      "Context, chronology and corroboration are central to evidentiary assessment.",
+      "Investigators must distinguish established facts from reasonable inferences and speculation."
+    ],
+    "goodPractice": "Internal Committees should adopt an allegation-wise evidence assessment framework that records the relevance, limitations and evidentiary weight of each material relied upon."
+  },
+  {
+    "id": "unconscious-bias",
+    "category": "Unconscious Bias",
+    "title": "When professional excellence influences perceptions of personal conduct",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Workplace sexual harassment inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Recognition of organisational and performance bias"
+      }
+    ],
+    "summary": "A complaint of sexual harassment was raised against a senior employee who was highly regarded within the organisation and considered commercially valuable. The employee’s professional reputation and contribution to the business began influencing discussions surrounding the complaint.",
+    "problem": "The organisation’s perception of the employee as a successful professional risked becoming a substitute for an objective assessment of the allegations. The assumption that a valuable or respected employee was less likely to engage in inappropriate conduct introduced an extraneous consideration into the process.",
+    "approach": "Our expert raised concerns regarding the influence of professional standing and commercial considerations on the inquiry process. The concerns regarding bias were formally escalated, and the expert’s disagreement with the subsequent handling of the matter was placed on record.",
+    "learnings": [
+      "Professional competence and inappropriate personal conduct can coexist.",
+      "Seniority and commercial value can create unconscious organisational bias.",
+      "A person’s professional reputation cannot substitute for an assessment of evidence."
+    ],
+    "goodPractice": "Internal Committees should consciously identify and exclude considerations of business value, professional reputation, seniority and organisational popularity from their determination of allegations."
+  },
+  {
+    "id": "inquiry-independence",
+    "category": "Inquiry Independence",
+    "title": "When business considerations enter the inquiry room",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Inquiry governance"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Independence of the statutory mechanism"
+      }
+    ],
+    "summary": "During an inquiry involving a senior employee, discussions concerning the matter increasingly extended beyond the evidence and applicable legal framework. Concerns regarding business implications and the consequences of disciplinary action began affecting the progress of the inquiry.",
+    "problem": "The independence of the Internal Committee was threatened by considerations that fell outside its statutory mandate. The involvement of senior management also created concerns regarding the ability of Committee members to exercise independent judgment.",
+    "approach": "Our expert formally raised concerns regarding bias and the influence of extraneous considerations on the inquiry. Professional disagreement was documented rather than allowing the appearance of consensus to conceal concerns about the integrity of the process.",
+    "learnings": [
+      "Employer support for an inquiry must not translate into employer control over its findings.",
+      "Management hierarchy cannot override the statutory independence of the Internal Committee.",
+      "Recording dissent is an important safeguard against compromised decision-making."
+    ],
+    "goodPractice": "Organisations should establish clear governance boundaries between management and Internal Committees, including mechanisms for reporting interference and documenting independent or dissenting opinions."
+  },
+  {
+    "id": "confidentiality",
+    "category": "Confidentiality",
+    "title": "Balancing statutory confidentiality with procedural transparency",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Statutory inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Confidentiality and controlled disclosure"
+      }
+    ],
+    "summary": "During an inquiry, questions arose regarding access to witness responses, electronic evidence and the handling of sensitive inquiry communications. The parties raised concerns regarding their ability to respond to material being considered by the Committee.",
+    "problem": "The Internal Committee needed to distinguish between prohibited disclosure of confidential inquiry information and disclosure necessary to ensure procedural fairness. An excessively restrictive interpretation of confidentiality could undermine natural justice, while unrestricted circulation could compromise the privacy of participants.",
+    "approach": "The Committee considered the disclosure requests in the context of the inquiry process and the parties’ opportunity to respond. It resolved to provide relevant witness responses to both parties and permit appropriate clarification arising from those responses.",
+    "learnings": [
+      "Confidentiality is not synonymous with withholding evidence from parties entitled to respond to it.",
+      "Disclosure within a statutory inquiry must be distinguished from unauthorised circulation outside it.",
+      "Access to inquiry material should be purpose-specific and appropriately controlled."
+    ],
+    "goodPractice": "Internal Committees should establish documented information-sharing protocols that reconcile statutory confidentiality with natural justice, secure record management and controlled access to sensitive information."
+  },
+  {
+    "id": "conciliation",
+    "category": "Conciliation",
+    "title": "When a settlement does not bring an end to the workplace concern",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Complaint resolution"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Voluntariness and sustainability of resolution"
+      }
+    ],
+    "summary": "An employee initially pursued an alternative resolution to her workplace sexual harassment concerns. Subsequently, she reported further incidents and expressed dissatisfaction with the absence of meaningful behavioural correction. She requested that the matter proceed to a formal inquiry.",
+    "problem": "An initial attempt at resolution had not necessarily addressed the underlying workplace concern. The Internal Committee needed to respond to the subsequent allegations without treating the employee’s earlier willingness to resolve the matter as a barrier to accessing the statutory mechanism.",
+    "approach": "The Committee proceeded to examine the allegations through a formal inquiry, taking into account the subsequent conduct reported by the employee. Confidentiality, non-retaliation and protective arrangements were addressed as part of the inquiry process.",
+    "learnings": [
+      "The willingness to explore an alternative resolution should not be mistaken for acceptance of the conduct complained of.",
+      "Resolution mechanisms must address behavioural change and workplace safety.",
+      "Subsequent conduct and alleged non-compliance require appropriate consideration under the statutory framework."
+    ],
+    "goodPractice": "Conciliation terms should be specific, voluntary, actionable and capable of being monitored. Employees should be informed of the remedies available in the event of non-compliance with a statutory settlement."
+  },
+  {
+    "id": "interim-measures",
+    "category": "Interim Measures",
+    "title": "Protecting employees without prejudging the complaint",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Statutory inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Interim workplace arrangements"
+      }
+    ],
+    "summary": "A complaint of sexual harassment involved employees whose professional responsibilities required continuing workplace interaction. The inquiry was expected to involve several rounds of evidence collection and examination of witnesses.",
+    "problem": "Continued interaction between the parties could create discomfort, opportunities for interference or concerns regarding retaliation. At the same time, interim arrangements could themselves disadvantage either party if implemented without adequate consideration of their employment responsibilities.",
+    "approach": "The Committee considered arrangements to minimise direct interaction between the parties while seeking to ensure that neither suffered employment-related prejudice. Changes concerning reporting, supervision and workplace interaction were implemented in coordination with the employer.",
+    "learnings": [
+      "Interim measures are protective, not punitive.",
+      "Effective protection does not invariably require removing an employee from the workplace.",
+      "Reporting relationships, supervision and professional opportunities must be considered when designing interim arrangements."
+    ],
+    "goodPractice": "Interim measures should be individually tailored, proportionate, documented and periodically reviewed. Their implementation should not communicate a premature determination of guilt."
+  },
+  {
+    "id": "retaliation-and-victimisation",
+    "category": "Retaliation and Victimisation",
+    "title": "When making a complaint becomes another source of vulnerability",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Workplace sexual harassment inquiry"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Post-complaint conduct and protection from retaliation"
+      }
+    ],
+    "summary": "Following an initial complaint, an employee reported further interactions in which she alleged that she was being blamed for the consequences of having raised her concerns. She also reported continued attempts to regulate her workplace interactions with other colleagues.",
+    "problem": "The employee’s decision to speak up potentially created a new source of workplace vulnerability. The Committee was required to examine the subsequent allegations while ensuring that the inquiry process itself did not expose participants to further intimidation or interference.",
+    "approach": "The subsequent allegations were examined as part of the inquiry process. Non-retaliation obligations were reiterated, restrictions on contact with persons connected with the inquiry were communicated, and protective workplace arrangements were implemented.",
+    "learnings": [
+      "The period following a complaint can create additional workplace risks.",
+      "Retaliation may manifest through interpersonal pressure, intimidation or interference with professional relationships.",
+      "Protection from retaliation must extend to witnesses and other inquiry participants."
+    ],
+    "goodPractice": "Non-retaliation safeguards should be operational rather than merely declaratory. Organisations should establish reporting channels, monitoring mechanisms and appropriate responses to alleged retaliation during and after an inquiry."
+  },
+  {
+    "id": "complaint-handling",
+    "category": "Complaint Handling",
+    "title": "When the first point of contact becomes a barrier to redressal",
+    "details": [
+      {
+        "label": "Client",
+        "value": "Confidential"
+      },
+      {
+        "label": "Role",
+        "value": "External Member and Advisor"
+      },
+      {
+        "label": "Nature of engagement",
+        "value": "Complaint-handling intervention"
+      },
+      {
+        "label": "Area of intervention",
+        "value": "Early disclosures and referral protocols"
+      }
+    ],
+    "summary": "An employee approached an organisational representative with concerns regarding workplace conduct. The initial interaction developed into a series of informal conversations before the statutory mechanism was appropriately engaged. The handling of the disclosure created concerns regarding role boundaries, confidentiality and the employee’s experience of seeking redressal.",
+    "problem": "Individuals receiving early disclosures may be well-intentioned but may not possess the legal or trauma-informed competencies required to handle sensitive complaints. Repeated conversations can create complainant fatigue, inconsistent records, erosion of trust and unnecessary dissemination of sensitive information.",
+    "approach": "Our advisory approach emphasised the importance of timely engagement of the Internal Committee, clear role boundaries and avoiding parallel fact-finding by individuals outside the statutory mechanism. The distinction between receiving a disclosure, providing immediate support and conducting an inquiry was emphasised.",
+    "learnings": [
+      "Receiving a disclosure does not confer authority to investigate it.",
+      "Multiple reporting touchpoints can increase the burden on an aggrieved person.",
+      "Even well-intentioned interventions can compromise confidentiality, independence and evidentiary integrity."
+    ],
+    "goodPractice": "Organisations should adopt an IC-first approach to potential workplace sexual harassment disclosures. HR, managers and other reporting touchpoints should be trained to facilitate access to the statutory mechanism rather than conduct preliminary investigations themselves."
+  }
+]

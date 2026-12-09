@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import downloadIcon from "@/assets/images/Keepitright/download-icon.png";
 import JudgementsImage from "@/assets/images/Resources/Judgements.png";
 import AdvisoriesImage from "@/assets/images/Resources/Advisories.png";
@@ -156,7 +157,7 @@ export default function Twincards() {
                 xl:text-[20px]
               "
             >
-              EXPLORE RESOURCES
+              EXPLORE JUDGEMENTS
 
               <Image
                 src={downloadIcon}
@@ -272,8 +273,8 @@ export default function Twincards() {
             </p>
 
             {/* BUTTON */}
-            <button
-              type="button"
+            <Link
+              href="/advisories"
               className="
                 inline-flex items-center justify-center text-center
                 mt-6
@@ -309,7 +310,7 @@ export default function Twincards() {
                 xl:text-[20px]
               "
             >
-              EXPLORE RESOURCES
+              EXPLORE ADVISORIES
 
               <Image
                 src={downloadIcon}
@@ -318,7 +319,7 @@ export default function Twincards() {
                 height={18}
                 className="h-[18px] w-[18px] sm:h-[18px] sm:w-[18px] h-[18px] w-[18px] object-contain"
               />
-            </button>
+            </Link>
           </div>
 
         </div>

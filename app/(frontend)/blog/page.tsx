@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
+import { getBlogSummaries } from "@/utils/modules/blogs";
 import BlogHero from "@/components/sections/BlogSections/BlogHero";
 import FeaturedSlider from "@/components/sections/BlogSections/FeaturedSlider";
-import FeaturedSlider2 from "@/components/sections/BlogSections/FeaturedSlider2";
 import LatestInsights from "@/components/sections/BlogSections/LatestInsights";
 import Supportresources from "@/components/sections/BlogSections/Supportresources";
 
-export default function BlogPage() {
+export const dynamic = "force-dynamic";
+
+export default async function BlogPage() {
+  const blogs = await getBlogSummaries();
+  const featured = blogs.filter((blog) => blog.featured).map(({ slug, title, description }) => ({ slug, title, description }));
   return (
     <main className="min-h-screen bg-white">
       <BlogHero />
-      <FeaturedSlider />
-      {/* <FeaturedSlider2 /> */}
-      <LatestInsights />
+      {featured.length > 0 && <FeaturedSlider featuredArticles={featured} />}
+      <LatestInsights blogs={blogs} />
       <Supportresources />
     </main>
   );

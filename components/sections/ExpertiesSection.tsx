@@ -4,13 +4,16 @@ import ClientLinkedInCard from "@/components/common/ClientLinkedInCard";
 import NewsletterForm from "@/components/common/NewsletterForm";
 
 import blogImage from "@/assets/images/Blogs/InnerBlog/bloginner.jpg";
-import { featuredArticles } from "@/components/sections/BlogSections/featuredArticles";
+import { getBlogSummaries } from "@/utils/modules/blogs";
 
 const cardClass =
   "flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#ECECEC] bg-white shadow-sm";
 const cardContentClass = "p-4 md:p-7";
-export default function ExpertiesSection() {
-  const latestBlog = featuredArticles[0];
+export default async function ExpertiesSection() {
+  const [latestBlog] = await getBlogSummaries().catch((error: unknown) => {
+    console.error("Load latest blog", error);
+    return [];
+  });
 
   return (
     <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
@@ -66,8 +69,9 @@ export default function ExpertiesSection() {
         >
           <ClientLinkedInCard />
 
+          {latestBlog && (
           <Link
-            href={latestBlog.link}
+            href={`/blog/${latestBlog.slug}`}
             className={`${cardClass} group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#439897]`}
           >
             <div className={cardContentClass}>
@@ -85,11 +89,15 @@ export default function ExpertiesSection() {
               </span>
             </div>
             <Image
-              src={blogImage}
+              src={latestBlog.image || blogImage}
               alt=""
+              width={480}
+              height={300}
+              unoptimized={!!latestBlog.image}
               className="mt-0 aspect-[16/10] w-full shrink-0 object-cover"
             />
           </Link>
+          )}
 
           {/* NEWSLETTER CARD */}
           <div

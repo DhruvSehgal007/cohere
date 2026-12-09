@@ -19,10 +19,12 @@ export default function EventContentEditor({
   value,
   onChange,
   disabled,
+  label: contentLabel = "Event content",
 }: {
   value: EventContent;
   onChange: (value: EventContent) => void;
   disabled: boolean;
+  label?: string;
 }) {
   const [showLink, setShowLink] = useState(false);
   const [url, setUrl] = useState("");
@@ -53,7 +55,7 @@ export default function EventContentEditor({
     editorProps: {
       attributes: {
         role: "textbox",
-        "aria-label": "Event content",
+        "aria-label": contentLabel,
         "aria-multiline": "true",
         "aria-required": "true",
         class:
@@ -120,7 +122,7 @@ export default function EventContentEditor({
   return (
     <div>
       <p id="event-content-label" className="mb-2 font-bold">
-        Event content
+        {contentLabel}
       </p>
       <div
         className={`overflow-hidden rounded-lg border border-[#439897]/30 bg-white focus-within:ring-2 focus-within:ring-[#439897]/15 ${disabled ? "opacity-60" : ""}`}
@@ -290,7 +292,7 @@ export default function EventContentEditor({
         <EditorContent editor={editor} aria-labelledby="event-content-label" />
       </div>
       <p className="mt-2 text-xs text-gray-500">
-        Write all event details here. Select text to make it bold or add a link.
+        Select text to make it bold or add a link.
         Press Enter for a new paragraph. Email addresses are clickable on the
         website.
       </p>

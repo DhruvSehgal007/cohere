@@ -27,6 +27,8 @@ const menuItems = [
   { label: "Enquiries", href: "/dashboard/enquiries", icon: Mail },
   { label: "Newsletter mails", href: "/dashboard/newsletter", icon: Mail },
   { label: "Events", href: "/dashboard/events", icon: CalendarDays },
+  { label: "Blogs", href: "/dashboard/blogs", icon: FileText },
+  { label: "Advisory", href: "/dashboard/advisories", icon: FileText },
   { label: "Programmes", href: "/dashboard/programmes", icon: CalendarDays },
   {
     label: "Dashboard",
@@ -61,7 +63,7 @@ const menuItems = [
     icon: Building2,
   },
   {
-    label: "Case Studies",
+    label: "Case Study",
     href: "/dashboard/case-studies",
     icon: FileText,
   },

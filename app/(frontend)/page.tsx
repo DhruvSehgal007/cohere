@@ -9,6 +9,8 @@ import CoreServices from "@/components/sections/CoreServices";
 import ExpertiesSection from "@/components/sections/ExpertiesSection";
 import SocialFeedSection from "@/components/sections/SocialFeedSection";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   return (
     <div>
