@@ -12,18 +12,19 @@ import {
   Users,
   Building2,
   FileText,
-  Settings,
   LogOut,
   ChevronLeft,
   BarChart3,
   HelpCircle,
   Share2,
   Mail,
+  KeyRound,
 } from "lucide-react";
 
 import cohereLogo from "@/assets/images/logos/cohere-logo.png";
 
 const menuItems = [
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Enquiries", href: "/dashboard/enquiries", icon: Mail },
   { label: "Newsletter mails", href: "/dashboard/newsletter", icon: Mail },
   { label: "Blogs", href: "/dashboard/blogs", icon: FileText },
@@ -32,17 +33,10 @@ const menuItems = [
   { label: "Resources", href: "/dashboard/resources", icon: FileText },
   { label: "Programmes", href: "/dashboard/programmes", icon: CalendarDays },
   {
-    label: "Dashboard",
-    href: "/dashboard",
-    icon: LayoutDashboard,
-  },
-  // --- ADDED FOR SOCIAL FEED MANAGEMENT ---
-  {
     label: "Social Feed",
     href: "/dashboard/social-feed",
     icon: Share2,
   },
-  // --- END ADDED ---
   {
     label: "Testimonials",
     href: "/dashboard/testimonials",
@@ -69,15 +63,16 @@ const menuItems = [
     icon: FileText,
   },
   {
-  label: "Stats",
-  href: "/dashboard/stats",
-  icon: BarChart3,
-},
-{
-  label: "FAQs",
-  href: "/dashboard/faqs",
-  icon: HelpCircle,
-},
+    label: "Stats",
+    href: "/dashboard/stats",
+    icon: BarChart3,
+  },
+  {
+    label: "FAQs",
+    href: "/dashboard/faqs",
+    icon: HelpCircle,
+  },
+  { label: "Change Password", href: "/dashboard/change-password", icon: KeyRound },
 ];
 const handleLogout = async () => {
   try {
@@ -139,7 +134,7 @@ export default function Sidebar({ mobile = false, onClose }: { mobile?: boolean;
                 <Icon
                   size={18}
                   strokeWidth={isActive ? 2.2 : 1.8}
-                  className={`transition-colors ${
+                  className={`shrink-0 transition-colors ${
                     isActive
                       ? "text-[#ffffff]"
                       : "text-[#0d1e1e]"
@@ -155,35 +150,6 @@ export default function Sidebar({ mobile = false, onClose }: { mobile?: boolean;
             );
           })}
         </nav>
-
-        {/* Settings */}
-        <div className="mt-8">
-          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[1.5px] text-[#0d1e1e]">
-            System
-          </p>
-
-          <Link
-            href="/dashboard/settings"
-            onClick={onClose}
-            className={`group flex h-[46px] items-center gap-3 rounded-[10px] px-3 text-[14px] font-medium transition-all duration-200 ${
-              pathname.startsWith("/dashboard/settings")
-                ? "bg-[#439897] text-[#ffffff]"
-                : "text-[#0d1e1e] hover:bg-[#439897]/10 hover:text-[#0d1e1e]"
-            }`}
-          >
-            <Settings
-              size={18}
-              strokeWidth={1.8}
-              className={
-                pathname.startsWith("/dashboard/settings")
-                  ? "text-[#ffffff]"
-                  : "text-[#0d1e1e]"
-              }
-            />
-
-            <span>Settings</span>
-          </Link>
-        </div>
       </div>
 
       {/* Bottom User Area */}

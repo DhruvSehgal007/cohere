@@ -289,6 +289,7 @@ function TestimonialsCarousel({ testimonials }: { testimonials: TestimonialField
                     className="
                       mb-5
                       flex
+                      shrink-0
                       items-center
                       gap-[3px]
                       text-[28px]
@@ -308,14 +309,20 @@ function TestimonialsCarousel({ testimonials }: { testimonials: TestimonialField
                   {/* ================= TESTIMONIAL TEXT ================= */}
                   <p
                     className={`
+                      line-clamp-6
+                      min-h-0
+                      wrap-anywhere
                       font-nunito-sans
                       text-[16px]
                       font-normal
                       leading-[1.7]
 
                       md:text-[17px]
+                      md:line-clamp-8
                       lg:text-[16px]
+                      lg:line-clamp-7
                       xl:text-[18px]
+                      xl:line-clamp-6
 
                       ${
                         isMobileActive
@@ -334,7 +341,7 @@ function TestimonialsCarousel({ testimonials }: { testimonials: TestimonialField
 
                   {/* ================= BOTTOM CONTENT ================= */}
                   {/* mt-auto keeps divider and name aligned */}
-                  <div className="mt-auto pt-0">
+                  <div className="mt-auto shrink-0 pt-0">
 
                     {/* DIVIDER */}
                     <div

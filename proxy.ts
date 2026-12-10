@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 import { verifyToken } from "@/utils/modules/auth";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const token = request.cookies.get("cohere_token")?.value;

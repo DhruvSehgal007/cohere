@@ -46,10 +46,9 @@ async function mutate(request: NextRequest) {
   if (method !== "DELETE" && (
     !fields.name || !fields.quote ||
     fields.name.length > testimonialLimits.name ||
-    fields.role.length > testimonialLimits.role ||
-    fields.quote.length > testimonialLimits.quote
+    fields.role.length > testimonialLimits.role
   )) {
-    return NextResponse.json({ message: "Enter a client name and quote, and keep all fields within their character limits." }, { status: 400 });
+    return NextResponse.json({ message: "Enter a client name and quote. The name and role can each have up to 60 characters." }, { status: 400 });
   }
   if (method !== "DELETE" && rating !== undefined && !starRatings.some((stars) => stars === rating)) {
     return NextResponse.json({ message: "Choose a rating from 1 to 5 stars." }, { status: 400 });

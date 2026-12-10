@@ -181,7 +181,7 @@ export default function Programmes({ programmes, initialDate, unavailable }: {
               href={programmeEventPath(displayedProgramme)}
               className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[7px] bg-[#FEBC5A] px-4 font-nunito-sans text-[14px] font-bold text-black transition-colors hover:bg-[#F2AD43] lg:mt-auto"
             >
-              View Details ?
+              View Details
             </Link>
             </> : (
               <p role="status" className="font-nunito-sans text-[#5B5B5B]">

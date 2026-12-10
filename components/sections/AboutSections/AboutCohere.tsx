@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import vector from "@/assets/images/About/Aboutimg.svg";
 import aboutmobile from "@/assets/images/About/about-mobile.png";
@@ -6,9 +5,12 @@ import aboutmobile from "@/assets/images/About/about-mobile.png";
 export default function AboutCohere() {
   return (
     <section className="relative overflow-hidden pb-16 sm:pb-16 md:pb-24 lg:pb-24">
-      <div className="container-custom px-4 sm:px-6">
+      <div className="container-custom relative z-10 px-4 sm:px-6">
+
         {/* TOP CONTENT */}
         <div className="flex flex-col gap-4 lg:flex-row lg:justify-between">
+
+          {/* LEFT CONTENT */}
           <div className="w-full lg:w-1/2">
             <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
               <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white">
@@ -35,6 +37,7 @@ export default function AboutCohere() {
             </h2>
           </div>
 
+          {/* RIGHT CONTENT */}
           <p
             className="
               w-full
@@ -49,47 +52,53 @@ export default function AboutCohere() {
               lg:text-[18px]
             "
           >
-            Cohere Consultants LLP is a boutique legal and compliance practice
-            with a pan-India presence, specializing in workplace laws, including
-            sexual harassment, discrimination, employment, labour, and diversity
-            & inclusion. With over 3,500 cases handled and more than 1,50,000
-            professionals trained, we bring deep expertise and practical
-            insights to every engagement.
+            Cohere is a specialist Indian workplace law practice. Our lawyers
+            serve as External Members, conduct investigations, advise employers
+            and train the people who put workplace policies into effect. HR
+            professionals, counsellors, social workers and healthcare
+            professionals bring additional perspectives to that work. Our
+            experience across India includes 5,50,000+ people trained and
+            10,000+ cases handled.
+
             <br />
             <br />
-            Our multidisciplinary team of lawyers, HR professionals,
-            counsellors, social workers, and industry experts provides
-            end-to-end support across compliance, investigations, policy
-            development, training, advisory services, and statutory reporting.
-            We have been trusted advisors to leading organizations such as HSBC,
-            Accenture, and Zomato, while also supporting government bodies and
-            international organizations on workplace compliance and policy
-            matters.
+
+            Our work has roots in the development of India’s workplace
+            protections. Before co-founding Cohere, Dr. Devika Singh led the
+            gender rights, gender-based violence and law enforcement domain at
+            the National Mission for Empowerment of Women. She contributed to
+            the work leading to the 2013 workplace sexual harassment law and
+            the 2017 maternity benefit amendment.
+
             <br />
             <br />
-            At Cohere, we go beyond legal compliance. We help organizations
-            build safe, inclusive, and respectful workplaces through practical
-            solutions, robust processes, and industry-leading expertise.
+
+            Today, the practice works across India with people who experience
+            those protections from different positions. An employee needs to
+            know where to turn. A Presiding Officer needs the authority and
+            preparation to conduct an inquiry. An employer needs to understand
+            what action follows a recommendation. All three perspectives
+            inform how we advise.
           </p>
+
         </div>
       </div>
 
       {/* RESPONSIVE IMAGE */}
       {/* RESPONSIVE IMAGE */}
-{/* RESPONSIVE IMAGE */}
-{/* RESPONSIVE IMAGE */}
 <div
   className="
     relative
-    mt-8
+    mx-auto
     w-full
+    max-w-[1920px]
+    pointer-events-none
+    mt-8
     sm:mt-10
     md:mt-12
-    lg:absolute
-    lg:bottom-0
-    lg:left-0
-    lg:mt-0
-    xl:bottom-[-20px]
+    lg:mt-[-60px]
+    xl:mt-[-100px]
+    2xl:mt-[-140px]
   "
 >
   {/* MOBILE IMAGE */}
@@ -103,9 +112,16 @@ export default function AboutCohere() {
   <Image
     src={vector}
     alt="Cohere workplace illustration"
-    className="hidden w-full h-auto object-contain sm:block"
+    className="
+      hidden
+      w-full
+      h-auto
+      object-contain
+      sm:block
+    "
   />
 </div>
+
     </section>
   );
 }

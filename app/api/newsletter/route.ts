@@ -1,3 +1,4 @@
+import { Resolver } from "node:dns/promises";
 import { NextRequest, NextResponse } from "next/server";
 import { verifyToken } from "@/utils/modules/auth";
 import { connectDB } from "@/utils/modules/db";
@@ -7,6 +8,32 @@ import { normalizeNewsletterEmail } from "@/utils/newsletter";
 
 export const runtime = "nodejs";
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+function isMissingDnsRecord(error: unknown) {
+  return error instanceof Error && "code" in error &&
+    (error.code === "ENODATA" || error.code === "ENOTFOUND");
+}
+
+async function canReceiveMail(domain: string) {
+  const resolver = new Resolver({ timeout: 2000, tries: 2 });
+  try {
+    const records = await resolver.resolveMx(domain);
+    if (records.length > 0) {
+      return records.some(({ exchange }) => exchange !== "" && exchange !== ".");
+    }
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOTFOUND") return false;
+    if (!isMissingDnsRecord(error)) throw error;
+  }
+
+  // SMTP falls back to the domain's address records when no MX record exists.
+  const addresses = await Promise.allSettled([resolver.resolve4(domain), resolver.resolve6(domain)]);
+  if (addresses.some((result) => result.status === "fulfilled" && result.value.length > 0)) return true;
+  for (const result of addresses) {
+    if (result.status === "rejected" && !isMissingDnsRecord(result.reason)) throw result.reason;
+  }
+  return false;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -37,6 +64,13 @@ export async function POST(request: NextRequest) {
     }
     if (!verified) {
       return json({ message: "reCAPTCHA failed or expired. Please check the checkbox again." }, 400);
+    }
+    try {
+      if (!(await canReceiveMail(email.split("@")[1]))) {
+        return json({ message: "This email domain cannot receive mail. Check the address and try again." }, 400);
+      }
+    } catch {
+      return json({ message: "Unable to check your email domain right now. Please try again." }, 503);
     }
     // Wait for the unique index before accepting writes, including concurrent first submissions.
     await NewsletterSubscriber.init();

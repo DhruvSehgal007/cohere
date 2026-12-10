@@ -3,8 +3,10 @@ import mongoose, { Schema, Model } from "mongoose";
 export interface IUser {
   name: string;
   email: string;
+  username?: string;
   password: string;
   role: "admin" | "user";
+  sessionVersion?: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -29,12 +31,14 @@ const userSchema = new Schema<IUser>(
       type: String,
       required: true,
     },
+    username: { type: String, unique: true, sparse: true, lowercase: true, trim: true },
 
     role: {
       type: String,
       enum: ["admin", "user"],
       default: "user",
     },
+    sessionVersion: { type: Number, default: 0 },
   },
   {
     timestamps: true,

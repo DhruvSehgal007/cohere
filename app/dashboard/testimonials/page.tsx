@@ -115,9 +115,8 @@ export default function TestimonialsPage() {
           </label>
           <label className="md:col-span-2">
             Quote
-            <textarea required rows={4} maxLength={testimonialLimits.quote} value={form.quote}
+            <textarea required rows={4} value={form.quote}
               onChange={(event) => setForm({ ...form, quote: event.target.value })} className={inputClass} />
-            <span className="block text-sm text-gray-600">{form.quote.length} / {testimonialLimits.quote} characters</span>
           </label>
           <div className="flex flex-wrap gap-3 md:col-span-2">
             <button type="submit" className="rounded-lg bg-[#439897] px-5 py-3 text-white">
@@ -137,7 +136,7 @@ export default function TestimonialsPage() {
             <h3 className="font-semibold">{testimonial.name}</h3>
             <p className="text-sm text-gray-600">{testimonial.role}</p>
             <p className="mt-2 text-sm text-gray-600">{testimonial.rating ?? defaultRating} out of 5 stars</p>
-            <blockquote className="mt-3">{testimonial.quote}</blockquote>
+            <blockquote className="mt-3 line-clamp-4">{testimonial.quote}</blockquote>
             <div className="mt-3 flex gap-3">
               <button type="button" disabled={busy} onClick={() => edit(testimonial)}
                 aria-label={`Edit testimonial from ${testimonial.name}`} className="min-h-11 px-2 text-teal-700 disabled:opacity-50">Edit</button>

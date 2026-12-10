@@ -6,6 +6,7 @@ import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import cohereLogo from "@/assets/images/logos/cohere-logo.png";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
+  const [usernameOnly, setUsernameOnly] = useState(false);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,6 +29,7 @@ export default function LoginPage() {
           credentials: "include",
           body: JSON.stringify({
             email,
+            usernameOnly,
             password,
           }),
         }
@@ -36,7 +38,7 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "Invalid email or password");
+        setError(data.message || "Invalid sign-in details");
         return;
       }
 
@@ -127,7 +129,7 @@ export default function LoginPage() {
                 htmlFor="email"
                 className="mb-2 block font-avenir text-[13px] font-semibold text-[#0d1e1e]"
               >
-                Email Address
+                Username or email
               </label>
 
               <div className="relative">
@@ -139,10 +141,10 @@ export default function LoginPage() {
 
                 <input
                   id="email"
-                  type="email"
+                  type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
+                  placeholder="Enter your username or email"
                   required
                   className="h-[50px] w-full rounded-[9px] border border-[#439897]/40 bg-white pl-11 pr-4 font-nunito-sans text-[14px] text-[#0d1e1e] outline-none transition focus:border-[#439897] focus:ring-2 focus:ring-[#439897]/10"
                 />
@@ -194,6 +196,13 @@ export default function LoginPage() {
               </div>
             </div>
 
+            {email.includes("@") && (
+              <label className="flex items-center gap-2 text-sm text-[#0d1e1e]">
+                <input type="checkbox" checked={usernameOnly} onChange={(event) => setUsernameOnly(event.target.checked)} />
+                Use this as a username
+              </label>
+            )}
+
             {/* Error */}
             {error && (
               <div className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3">
@@ -212,16 +221,6 @@ export default function LoginPage() {
               {loading ? "Signing in..." : "Sign In"}
             </button>
           </form>
-
-          <p className="mt-6 text-center font-nunito-sans text-[13px] text-[#0d1e1e]/60">
-            No account yet?{" "}
-            <a
-              href="/signup"
-              className="font-semibold text-[#439897] underline-offset-4 hover:underline"
-            >
-              Create one
-            </a>
-          </p>
 
           <p className="mt-8 text-center font-nunito-sans text-[12px] text-[#0d1e1e]/45">
             Authorized users only

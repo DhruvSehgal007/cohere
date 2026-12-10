@@ -6,9 +6,9 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    const { email, password } = body;
+    const { email, password, usernameOnly } = body;
 
-    const result = await loginUser(email, password);
+    const result = await loginUser(email, password, usernameOnly === true);
 
     if (!result.token) {
       return NextResponse.json(

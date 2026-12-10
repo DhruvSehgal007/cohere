@@ -15,7 +15,7 @@ export default async function CalenderPage() {
     return null;
   });
   const today = programmeToday();
-  const upcomingEvents = programmes?.filter((programme) => programme.date >= today) ?? [];
+  const upcomingEvents = programmes?.filter((programme) => programme.date >= today).slice(0, 4) ?? [];
   const pastEvents = programmes?.filter((programme) => programme.date < today).reverse() ?? [];
   const upcoming = upcomingEvents[0];
   return (

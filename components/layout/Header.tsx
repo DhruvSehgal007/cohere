@@ -139,12 +139,9 @@ export default function Header() {
           container-custom
           flex
           w-full
-          items-center
+          
           justify-between
           py-2
-
-          
-
           lg:justify-start
           lg:py-0
         "

@@ -103,6 +103,9 @@ export default function PastEvents({ programmes }: { programmes: Programme[] }) 
      DRAG START
   ========================================= */
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Capturing a pointer that started on a link redirects its click to the carousel.
+    if (e.target instanceof Element && e.target.closest("a[href]")) return;
+
     isDraggingRef.current = true;
     isPausedRef.current = true;
 

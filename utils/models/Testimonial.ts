@@ -4,11 +4,14 @@ import { defaultRating, starRatings, testimonialLimits, type TestimonialFields }
 const schema = new Schema<TestimonialFields>({
   name: { type: String, required: true, maxlength: testimonialLimits.name },
   role: { type: String, default: "", maxlength: testimonialLimits.role },
-  quote: { type: String, required: true, maxlength: testimonialLimits.quote },
+  quote: { type: String, required: true },
   rating: { type: Number, enum: [...starRatings], default: defaultRating, required: true },
 }, { timestamps: true });
 
-if (mongoose.models.Testimonial?.schema.path("role")?.isRequired) {
+const cachedSchema = mongoose.models.Testimonial?.schema;
+// Hot reload can keep a model compiled with the previous field validators.
+if (cachedSchema?.path("role")?.isRequired ||
+  cachedSchema?.path("quote")?.validators.some(({ type }) => type === "maxlength")) {
   mongoose.deleteModel("Testimonial");
 }
 
