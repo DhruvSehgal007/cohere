@@ -1,4 +1,4 @@
-import { getEventSection } from "@/utils/modules/events";
+import { getProgrammes } from "@/utils/modules/programmes";
 import type { Metadata } from "next";
 import HeroSection from "@/components/sections/Events/HeroSection";
 import UpcomingEvents from "@/components/sections/Events/UpcomingEvents";
@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function EventsPage() {
-  const { events, settings } = await getEventSection();
+  const programmes = await getProgrammes();
   return (
     <main className="min-h-screen bg-white">
-      <HeroSection settings={settings} />
-      <UpcomingEvents events={events} heading={settings.listingHeading} />
+      <HeroSection />
+      <UpcomingEvents events={programmes} heading="Events" />
     </main>
   );
 }

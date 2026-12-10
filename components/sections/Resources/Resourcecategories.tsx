@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import ideaForSuccess from "@/assets/images/Keepitright/idea-for-success.png";
 import downloadIcon from "@/assets/images/Keepitright/download-icon.png";
@@ -166,7 +167,7 @@ export default function Resourcecategories() {
 
 
             {/* BUTTON */}
-            <button type="button" className="inline-flex items-center justify-center text-center
+            <Link href="/resources/downloadable" className="inline-flex items-center justify-center text-center
                 mt-6
                 sm:mt-10
                 md:mt-10
@@ -208,7 +209,7 @@ export default function Resourcecategories() {
                 height={18}
                 className="h-[18px] w-[18px] sm:h-[18px] sm:w-[18px] h-[18px] w-[18px] object-contain"
               />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

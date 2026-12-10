@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  outputFileTracingIncludes: {
+    "/api/advisories/\\[id\\]/\\[file\\]": ["./assets/advisory-documents/*.pdf"],
+    "/api/resources/\\[id\\]/\\[file\\]": ["./assets/resource-documents/*.pdf"],
+    "/api/judgments/\\[id\\]/\\[file\\]": ["./assets/judgment-documents/*.pdf"],
+  },
   async redirects() {
     return [
       {

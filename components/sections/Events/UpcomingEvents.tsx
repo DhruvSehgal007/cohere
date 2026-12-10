@@ -10,9 +10,10 @@ import Link from "next/link";
 import Searchicon from "@/assets/images/Events/Search-icon.svg";
 import Nextwhite from "@/assets/images/Events/Next-white.svg";
 
-import type { EventItem } from "@/utils/eventDefaults";
+import eventArtwork from "@/assets/images/Blogs/InnerBlog/upcomingevent1.png";
+import { programmeEventPath, type Programme } from "@/utils/programmes";
 
-export default function UpcomingEvents({ events: allEvents, heading = "Upcoming Events" }: { events: EventItem[]; heading?: string }) {
+export default function UpcomingEvents({ events: allEvents, heading = "Upcoming Events" }: { events: Programme[]; heading?: string }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(9);
   const itemsPerPage = 9;
@@ -117,15 +118,15 @@ export default function UpcomingEvents({ events: allEvents, heading = "Upcoming 
             {visibleEvents.map((event) => (
               <Link
                 key={event.id}
-                href={`/events/${event.slug}`}
+                href={programmeEventPath(event)}
                 className="group relative flex flex-col justify-between h-[230px] sm:h-[260px] lg:h-[285px] rounded-[16px] sm:rounded-[20px] overflow-hidden border border-gray-100 shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 bg-white block"
               >
                 {/* Background Image with Hover Scale */}
                 <div className="absolute inset-0 z-0">
                   <Image
-                    unoptimized
-                    src={event.image}
-                    alt={event.title}
+                    src={eventArtwork}
+                    alt=""
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     fill
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
@@ -161,7 +162,7 @@ export default function UpcomingEvents({ events: allEvents, heading = "Upcoming 
       background: "linear-gradient(180deg, #439897 0%, #2E262E 100%)",
     }}
   >
-    {event.title}
+    <span className="block">{event.title}</span>
   </div>
 </div>
               </Link>

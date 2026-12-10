@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import upcomingProgramme from "@/assets/images/Calender/upcomingprogramme.png";
 import upcomingProgrammeTablet from "@/assets/images/Calender/upcomingprogramme-tablets.png";
 import locationicon from "@/assets/images/Calender/location-icon.svg";
-import { formatProgrammeDate, type Programme } from "@/utils/programmes";
+import { programmeEventPath, formatProgrammeDate, type Programme } from "@/utils/programmes";
 
 export default function Upcomingprogram({ programme, unavailable }: { programme?: Programme; unavailable: boolean }) {
   const audience = programme?.audience.split(",").map((item) => item.trim()).filter(Boolean) ?? [];
@@ -224,7 +225,7 @@ export default function Upcomingprogram({ programme, unavailable }: { programme?
 
 
       {/* BUTTON */}
-      {programme.bookingUrl && <a href={programme.bookingUrl} className="inline-flex items-center justify-center text-center
+      <Link href={programmeEventPath(programme)} className="inline-flex items-center justify-center text-center
           mt-7
           w-fit
           rounded-[6px]
@@ -243,8 +244,8 @@ export default function Upcomingprogram({ programme, unavailable }: { programme?
           sm:text-[16px]
         "
       >
-        Book Your Seat →
-      </a>}
+        View Details →
+      </Link>
     </div>
 
     {/* ================= RIGHT IMAGE ================= */}

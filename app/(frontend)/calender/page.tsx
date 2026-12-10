@@ -15,15 +15,17 @@ export default async function CalenderPage() {
     return null;
   });
   const today = programmeToday();
-  const upcoming = programmes?.find((programme) => programme.date >= today);
+  const upcomingEvents = programmes?.filter((programme) => programme.date >= today) ?? [];
+  const pastEvents = programmes?.filter((programme) => programme.date < today).reverse() ?? [];
+  const upcoming = upcomingEvents[0];
   return (
     <>
       <UpperSection />
       <Upcomingprogram programme={upcoming} unavailable={programmes === null} />
       <Programmes programmes={programmes ?? []} initialDate={upcoming?.date ?? today} unavailable={programmes === null} />
-      <UpcomingEvents />
+      {upcomingEvents.length > 0 && <UpcomingEvents programmes={upcomingEvents} />}
       <Featuredprogram />
-      <PastEvents />
+      {pastEvents.length > 0 && <PastEvents programmes={pastEvents} />}
     </>
   );
 }

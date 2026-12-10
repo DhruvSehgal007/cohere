@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import Link from "next/link";
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Video } from "lucide-react";
 
-import { formatProgrammeDate, programmeCategories, type Programme } from "@/utils/programmes";
+import { programmeEventPath, formatProgrammeDate, programmeCategories, type Programme } from "@/utils/programmes";
 
 const filterNames = ["All Programmes", ...programmeCategories];
 const weekDays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
@@ -22,7 +23,6 @@ export default function Programmes({ programmes, initialDate, unavailable }: {
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedFilter, setSelectedFilter] = useState("All Programmes");
-  const details = useRef<HTMLDialogElement>(null);
 
   const dates = useMemo(() => {
     const year = month.getFullYear();
@@ -177,24 +177,12 @@ export default function Programmes({ programmes, initialDate, unavailable }: {
                 <Video size={13} /> {displayedProgramme.format}
               </span>}
             </div>
-            <button
-              type="button"
-              onClick={() => details.current?.showModal()}
+            <Link
+              href={programmeEventPath(displayedProgramme)}
               className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[7px] bg-[#FEBC5A] px-4 font-nunito-sans text-[14px] font-bold text-black transition-colors hover:bg-[#F2AD43] lg:mt-auto"
             >
-              View Details →
-            </button>
-            <dialog ref={details} aria-labelledby="programme-dialog-title"
-              className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-[15px] bg-white p-6 text-[#1B3D3C] shadow-xl backdrop:bg-black/40">
-              <h3 id="programme-dialog-title" className="font-avenir text-xl font-bold">{displayedProgramme.title}</h3>
-              <p className="mt-2">{[formatProgrammeDate(displayedProgramme.date), displayedProgramme.location, displayedProgramme.format].filter(Boolean).join(" · ")}</p>
-              {displayedProgramme.description && <p className="mt-3 whitespace-pre-line">{displayedProgramme.description}</p>}
-              {displayedProgramme.audience && <p className="mt-3">For: {displayedProgramme.audience}</p>}
-              {displayedProgramme.bookingUrl && <a className="mt-4 inline-block font-bold underline" href={displayedProgramme.bookingUrl}>Book Your Seat →</a>}
-              <form method="dialog" className="mt-4">
-                <button className="rounded-[7px] bg-[#FEBC5A] px-4 py-2 font-bold">Close</button>
-              </form>
-            </dialog>
+              View Details ?
+            </Link>
             </> : (
               <p role="status" className="font-nunito-sans text-[#5B5B5B]">
                 {unavailable ? "The programme calendar is temporarily unavailable." :

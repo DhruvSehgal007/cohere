@@ -121,8 +121,8 @@ export default function Twincards() {
             </p>
 
             {/* BUTTON */}
-            <button
-              type="button"
+            <Link
+              href="/judgments"
               className="
                 inline-flex items-center justify-center text-center
                 mt-6
@@ -166,7 +166,7 @@ export default function Twincards() {
                 height={18}
                 className="h-[18px] w-[18px] sm:h-[18px] sm:w-[18px] h-[18px] w-[18px] object-contain"
               />
-            </button>
+            </Link>
           </div>
 
           {/* ================= RIGHT CARD ================= */}

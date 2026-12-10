@@ -141,7 +141,7 @@ export default function ResourcesCasestudy() {
     </div>
   ))}
 </div>
-<Link href="/resources#downloadable-resources"
+<Link href="/case-study"
               className="inline-flex items-center justify-center text-center
                 mt-12
                 inline-flex
@@ -161,7 +161,7 @@ export default function ResourcesCasestudy() {
                 sm:text-[20px]
               "
             >
-              EXPLORE RESOURCES
+              EXPLORE CASE STUDY
 
               <Image
                 src={downloadIcon}

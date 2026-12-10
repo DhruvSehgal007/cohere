@@ -1,5 +1,5 @@
-import EventsDashboard from "./EventsDashboard";
+import { redirect } from "next/navigation";
 
-export default function AllEventsPage() {
- return <EventsDashboard key="all" mode="all" />;
+export default function LegacyEventsDashboard() {
+  redirect("/dashboard/programmes");
 }

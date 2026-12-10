@@ -3,50 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const pastEvents = [
-  {
-    id: 1,
-    day: "5",
-    monthYear: "DEC 2024",
-    location: "GURUGRAM",
-    category: "POSH MASTERCLASS",
-    title: "PoSH+ Masterclass",
-    description:
-      "A learning programme focused on practical workplace knowledge, discussions, and case-based understanding.",
-  },
-  {
-    id: 2,
-    day: "12",
-    monthYear: "DEC 2024",
-    location: "DELHI",
-    category: "POSH MASTERCLASS",
-    title: "Workplace Awareness",
-    description:
-      "A learning programme focused on practical workplace knowledge, discussions, and case-based understanding.",
-  },
-  {
-    id: 3,
-    day: "18",
-    monthYear: "JAN 2025",
-    location: "MUMBAI",
-    category: "POSH MASTERCLASS",
-    title: "IC Training Session",
-    description:
-      "A learning programme focused on practical workplace knowledge, discussions, and case-based understanding.",
-  },
-  {
-    id: 4,
-    day: "24",
-    monthYear: "JAN 2025",
-    location: "BENGALURU",
-    category: "POSH MASTERCLASS",
-    title: "PoSH+ Masterclass",
-    description:
-      "A learning programme focused on practical workplace knowledge, discussions, and case-based understanding.",
-  },
-];
+import { programmeEventPath, type Programme } from "@/utils/programmes";
 
-export default function PastEvents() {
+const dateLabel = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+export default function PastEvents({ programmes }: { programmes: Programme[] }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const firstSetRef = useRef<HTMLDivElement | null>(null);
 
@@ -283,7 +244,7 @@ From Our Learning Calendar            </h2>
                 FIRST CARD SET
             ========================================= */}
             <div ref={firstSetRef} className="flex shrink-0 gap-5 pr-5">
-              {pastEvents.map((event) => (
+              {programmes.map((event) => (
                 <EventCard key={`first-${event.id}`} event={event} />
               ))}
             </div>
@@ -292,7 +253,7 @@ From Our Learning Calendar            </h2>
                 DUPLICATE SET FOR INFINITE LOOP
             ========================================= */}
             <div aria-hidden="true" className="flex shrink-0 gap-5 pr-5">
-              {pastEvents.map((event) => (
+              {programmes.map((event) => (
                 <EventCard key={`second-${event.id}`} event={event} />
               ))}
             </div>
@@ -307,17 +268,7 @@ From Our Learning Calendar            </h2>
    EVENT CARD
 ===================================================== */
 
-type EventItem = {
-  id: number;
-  day: string;
-  monthYear: string;
-  location: string;
-  category: string;
-  title: string;
-  description: string;
-};
-
-function EventCard({ event }: { event: EventItem }) {
+function EventCard({ event }: { event: Programme }) {
   return (
     <div
       className="
@@ -358,11 +309,11 @@ max-w-[640px]
           "
         >
           <span className="font-nunito-sans-extra-bold text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] font-extrabold leading-none text-[#024241]">
-            {event.day}
+            {event.date.slice(8)}
           </span>
 
           <span className="mt-2 font-nunito-sans-extra-bold text-[16px] sm:text-[16px] font-bold text-[#20ADA9]">
-            {event.monthYear}
+            {dateLabel.format(new Date(event.date)).toUpperCase()}
           </span>
 
           <span className="mt-1 font-avenir text-[14px] text-[#439897]">
@@ -414,7 +365,7 @@ max-w-[640px]
       </div>
 
       {/* BUTTON */}
-      <Link href="/events"
+      <Link href={programmeEventPath(event)}
         className="inline-flex items-center justify-center text-center
           mt-6
           sm:mt-10
@@ -432,7 +383,7 @@ max-w-[640px]
           hover:bg-[#F4A936]
         "
       >
-        View Events →
+        View Details →
       </Link>
     </div>
   );

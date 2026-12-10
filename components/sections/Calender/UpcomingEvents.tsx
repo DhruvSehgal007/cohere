@@ -2,48 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 import AgilityIcon from "@/assets/images/Calender/agility.svg";
 import BusinessIcon from "@/assets/images/Calender/business.svg";
+import MessageIcon from "@/assets/images/Calender/message.svg";
 import ConnectionIcon from "@/assets/images/Calender/connection.svg";
 import GroupThreeIcon from "@/assets/images/Calender/Group-three.svg";
-import MessageIcon from "@/assets/images/Calender/message.svg";
 import OnlineConferenceIcon from "@/assets/images/Calender/online-conference.svg";
 import StaffIcon from "@/assets/images/Calender/staff.svg";
 
-const programmeCards = [
-  {
-    id: 1,
-    icon: OnlineConferenceIcon,
-    title: "POSH+ Masterclasses",
-    description:
-      "Practical learning and case-based discussions for workplace professionals.",
-    buttonText: "View Programme",
-  },
-  {
-    id: 2,
-    icon: StaffIcon,
-    title: "POSH+ Masterclasses",
-    description:
-      "Practical learning and case-based discussions for workplace professionals.",
-    buttonText: "View Programme",
-  },
-  {
-    id: 3,
-    icon: GroupThreeIcon,
-    title: "POSH+ Masterclasses",
-    description:
-      "Practical learning and case-based discussions for workplace professionals.",
-    buttonText: "View Programme",
-  },
-  {
-    id: 4,
-    icon: ConnectionIcon,
-    title: "POSH+ Masterclasses",
-    description:
-      "Practical learning and case-based discussions for workplace professionals.",
-    buttonText: "View Programme",
-  },
-];
+import { programmeEventPath, type Programme } from "@/utils/programmes";
 
-export default function UpcomingEvents() {
+const icons = [OnlineConferenceIcon, StaffIcon, GroupThreeIcon, ConnectionIcon];
+
+export default function UpcomingEvents({ programmes }: { programmes: Programme[] }) {
   return (
     <section className="pb-16 sm:pb-16 md:pb-24 lg:pb-24">
 
@@ -93,7 +62,7 @@ export default function UpcomingEvents() {
             xl:grid-cols-4
           "
         >
-          {programmeCards.map((card) => (
+          {programmes.map((card, index) => (
   <div
     key={card.id}
     className="
@@ -213,7 +182,7 @@ export default function UpcomingEvents() {
         flex items-center justify-center
         "
       >
-        <Image src={card.icon} alt="" width={32} height={32} className="object-contain" />
+        <Image src={icons[index % icons.length]} alt="" width={32} height={32} className="object-contain" />
       </div>
 
 
@@ -246,7 +215,7 @@ export default function UpcomingEvents() {
 
 
       {/* BUTTON */}
-      <Link href="/calender#featured-programmes"
+      <Link href={programmeEventPath(card)}
         className="inline-flex items-center justify-center text-center
           mt-5
           font-nunito-sans-bold
@@ -256,7 +225,7 @@ export default function UpcomingEvents() {
           transition-colors duration-300 group-hover:text-white
         "
       >
-        {card.buttonText}
+        View Details
       </Link>
 
     </div>

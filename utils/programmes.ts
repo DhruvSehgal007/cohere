@@ -17,7 +17,17 @@ export type ProgrammeInput = {
   bookingUrl: string;
 };
 
-export type Programme = ProgrammeInput & { id: string };
+export type Programme = ProgrammeInput & { id: string; slug?: string };
+
+export function programmeSlug({ title, date }: Pick<Programme, "title" | "date">) {
+  const name = title.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").slice(0, 150).replace(/^-|-$/g, "");
+  return `${name || "programme"}-${date}`;
+}
+
+export function programmeEventPath(programme: Programme) {
+  return `/events/${programme.slug ?? programmeSlug(programme)}`;
+}
 
 export function formatProgrammeDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", {

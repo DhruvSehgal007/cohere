@@ -1,25 +1,27 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { documentSections, type DocumentSection } from "@/utils/documentSections";
 
-export default function DeleteAdvisory({ id, title }: { id: string; title: string }) {
+export default function DeleteAdvisory({ id, title, section = "advisories" }: { id: string; title: string; section?: DocumentSection }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   async function remove() {
     if (busy || !window.confirm(`Delete "${title}"?`)) return;
+    const message = `Unable to delete the ${documentSections[section].label.toLowerCase()}.`;
     setBusy(true);
     setError("");
     try {
       const data = new FormData();
       data.set("id", id);
-      const response = await fetch("/api/advisories", { method: "DELETE", body: data });
-      if (!response.ok) throw new Error("Unable to delete the advisory.");
+      const response = await fetch(`/api/${section}`, { method: "DELETE", body: data });
+      if (!response.ok) throw new Error(message);
       router.refresh();
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Unable to delete the advisory.");
+      setError(error instanceof Error ? error.message : message);
       setBusy(false);
     }
   }
