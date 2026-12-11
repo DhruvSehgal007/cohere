@@ -100,7 +100,7 @@ export default function ReadinessFramework() {
           <div className="lg:relative">
             <div className="lg:sticky lg:top-[110px]">
               {/* Label */}
-               <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+               <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               COHERE READINESS™
             </span>
@@ -281,6 +281,7 @@ export default function ReadinessFramework() {
                             leading-[20px]
                             tracking-[0.03em]
                             text-[#5B5B5B]
+                            md:text-[15px]
                           "
                         >
                           {step.list.map((item) => (

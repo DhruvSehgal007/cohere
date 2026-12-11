@@ -1,9 +1,11 @@
 
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import bannerImage from "@/assets/images/homepage/side-images.png";
+import bannerTwo from "@/assets/images/homepage/Banner-Two.png";
+import bannerThree from "@/assets/images/homepage/Banner-Three.png";
 import sliderBackground from "@/assets/images/homepage/slider-background.png";
 import Lefticon from "@/assets/images/homepage/Left-icon.svg";
 import Righticon from "@/assets/images/homepage/Right-icon.svg";
@@ -26,13 +28,13 @@ const slides = [
     highlight: "Clearly.",
     description:
       "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: bannerImage,
+    image: bannerTwo,
   },
   {
     highlight: "Integrity.",
     description:
       "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: bannerImage,
+    image: bannerThree,
   },
   {
     highlight: "Cultures.",
@@ -43,14 +45,14 @@ const slides = [
 ];
 
 const N = slides.length;
-const AUTO_MS = 4500;
-const TRANSITION_MS = 1400;
+const AUTO_MS = 2500;
+const TRANSITION_MS = 900;
 
 export default function HomeBanner() {
   const [index, setIndex] = useState(0);
   const [textKey, setTextKey] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const mainImgWrapRef = useRef<HTMLDivElement>(null);
   const peekRef = useRef<HTMLDivElement>(null);
   const prevPeekRect = useRef<DOMRect | null>(null);
@@ -60,7 +62,7 @@ export default function HomeBanner() {
   const nextIndex = (index + 1) % N;
   const nextSlide = slides[nextIndex];
 
-  const goTo = (i: number, forward: boolean) => {
+  const goTo = useCallback((i: number, forward: boolean) => {
     const next = ((i % N) + N) % N;
     isForwardStep.current = forward;
 
@@ -76,7 +78,7 @@ export default function HomeBanner() {
 
     setTextKey((k) => k + 1);
     setIndex(next);
-  };
+  }, []);
 
   const next = () => goTo(index + 1, true);
   const prev = () => goTo(index - 1, false);
@@ -135,43 +137,27 @@ export default function HomeBanner() {
     prevPeekRect.current = null;
   }, [index]);
 
-  // useEffect(() => {
-  //   timerRef.current = setInterval(() => {
-  //     goTo(index + 1, true);
-  //   }, AUTO_MS);
-  //   return () => {
-  //     if (timerRef.current) clearInterval(timerRef.current);
-  //   };
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [index]);
+  useEffect(() => {
+    if (isPaused) return;
 
-  const pause = () => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-  };
-
-  const resume = () => {
-    if (timerRef.current) return;
-
-    timerRef.current = setInterval(() => {
+    const timer = setTimeout(() => {
       goTo(index + 1, true);
     }, AUTO_MS);
-  };
+    return () => clearTimeout(timer);
+  }, [goTo, index, isPaused]);
 
   return (
     <section
       className="relative w-full overflow-hidden bg-no-repeat bg-cover bg-center pt-24 sm:pt-28 md:pt-32 lg:pt-40 pb-12 md:pb-16"
       style={{ backgroundImage: `url(${sliderBackground.src})` }}
-      onMouseEnter={pause}
-      onMouseLeave={resume}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       <div className="container-custom grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
         {/* LEFT: text */}
         <div>
           <h1
-            className="font-avenir font-extrabold leading-[1.05] text-[52px] sm:text-[72px] md:text-[90px] lg:text-[112px]"
+            className="font-avenir font-extrabold leading-[1.05] text-[52px] sm:text-[72px] md:text-[90px] lg:text-[98px]"
             style={{
               WebkitTextStroke: "2px #439897",
               color: "transparent",
@@ -180,17 +166,17 @@ export default function HomeBanner() {
             {staticContent.line1}
           </h1>
 
-          <h1 className="font-avenir font-normal leading-[1.05] text-[34px] sm:text-[48px] md:text-[60px] lg:text-[72px]">
+          <h1 className="font-avenir font-normal leading-[1.05] text-[34px] sm:text-[48px] md:text-[60px] lg:text-[64px]">
             {staticContent.line2}{" "}
             <span
               key={textKey}
-              className="bg-[#439897] text-white font-avenir font-extrabold text-[28px] sm:text-[40px] md:text-[50px] lg:text-[62px] px-3 py-3 rounded-[10px] inline-block animate-[fadeInText_700ms_ease-in-out]"
+              className="bg-[#439897] text-white font-avenir font-extrabold text-[28px] sm:text-[40px] md:text-[50px] lg:text-[54px] px-3 py-3 rounded-[10px] inline-block animate-[fadeInText_700ms_ease-in-out]"
             >
               {active.highlight}
             </span>
           </h1>
 
-          <h3 className="font-avenir font-[800] text-[26px] sm:text-[34px] md:text-[42px] lg:text-[50px] text-[#367A79] mt-6">
+          <h3 className="font-avenir font-[800] text-[26px] sm:text-[34px] md:text-[42px] lg:text-[50px] text-[#367A79] mt-2">
             {staticContent.subtitle}
           </h3>
 

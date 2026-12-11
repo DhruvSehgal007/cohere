@@ -86,7 +86,7 @@ export default function Journey() {
         <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-end md:justify-between">
 
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               A Journey of Impact, Expertise & Trust
             </span>

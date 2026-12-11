@@ -154,7 +154,7 @@ function TestimonialsCarousel({ testimonials }: { testimonials: TestimonialField
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
 
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center rounded-tr-[8px] rounded-br-[8px] bg-[#439897] px-3 py-1.5">
+            <div className="inline-flex items-center rounded-tr-[8px] rounded-br-[8px] bg-[#439897] px-3 py-2">
               <span className="font-avenir text-[12px] uppercase tracking-[0.2px] text-white sm:text-[14px]">
                 TESTIMONIALS
               </span>

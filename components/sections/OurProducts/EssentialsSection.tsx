@@ -40,7 +40,7 @@ export default function EssentialsSection() {
         <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-start md:justify-between">
 
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               COHERE ESSENTIALS™
             </span>
@@ -84,7 +84,7 @@ export default function EssentialsSection() {
               lg:text-[18px]
             "
           >
-            The essential compliance measures required under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013. Designed for organisations with a single location and up to 100 employees seeking an efficient, legally compliant and cost-effective PoSH compliance solution.
+            The essential compliance measures required under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013.Designed for organisations with a single location and up to 100 employees seeking an efficient, legally compliant and cost-effective PoSH compliance solution.
           </p>
 
         </div>

@@ -4,6 +4,9 @@
 import { Fragment, useState } from "react";
 import Image from "next/image";
 import legalExpertise from "@/assets/images/homepage/legal-expertise.svg";
+import investigationImage from "@/assets/images/homepage/InvestigationFirst.png";
+import naturalJusticeImage from "@/assets/images/homepage/BuildAroundNaturalJustice.png";
+import preventionImage from "@/assets/images/homepage/BeyondCompliance.png";
 
 const cards = [
   // {
@@ -58,6 +61,7 @@ const cards = [
   {
     title: "Investigation experience",
     closedTitle: "Investigation experience",
+    image: investigationImage,
     description:
       "We help identify the allegation, test accounts against the evidence and explain how the decision-maker reached a finding.",
     bg: "#69ADAC",
@@ -65,6 +69,7 @@ const cards = [
   {
     title: "Natural justice",
     closedTitle: "Natural justice",
+    image: naturalJusticeImage,
     description:
       "We help committees give each party a meaningful opportunity to be heard and to address the material relevant to the decision.",
     bg: "#8EC1C1",
@@ -72,6 +77,7 @@ const cards = [
   {
     title: "Prevention",
     closedTitle: "Prevention",
+    image: preventionImage,
     description:
       "A complaint can reveal that employees do not know whom to approach or that a manager missed an early concern. We help employers act on what they learn.",
     bg: "#B4D6D5",
@@ -103,7 +109,7 @@ export default function CohereAdvantage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
 
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center rounded-tr-[8px] rounded-br-[8px] bg-[#439897] px-3 py-1.5">
+            <div className="inline-flex items-center rounded-tr-[8px] rounded-br-[8px] bg-[#439897] px-3 py-2">
               <span className="font-avenir text-[12px] uppercase tracking-[0.2px] text-white sm:text-[14px]">
                 THE COHERE ADVANTAGE
               </span>
@@ -267,7 +273,7 @@ export default function CohereAdvantage() {
                           "
                         >
                           <Image
-                            src={legalExpertise}
+                            src={card.image ?? legalExpertise}
                             alt={card.title}
                             fill
                             className="object-contain"
@@ -404,6 +410,7 @@ export default function CohereAdvantage() {
                     {/* EXPANDED HEADING */}
                     <h3
                       className="
+                        capitalize
                         max-w-[260px]
                         font-avenir
                         font-extrabold
@@ -469,7 +476,7 @@ export default function CohereAdvantage() {
   "
 >
   <Image
-    src={legalExpertise}
+    src={card.image ?? legalExpertise}
     alt={card.title}
     fill
     className="object-contain object-center"
@@ -500,13 +507,13 @@ export default function CohereAdvantage() {
                 >
                   <span
                     className="
+                      capitalize
                       font-avenir
                       font-extrabold
                       text-[#2E262E]
                       whitespace-pre
                       text-center
                       leading-[1.1]
-
                       text-[17px]
                       lg:text-[22px]
                       xl:text-[28px]

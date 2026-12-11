@@ -51,7 +51,7 @@ export default function RelatedServices() {
         <div className="grid grid-cols-1 gap-y-14 gap-x-4 min-[600px]:grid-cols-2 min-[600px]:gap-y-16 md:gap-y-16 xl:grid-cols-4 mt-[64px] sm:mt-[80px] md:mt-[80px] lg:mt-[100px]">
           {/* ================= CARD 1 ================= */}
 
-          <div className="group relative rounded-[16px] bg-white p-6 min-[600px]:p-7 xl:p-8 shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
+          <div className="group relative rounded-[16px] bg-white p-6 pt-[52px] min-[600px]:p-7 min-[600px]:pt-[52px] xl:p-8 xl:pt-[76px] shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
             <div
               className="absolute
 -top-8
@@ -59,7 +59,6 @@ right-0
 flex
 h-[72px]
 w-[72px]
-min-[600px]:-top-8
 min-[600px]:right-0
 min-[600px]:h-[70px]
 min-[600px]:w-[70px]
@@ -122,7 +121,7 @@ Expert guidance for constitution, orientation, and capability building.         
 
           {/* ================= CARD 2 ================= */}
 
-          <div className="group relative rounded-[16px] bg-white p-6 min-[600px]:p-7 xl:p-8 shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
+          <div className="group relative rounded-[16px] bg-white p-6 pt-[52px] min-[600px]:p-7 min-[600px]:pt-[52px] xl:p-8 xl:pt-[76px] shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
             <div
               className="absolute
 -top-8
@@ -130,7 +129,6 @@ right-0
 flex
 h-[72px]
 w-[72px]
-min-[600px]:-top-8
 min-[600px]:right-0
 min-[600px]:h-[70px]
 min-[600px]:w-[70px]
@@ -193,7 +191,7 @@ Workplace Investigations            </h3>
 
           {/* ================= CARD 3 ================= */}
 
-          <div className="group relative rounded-[16px] bg-white p-6 min-[600px]:p-7 xl:p-8 shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
+          <div className="group relative rounded-[16px] bg-white p-6 pt-[52px] min-[600px]:p-7 min-[600px]:pt-[52px] xl:p-8 xl:pt-[76px] shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
             <div
               className="absolute
 -top-8
@@ -201,7 +199,6 @@ right-0
 flex
 h-[72px]
 w-[72px]
-min-[600px]:-top-8
 min-[600px]:right-0
 min-[600px]:h-[70px]
 min-[600px]:w-[70px]
@@ -265,7 +262,7 @@ object-contain
 
           {/* ================= CARD 4 ================= */}
 
-          <div className="group relative rounded-[16px] bg-white p-6 min-[600px]:p-7 xl:p-8 shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
+          <div className="group relative rounded-[16px] bg-white p-6 pt-[52px] min-[600px]:p-7 min-[600px]:pt-[52px] xl:p-8 xl:pt-[76px] shadow-[4px_10px_18px_0px_#00000021] transition-all duration-300 hover:bg-[#439897]">
             <div
               className="absolute
 -top-8
@@ -273,7 +270,6 @@ right-0
 flex
 h-[72px]
 w-[72px]
-min-[600px]:-top-8
 min-[600px]:right-0
 min-[600px]:h-[70px]
 min-[600px]:w-[70px]

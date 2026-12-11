@@ -6,7 +6,6 @@ import { defaultExpertisePost } from "@/utils/linkedinExpertise";
 
 export default function ClientLinkedInCard() {
   const [post, setPost] = useState<SocialPostCardData | null>(null);
-  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -51,8 +50,6 @@ export default function ClientLinkedInCard() {
       post={post ?? { title: "LinkedIn post" }}
       platform="linkedin"
       isActive
-      isExpanded={expanded}
-      onToggleExpand={() => setExpanded((previous) => !previous)}
       useCohereBranding={false}
     />
   );

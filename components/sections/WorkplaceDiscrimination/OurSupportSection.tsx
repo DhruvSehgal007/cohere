@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import polygonImage from "@/assets/images/WorkplaceDiscrimination/polygon.svg";
-import middlePolygonLogo from "@/assets/images/WorkplaceDiscrimination/middle-polygon-logo.png";
+import cohereLogo from "@/assets/images/logos/cohere-logo.png";
 import cardIcon from "@/assets/images/WorkplaceDiscrimination/card-side-icons.svg";
 import Workplaceinvestigation from "@/assets/images/WorkplaceDiscrimination/Workplace-investigation.svg";
 import Awarenessprogram from "@/assets/images/WorkplaceDiscrimination/Awareness-program.svg";
@@ -105,7 +105,7 @@ export default function OurSupportSection() {
         <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-end md:justify-between">
 
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="uppercase font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               Our Support
             </span>
@@ -841,7 +841,7 @@ function CenterHex({ tablet = false }: { tablet?: boolean }) {
     <div
       className={`
         relative
-        max-w-full
+        flex max-w-full items-center justify-center
 
         ${
           tablet
@@ -855,11 +855,15 @@ function CenterHex({ tablet = false }: { tablet?: boolean }) {
       `}
     >
       <Image
-        src={middlePolygonLogo}
-        alt="COHERE Consultants"
+        src={polygonImage}
+        alt=""
         fill
-        priority
         className="object-contain"
+      />
+      <Image
+        src={cohereLogo}
+        alt="Cohere Consultants"
+        className="relative h-auto w-[64%] max-w-[256px]"
       />
     </div>
   );

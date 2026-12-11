@@ -24,16 +24,13 @@ type Props = {
   post: SocialPostCardData;
   platform: "linkedin" | "instagram";
   isActive: boolean;
-  isExpanded: boolean;
-  onToggleExpand: () => void;
   className?: string;
   useCohereBranding?: boolean;
 };
 
 export default function SocialPostCard({
-  post, platform, isActive, isExpanded, onToggleExpand, className = "", useCohereBranding = true,
+  post, platform, isActive, className = "", useCohereBranding = true,
 }: Props) {
-  const isLongText = (post.text?.length ?? 0) > 120;
   const postUrl = /^https?:\/\//i.test(post.postUrl ?? "") ? post.postUrl : undefined;
 
   return (
@@ -86,25 +83,9 @@ export default function SocialPostCard({
             )}
           </div>
 
-          {/* POST TEXT WITH FIXED LENGTH + EXPAND */}
-          <p
-            className={`mt-4 font-nunito-sans text-[15px] md:text-[16px] font-normal leading-relaxed text-[#2E262E] transition-all duration-200 ${
-              isExpanded ? "" : "line-clamp-3 min-h-[4.2rem]"
-            }`}
-          >
+          <p className="mt-4 line-clamp-3 min-h-[4.2rem] font-nunito-sans text-[15px] md:text-[16px] font-normal leading-relaxed text-[#2E262E]">
             {post.text}
           </p>
-
-          {/* READ MORE / SHOW LESS */}
-          {isLongText && (
-            <button
-              type="button"
-              onClick={onToggleExpand}
-              className="relative z-10 mt-2 text-[13px] md:text-[14px] font-semibold text-[#439897] hover:underline cursor-pointer"
-            >
-              {isExpanded ? "Show less" : "Read more..."}
-            </button>
-          )}
         </div>
 
         <span className="mt-4 block font-nunito-sans text-[13px] md:text-[14px] font-normal text-[#777777]">

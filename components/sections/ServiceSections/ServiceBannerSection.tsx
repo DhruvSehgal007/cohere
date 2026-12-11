@@ -16,14 +16,14 @@ export default function HomeBanner() {
           <div className="w-full min-w-0 md:w-[60%] lg:w-[60%] xl:w-[62%]">
 
             {/* Label */}
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px] mb-4">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px] mb-4">
               <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white">
                 OUR SERVICES
               </span>
             </div>
 
             {/* Heading */}
-            <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[380px] md:max-w-[690px]">
+            <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[50px] xl:text-[54px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[380px] md:max-w-[690px]">
               Workplace Compliance. Practical Guidance. Lasting Impact.
             </h1>
 

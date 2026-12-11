@@ -21,7 +21,7 @@ export default function UpcomingEvents({ programmes }: { programmes: Programme[]
         <div className="w-full">
 
           
-          <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+          <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               Upcoming Events
             </span>

@@ -8,14 +8,14 @@ export default function BlogHero() {
         <div className="max-w-[540px] sm:max-w-[540px] md:max-w-[800px] lg:max-w-[800px] xl:max-w-[800px]">
 
           {/* Label */}
-          <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px] mb-4">
+          <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px] mb-4">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white ">
               INSIGHTS & RESOURCES
             </span>
           </div>
 
           {/* Heading */}
-          <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[380px] sm:max-w-[420px] md:max-w-[680px]">
+          <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[50px] xl:text-[54px] leading-[1.05] tracking-[-1px] max-w-[380px] sm:max-w-[420px] md:max-w-[680px]">
             Practical Knowledge for Safer, More Compliant Workplaces
           </h1>
 

@@ -16,14 +16,14 @@ export default function BannerSection() {
           <div className="w-full min-w-0 md:w-[60%] lg:w-[60%] xl:w-[64%]">
 
             {/* Label */}
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px] mb-4">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px] mb-4">
               <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white">
                 ANTI SEXUAL HARASSMENT
               </span>
             </div>
 
             {/* Heading */}
-            <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[500px] md:max-w-[900px]">
+            <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[50px] xl:text-[54px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[500px] md:max-w-[900px]">
               Creating Respectful & Safer Workplaces Through Prevention, Awareness & Action
             </h1>
 

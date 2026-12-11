@@ -215,7 +215,7 @@ export default function SocialFeedSection() {
         <div className="mb-20">
           <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-start md:justify-between">
             <div className="w-full md:w-1/2">
-              <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+              <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
                 <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
                   WHAT WE ARE EXPERT AT
                 </span>

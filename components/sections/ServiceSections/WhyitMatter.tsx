@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import backgroundImage from "@/assets/images/Servicepage/abstract-marble-texture-black-white-grey-background-handmade-technique 1.png";
-import cohereLogo from "@/assets/images/Servicepage/fourcardicon.png";
+import cohereLogo from "@/assets/images/Servicepage/Keep-It-Right-CohereLogo.png";
 import calendarIcon from "@/assets/images/Servicepage/calender.svg";
 import documentIcon from "@/assets/images/Servicepage/document.svg";
 import buildingIcon from "@/assets/images/Servicepage/building.svg";
@@ -11,7 +11,7 @@ export default function WhyitMatter() {
   const cards = [
   {
     icon: calendarIcon,
-    number: "2500+",
+    number: "9K+",
     text: "Cases Advised",
 
     // TOP LEFT → black towards center/bottom-right
@@ -21,7 +21,7 @@ export default function WhyitMatter() {
 
   {
     icon: documentIcon,
-    number: "25,000+",
+    number: "550K+",
     text: "Professionals Trained",
 
     // TOP RIGHT → black towards center/bottom-left
@@ -78,7 +78,7 @@ export default function WhyitMatter() {
             <div className="w-full min-w-0 lg:w-[38%] lg:shrink-0">
 
               {/* LABEL */}
-              <div className="inline-flex items-center rounded-tr-[8px] rounded-br-[8px] bg-[#439897] px-3 py-1.5">
+              <div className="inline-flex items-center rounded-tr-[8px] rounded-br-[8px] bg-[#439897] px-3 py-2">
                 <span className="font-avenir text-[12px] uppercase tracking-[0.2px] text-white sm:text-[14px]">
                   WHY IT MATTERS
                 </span>
@@ -271,7 +271,7 @@ export default function WhyitMatter() {
               {/* CENTER COHERE LOGO */}
               <Image
                 src={cohereLogo}
-                alt="Cohere"
+                alt="Keep It Right by Cohere"
                 width={300}
                 height={300}
                 className="

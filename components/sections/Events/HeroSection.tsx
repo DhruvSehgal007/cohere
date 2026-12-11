@@ -1,4 +1,4 @@
-import banner from "@/assets/images/Blogs/Event-banner.png";
+import banner from "@/assets/images/Events/Events-Banner.png";
 import React from "react";
 import Image from "next/image";
 

@@ -22,7 +22,7 @@ function LogoCard({
         justify-center
         rounded-[8px]
         border
-        border-[#2E262E]
+        border-[#00000036]
         bg-white
         p-3
         shadow-[4px_4px_8px_#00000048]
@@ -70,7 +70,7 @@ export default function OurClientsSection() {
         <div className="flex flex-col gap-3 md:gap-10 md:flex-row md:items-end md:justify-between">
 
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
   OUR CLIENTS
             </span>
@@ -114,7 +114,7 @@ export default function OurClientsSection() {
               lg:text-[18px]
             "
           >
-            Display client logos in an auto-scrolling marquee or responsive grid.
+            Building lasting relationships through expertise, integrity and a commitment to workplace excellence.
           </p>
 
         </div>
@@ -132,7 +132,7 @@ export default function OurClientsSection() {
 
       }
       {/* Row 2 - scrolls right */}
-      {marqueeRowTwo.length > 0 && <div className="w-full overflow-hidden">
+      {marqueeRowTwo.length > 0 && <div className="w-full overflow-hidden pb-3">
         {/* <div className="marquee-track flex w-max gap-10 animate-marquee-delay"> */}
           <div className="marquee-track flex w-max gap-10 animate-marquee-delay">
           {marqueeRowTwo.map((logo, index) => (

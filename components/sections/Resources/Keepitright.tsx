@@ -24,7 +24,7 @@ export default function Keepitright() {
           {/* ================= LEFT CONTENT ================= */}
           <div className="flex w-full min-w-0 flex-col items-start">
             {/* LABEL */}
-           <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+           <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               KEEP IT RIGHT™
             </span>

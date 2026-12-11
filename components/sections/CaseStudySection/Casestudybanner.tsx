@@ -16,7 +16,7 @@ export default function Casestudybanner() {
           <div className="w-full min-w-0 md:w-[60%]">
 
             {/* Heading */}
-            <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[54px] xl:text-[64px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[500px] md:max-w-[500px]">
+            <h1 className="font-avenir font-normal text-[#2E262E] text-[32px] sm:text-[36px] md:text-[42px] lg:text-[50px] xl:text-[54px] leading-[1.05] tracking-[-1px] max-w-[500px] sm:max-w-[500px] md:max-w-[500px]">
               <span className="text-[#439897] font-bold">
                 Real Challenges.
               </span>{" "}

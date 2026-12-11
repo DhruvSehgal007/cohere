@@ -4,7 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import keepitimage from "@/assets/images/Keepitright/keepitright-image.png";
-import summaryimage from "@/assets/images/CaseStudy/summay-image.png";
+import caseStudySideImage from "@/assets/images/Resources/CaseStudySide.png";
 import downloadIcon from "@/assets/images/Keepitright/download-icon.png";
 
 const resourceCategories = [
@@ -36,7 +36,7 @@ export default function ResourcesCasestudy() {
           {/* ================= LEFT CONTENT ================= */}
           <div className="flex w-full min-w-0 flex-col items-start">
             {/* LABEL */}
-           <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+           <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
             <span className="Uppercase font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white uppercase">
               Case Studies
             </span>
@@ -187,8 +187,8 @@ export default function ResourcesCasestudy() {
             "
           >
             <Image
-              src={summaryimage}
-              alt="Illustration of workplace guidance, learning resources and professional tools"
+              src={caseStudySideImage}
+              alt="Legal professional reviewing documents"
               className="
                 block
                 h-auto

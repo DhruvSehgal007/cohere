@@ -99,11 +99,6 @@ export default function SocialFeedSection() {
     linkedin: any[];
     instagram: any[];
   }>({ linkedin: [], instagram: [] });
-  const [expandedIds, setExpandedIds] = useState<Record<string | number, boolean>>({});
-
-  const toggleExpand = (id: string | number) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   useEffect(() => {
     let isMounted = true;
@@ -268,7 +263,7 @@ export default function SocialFeedSection() {
     <div className="w-full md:w-1/2">
 
       {/* LABEL */}
-      <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+      <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
         <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white">
           SOCIAL FEED
         </span>
@@ -387,7 +382,6 @@ export default function SocialFeedSection() {
           <div ref={trackRef} className="flex gap-6 items-stretch">
             {loop.map((post, i) => {
               const isActive = i % N === activeIndex;
-              const isExpanded = Boolean(expandedIds[post.id]);
 
               return (
                 <SocialPostCard
@@ -395,8 +389,6 @@ export default function SocialFeedSection() {
                   post={post}
                   platform={platform}
                   isActive={isActive}
-                  isExpanded={isExpanded}
-                  onToggleExpand={() => toggleExpand(post.id)}
                   className="w-full min-[600px]:w-[calc(50%-12px)] min-[1024px]:w-[calc((100%-48px)/3)]"
                 />
               );

@@ -12,7 +12,7 @@ export default function AboutCohere() {
 
           {/* LEFT CONTENT */}
           <div className="w-full lg:w-1/2">
-            <div className="inline-flex items-center bg-[#439897] px-3 py-1.5 rounded-tr-[8px] rounded-br-[8px]">
+            <div className="inline-flex items-center bg-[#439897] px-3 py-2 rounded-tr-[8px] rounded-br-[8px]">
               <span className="font-avenir text-[12px] sm:text-[14px] uppercase tracking-[0.2px] text-white">
                 ABOUT COHERE
               </span>

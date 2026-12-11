@@ -29,7 +29,10 @@ export async function connectDB() {
 
   if (!cached.promise) {
     cached.promise = mongoose
-      .connect(MONGO_URI, { serverSelectionTimeoutMS: 10000 })
+      .connect(MONGO_URI, {
+        dbName: "coheredata",
+        serverSelectionTimeoutMS: 10000,
+      })
       .catch((error: unknown) => {
         // Let the next request retry after a temporary connection failure.
         cached.promise = null;

@@ -12,7 +12,7 @@ import clientIcon from "@/assets/images/CaseStudy/client-icon.svg";
 import summaryImage from "@/assets/images/CaseStudy/summay-image.png";
 import practiceBackground from "@/assets/images/CaseStudy/attorney-background.png";
 
-import practiceSideImage from "@/assets/images/CaseStudy/Attorney-side-image.png";
+import practiceSideImage from "@/assets/images/CaseStudy/Good-Practice.png";
 
 function CaseContent({ value }: { value: CaseStudyText }) {
   return typeof value === "string"
@@ -75,7 +75,7 @@ export function CaseStudy({ entries }: { entries: CaseStudyEntry[] }) {
       <div className="container-custom mb-10 px-4 sm:px-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
           <div className="w-full md:w-1/2">
-            <div className="inline-flex items-center rounded-br-[8px] rounded-tr-[8px] bg-[#439897] px-3 py-1.5">
+            <div className="inline-flex items-center rounded-br-[8px] rounded-tr-[8px] bg-[#439897] px-3 py-2">
               <span className="font-avenir text-[12px] uppercase tracking-[0.2px] text-white sm:text-[14px]">
                 CATEGORIES
               </span>
@@ -130,7 +130,11 @@ export function CaseStudy({ entries }: { entries: CaseStudyEntry[] }) {
         </div>
       </div>
 
-      <nav aria-label="Case study categories" className="container-custom flex flex-wrap justify-center gap-4">
+      <nav
+        aria-label="Case study categories"
+        tabIndex={0}
+        className="container-custom flex gap-4 overflow-x-auto pt-2 pb-3 [scrollbar-color:#439897_#E6EEEE] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#439897] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#E6EEEE]"
+      >
         {entries.map((entry) => (
           <button
             type="button"
@@ -140,7 +144,7 @@ export function CaseStudy({ entries }: { entries: CaseStudyEntry[] }) {
               setSelectedLearning(0);
             }}
             aria-pressed={entry.id === active.id}
-            className={`min-h-[70px] w-full rounded-[5px] border px-5 py-3 font-nunito-sans-bold shadow-sm transition-colors sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] ${
+            className={`min-h-[70px] w-[min(80%,18rem)] shrink-0 rounded-[5px] border px-5 py-3 font-nunito-sans-bold shadow-sm transition-colors sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] ${
               entry.id === active.id
                 ? "border-transparent bg-[#FEBC5A] text-black"
                 : "border-[#D9D9D9] bg-white text-[#5B5B5B] hover:bg-[#FEBC5A] hover:text-black"
@@ -386,15 +390,13 @@ export function CaseStudy({ entries }: { entries: CaseStudyEntry[] }) {
                   transition={{
                     duration: 0.55,
                   }}
-                  className="relative mx-auto h-auto w-full max-w-[300px] shrink-0 sm:max-w-[345px] lg:h-[340px] lg:w-[380px] lg:max-w-none"
+                  className="relative mx-auto h-auto w-full max-w-[300px] shrink-0 sm:max-w-[345px] lg:w-[380px] lg:max-w-none"
                 >
                   <Image
                     src={practiceSideImage}
                     alt=""
-                    width={380}
-                    height={340}
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 345px, 380px"
-                    className="h-auto w-full object-contain"
+                    className="h-auto w-full rounded-[20px] object-contain"
                   />
                 </motion.div>
               </div>

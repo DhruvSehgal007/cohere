@@ -23,7 +23,7 @@ export default function GetInTouchSection() {
           Building respectful workplaces starts with the right conversation.
         </h3>
 
-        <p className="mt-4 max-w-[1400px] font-nunito-sans font-normal text-white leading-relaxed text-[16px] sm:text-[16px] md:text-[18px] lg:text-[18px]">
+        <p className="mt-4 max-w-[1184px] font-nunito-sans font-normal text-white leading-relaxed text-[16px] sm:text-[16px] md:text-[18px] lg:text-[18px]">
           Whether you need support with PoSH compliance, Internal Committee
           advisory, workplace investigations, training programmes, annual
           reporting, or workplace resources, our team is here to help.
