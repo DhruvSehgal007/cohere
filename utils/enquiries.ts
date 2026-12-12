@@ -14,7 +14,7 @@ export const enquiryFields = {
   firstName: { label: "First name", max: 80 },
   lastName: { label: "Last name", max: 80 },
   companyName: { label: "Company name", max: 150 },
-  email: { label: "Gmail address", max: 254 },
+  email: { label: "Email address", max: 254 },
   phone: { label: "Phone number", max: 10 },
   city: { label: "City", max: 100 },
   enquiryType: { label: "Enquiry type", max: 50 },
@@ -43,7 +43,7 @@ export function validateEnquiry(input: Record<string, unknown>) {
 
   const email = normalizeNewsletterEmail(data.email);
   if (!errors.email && (!email || !/^[a-z0-9.]+(?:\+[^@]+)?@gmail\.com$/.test(email))) {
-    errors.email = "Enter a valid Gmail address ending in @gmail.com.";
+    errors.email = "Enter a valid email address ending in @gmail.com.";
   }
   if (!errors.phone && (input.phone !== data.phone || !/^[0-9]{10}$/.test(data.phone))) {
     errors.phone = "Enter exactly 10 digits.";

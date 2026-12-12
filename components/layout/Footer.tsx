@@ -380,7 +380,7 @@ export default function Footer() {
               sm:text-[13px]
             "
           >
-            Copyright © {new Date().getFullYear()} | Developed and Marketed by UpThinq
+            Copyright © {new Date().getFullYear()} | Developed by E-Karigar Technologies
           </p>
 
         </div>

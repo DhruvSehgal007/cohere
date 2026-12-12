@@ -208,15 +208,15 @@ export default function EnquiryForm() {
                 {fieldError("companyName")}
               </div>
 
-              {/* Gmail and Phone Number */}
+              {/* Email and Phone Number */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div>
                   <input
                     type="email"
                     {...fieldProps("email")}
                     autoComplete="email"
-                    placeholder="Gmail address"
-                    aria-label="Gmail address"
+                    placeholder="Email address"
+                    aria-label="Email address"
                     className={inputClass}
                   />
                   {fieldError("email")}
