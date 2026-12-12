@@ -68,7 +68,7 @@ export async function sendEnquiryEmail(id: string, enquiry: EnquiryInput) {
   ];
   await transport.sendMail({
     from: { name: "Cohere Website", address: user },
-    to: process.env.ENQUIRY_EMAIL_TO?.trim() || "Sehgaldhruv422001@gmail.com",
+    to: ["info@cohereconsultants.com", "sehgaldhruv422001@gmail.com"],
     replyTo: enquiry.email,
     subject: `New website enquiry: ${type}`,
     text: rows.map(({ label, value }) => `${label}: ${value}`).join("\n\n"),
