@@ -4,8 +4,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import bannerImage from "@/assets/images/homepage/side-images.png";
+import lawsImage from "@/assets/images/homepage/Banner-Three.png";
 import bannerTwo from "@/assets/images/homepage/Banner-Two.png";
-import bannerThree from "@/assets/images/homepage/Banner-Three.png";
+import bannerThree from "@/assets/images/homepage/Integrity.png";
 import sliderBackground from "@/assets/images/homepage/slider-background.png";
 import Lefticon from "@/assets/images/homepage/Left-icon.svg";
 import Righticon from "@/assets/images/homepage/Right-icon.svg";
@@ -22,7 +23,7 @@ const slides = [
     highlight: "Laws.",
     description:
       "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: bannerImage,
+    image: lawsImage,
   },
   {
     highlight: "Clearly.",

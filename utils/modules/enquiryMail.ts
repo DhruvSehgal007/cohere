@@ -44,12 +44,12 @@ function renderEnquiryEmail(rows: { label: string; value: string }[]) {
 }
 
 export async function sendEnquiryEmail(id: string, enquiry: EnquiryInput) {
-  const user = process.env.ENQUIRY_SMTP_USER?.trim();
-  const pass = process.env.ENQUIRY_SMTP_APP_PASSWORD?.replace(/\s/g, "");
-  if (!user || !pass) throw new Error("Enquiry SMTP credentials are missing.");
+  const user = "info@cohereconsultants.com";
+  const pass = process.env.ZOHO_APP_PASSWORD?.trim();
+  if (!pass) throw new Error("Zoho app password is missing.");
 
   const transport = nodemailer.createTransport({
-    host: "smtp.gmail.com",
+    host: "smtppro.zoho.in",
     port: 465,
     secure: true,
     auth: { user, pass },
@@ -68,7 +68,7 @@ export async function sendEnquiryEmail(id: string, enquiry: EnquiryInput) {
   ];
   await transport.sendMail({
     from: { name: "Cohere Website", address: user },
-    to: ["info@cohereconsultants.com", "sehgaldhruv422001@gmail.com"],
+    to: user,
     replyTo: enquiry.email,
     subject: `New website enquiry: ${type}`,
     text: rows.map(({ label, value }) => `${label}: ${value}`).join("\n\n"),

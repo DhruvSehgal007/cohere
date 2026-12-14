@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import cohereLogo from "@/assets/images/logos/cohere-logo.png";
+import cohereLogo from "@/assets/images/logos/Cohere-Consultants.png";
 import allThingsLogo from "@/assets/images/logos/all-things.png";
+import allThingsPosh from "@/assets/images/logos/All-Things-Posh.png";
 
 type DropdownType =
   | "services"
@@ -627,7 +628,7 @@ export default function Header() {
 
         <div className="hidden shrink-0 py-3 pl-[30px] lg:block">
           <Image
-            src={allThingsLogo}
+            src={allThingsPosh}
             alt="All Things Cohere Posh"
             className="
               h-auto
@@ -940,7 +941,7 @@ export default function Header() {
           {/* ================= LOGO ================= */}
 
           <Image
-            src={allThingsLogo}
+            src={allThingsPosh}
             alt="All Things Cohere Posh"
             className="
               hidden

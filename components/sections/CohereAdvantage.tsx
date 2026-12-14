@@ -7,6 +7,8 @@ import legalExpertise from "@/assets/images/homepage/legal-expertise.svg";
 import investigationImage from "@/assets/images/homepage/InvestigationFirst.png";
 import naturalJusticeImage from "@/assets/images/homepage/BuildAroundNaturalJustice.png";
 import preventionImage from "@/assets/images/homepage/BeyondCompliance.png";
+import technologyImage from "@/assets/images/homepage/Technology-Enabled.png";
+import trustedAdvisorsImage from "@/assets/images/homepage/Trusted-Advisors.png";
 
 const cards = [
   // {
@@ -84,6 +86,7 @@ const cards = [
   },
   {
     title: "Technology",
+    image: technologyImage,
     closedTitle: "Technology",
     description:
       "Our learning and case-management tools give different people what they need, from a manager practising a first response to a committee tracking its next hearing.",
@@ -91,6 +94,7 @@ const cards = [
   },
   {
     title: "Continuity",
+    image: trustedAdvisorsImage,
     closedTitle: "Continuity",
     description:
       "Our advisers can work with the same employer across policy reviews, committee changes, training cycles and annual reporting.",
