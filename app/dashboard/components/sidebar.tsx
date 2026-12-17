@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 import {
   GalleryHorizontal,
+  FileDown,
   CalendarDays,
   LayoutDashboard,
   MessageSquareQuote,
@@ -28,6 +29,7 @@ const menuItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Home Slider", href: "/dashboard/home-slider", icon: GalleryHorizontal },
   { label: "Enquiries", href: "/dashboard/enquiries", icon: Mail },
+  { label: "PDF Form Data", href: "/dashboard/pdf-form-data", icon: FileDown },
   { label: "Newsletter mails", href: "/dashboard/newsletter", icon: Mail },
   { label: "Blogs", href: "/dashboard/blogs", icon: FileText },
   { label: "Advisory", href: "/dashboard/advisories", icon: FileText },

@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import { createWebsiteTransport, websiteMailbox } from "./websiteMail";
 import { enquiryFields, enquiryFieldNames, enquiryOptions, type EnquiryInput } from "@/utils/enquiries";
 
 function escapeHtml(value: string) {
@@ -44,19 +44,8 @@ function renderEnquiryEmail(rows: { label: string; value: string }[]) {
 }
 
 export async function sendEnquiryEmail(id: string, enquiry: EnquiryInput) {
-  const user = "info@cohereconsultants.com";
-  const pass = process.env.ZOHO_APP_PASSWORD?.trim();
-  if (!pass) throw new Error("Zoho app password is missing.");
-
-  const transport = nodemailer.createTransport({
-    host: "smtppro.zoho.in",
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 10000,
-  });
+  const user = websiteMailbox;
+  const transport = createWebsiteTransport();
 
   const type = enquiryOptions.find((option) => option.value === enquiry.enquiryType)?.label ?? enquiry.enquiryType;
   const rows = [

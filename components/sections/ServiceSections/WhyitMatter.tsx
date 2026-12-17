@@ -11,7 +11,7 @@ export default function WhyitMatter() {
   const cards = [
   {
     icon: calendarIcon,
-    number: "9K+",
+    number: "10K+",
     text: "Cases Advised",
 
     // TOP LEFT → black towards center/bottom-right

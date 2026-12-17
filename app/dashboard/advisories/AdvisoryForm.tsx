@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AdvisoryPdfButton from "@/components/common/AdvisoryPdfButton";
-import ResourceDownloadButton from "@/components/common/ResourceDownloadButton";
 import type { AdvisoryEntry } from "@/utils/advisories";
 import { documentFileUrl, documentSections, type DocumentSection } from "@/utils/documentSections";
 
@@ -63,15 +62,9 @@ export default function AdvisoryForm({ entry, section = "advisories" }: { entry?
                 <label className="flex items-center gap-2">
                   <input type="checkbox" name="keepDocument" value={file.id} defaultChecked /> Keep PDF
                 </label>
-                {section === "resources" ? (
-                  <ResourceDownloadButton resourceId={entry.id} fileId={file.id} filename={file.name} className="wrap-anywhere text-sm font-semibold text-[#286567] underline">
-                    {file.name}
-                  </ResourceDownloadButton>
-                ) : (
-                  <AdvisoryPdfButton url={documentFileUrl(section, entry.id, file.id)} title={file.name} className="wrap-anywhere text-sm font-semibold text-[#286567] underline">
-                    {file.name}
-                  </AdvisoryPdfButton>
-                )}
+                <AdvisoryPdfButton url={documentFileUrl(section, entry.id, file.id)} title={file.name} className="wrap-anywhere text-sm font-semibold text-[#286567] underline">
+                  {file.name}
+                </AdvisoryPdfButton>
               </div>
             ))}
             <label className="block font-semibold">

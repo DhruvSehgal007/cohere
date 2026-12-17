@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
-import ResourceDownloadButton from "@/components/common/ResourceDownloadButton";
+import AdvisoryPdfButton from "@/components/common/AdvisoryPdfButton";
 import { resourceFileUrl } from "@/utils/advisories";
 import { getResource } from "@/utils/modules/advisories";
 import { resourceUsePolicy } from "@/utils/resourceUsePolicy";
@@ -38,10 +38,10 @@ export default async function ResourcePage({ params }: Props) {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           {resource.documents.map((file) => (
-            <ResourceDownloadButton key={file.id} resourceId={id} fileId={file.id} filename={file.name} className="inline-flex items-center gap-2 rounded-lg bg-[#286567] px-4 py-3 font-semibold text-white hover:bg-[#1c4447]">
+            <AdvisoryPdfButton key={file.id} url={resourceFileUrl(id, file.id)} title={file.name} className="inline-flex items-center gap-2 rounded-lg bg-[#286567] px-4 py-3 font-semibold text-white hover:bg-[#1c4447]">
               <Download size={18} aria-hidden="true" />
-              {file.label}
-            </ResourceDownloadButton>
+              {file.label.replace(/^View\b/i, "Download")}
+            </AdvisoryPdfButton>
           ))}
         </div>
         <section className="mt-10 space-y-3 border-t border-[#439897]/20 pt-6 font-nunito-sans text-sm leading-relaxed text-[#5B5B5B]">

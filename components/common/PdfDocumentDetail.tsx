@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 import AdvisoryPdfButton from "@/components/common/AdvisoryPdfButton";
 import type { AdvisoryEntry } from "@/utils/advisories";
 import { documentFileUrl, documentSections } from "@/utils/documentSections";
@@ -26,8 +26,8 @@ export default function PdfDocumentDetail({ entry, section }: { entry: AdvisoryE
         <div className="mt-8 flex flex-wrap gap-3">
           {entry.documents.map((file) => (
             <AdvisoryPdfButton key={file.id} url={documentFileUrl(section, entry.id, file.id)} title={file.name} className="inline-flex items-center gap-2 rounded-lg bg-[#286567] px-4 py-3 font-semibold text-white hover:bg-[#1c4447]">
-              <ExternalLink size={18} aria-hidden="true" />
-              {file.label.replace(/^Download\b/i, "View")}
+              <Download size={18} aria-hidden="true" />
+              {file.label.replace(/^View\b/i, "Download")}
             </AdvisoryPdfButton>
           ))}
         </div>
