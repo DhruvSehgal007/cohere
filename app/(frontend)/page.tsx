@@ -1,3 +1,5 @@
+import { getSlides } from "@/utils/models/HomeSlide";
+import { defaultSlides } from "@/utils/homeSliderDefaults";
 import StatsSection from "@/components/sections/StatsSection";
 import OurClientsSection from "@/components/sections/OurClientsSection";
 import CohereAdvantage from "@/components/sections/CohereAdvantage";
@@ -11,10 +13,14 @@ import SocialFeedSection from "@/components/sections/SocialFeedSection";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const slides = await getSlides().catch(error => {
+    console.error("Unable to load home slider", error);
+    return defaultSlides;
+  });
   return (
     <div>
-      <HomeBannerSection />
+      <HomeBannerSection slides={slides} />
       <StatsSection />
       <CohereAdvantage />
       <OurClientsSection />

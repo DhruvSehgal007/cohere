@@ -38,7 +38,7 @@ export default function WDBannerSection() {
             {/* Button */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/calender"
+                href="/contact-us#enquiryform"
                 className="
                   inline-flex items-center justify-center text-center
                   bg-white border border-[#1B3D3C]

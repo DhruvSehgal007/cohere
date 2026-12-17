@@ -35,7 +35,7 @@ export default function ContactBanner() {
             {/* Button */}
             {/* <div className="group mt-8 flex flex-col sm:flex-row gap-4">
               <Link
-                href="/calender"
+                href="/contact-us#enquiryform"
                 className="secondary-btn inline-flex items-center justify-center text-center
                 border border-[#1B3D3C] bg-white text-[#2E262E]
                 hover:bg-[#FEBC5A] hover:border-[#FEBC5A]

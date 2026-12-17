@@ -35,7 +35,7 @@ export default function Casestudybanner() {
 
               {/* First Button */}
               <Link
-                href="/calender"
+                href="/contact-us#enquiryform"
                 className="
                   inline-flex items-center justify-center text-center
                   border border-[#FEBC5A] bg-[#FEBC5A]
@@ -61,7 +61,7 @@ export default function Casestudybanner() {
 
               {/* Second Button */}
               <Link
-                href="/our-products"
+                href="/our-products#cohere-resolve"
                 className="
                   secondary-btn
                   inline-flex items-center justify-center text-center

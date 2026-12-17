@@ -67,7 +67,7 @@ export default function BannerSection() {
 
   {/* Second Button */}
   <Link
-    href="/calender"
+    href="/contact-us#enquiryform"
     className="
       secondary-btn
       inline-flex items-center justify-center text-center

@@ -15,6 +15,9 @@ type DropdownType =
   | "resources"
   | null;
 
+const poshNewsletterUrl =
+  "https://www.linkedin.com/newsletters/all-things-posh-7073235265665851392/";
+
 export default function Header() {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -626,10 +629,15 @@ export default function Header() {
             RIGHT LOGO
         ================================================== */}
 
-        <div className="hidden shrink-0 py-3 pl-[30px] lg:block">
+        <a
+          href={poshNewsletterUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden shrink-0 py-3 pl-[30px] lg:block"
+        >
           <Image
             src={allThingsPosh}
-            alt="All Things Cohere Posh"
+            alt="All Things PoSH newsletter on LinkedIn"
             className="
               h-auto
               w-[105px]
@@ -639,7 +647,7 @@ export default function Header() {
             "
             priority
           />
-        </div>
+        </a>
       </div>
 
       {/* =====================================================
@@ -940,23 +948,18 @@ export default function Header() {
 
           {/* ================= LOGO ================= */}
 
-          <Image
-            src={allThingsPosh}
-            alt="All Things Cohere Posh"
-            className="
-              hidden
-              sm:hidden
-              md:hidden
-              lg:block
-              mx-auto
-              mt-6
-              h-auto
-              w-[100px]
-
-              sm:w-[120px]
-              md:w-[140px]
-            "
-          />
+          <a
+            href={poshNewsletterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mt-6 block w-fit"
+          >
+            <Image
+              src={allThingsPosh}
+              alt="All Things PoSH newsletter on LinkedIn"
+              className="h-auto w-[100px] sm:w-[120px] md:w-[140px]"
+            />
+          </a>
         </nav>
       </div>
     </header>

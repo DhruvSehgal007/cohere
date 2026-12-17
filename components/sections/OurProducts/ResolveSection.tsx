@@ -55,7 +55,7 @@ export default function ResolveSection() {
   return (
     <section
       id="cohere-resolve"
-      className="w-full pb-16 sm:pb-16 md:pb-20 lg:pb-24"
+      className="w-full scroll-mt-24 lg:scroll-mt-32 pb-16 sm:pb-16 md:pb-20 lg:pb-24"
     >
       <div className="container-custom">
         {/* Top content */}

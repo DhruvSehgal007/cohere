@@ -42,7 +42,7 @@ export default function GetInTouchSection() {
         </div> */}
         <div className="group mt-10 lg:mt-16 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center">
   <Link
-    href="/calender"
+    href="/contact-us#enquiryform"
     className="inline-flex items-center justify-center text-center 
     w-full max-w-[290px] rounded-[10px] 
     border border-[#FEBC5A] bg-[#FEBC5A] 

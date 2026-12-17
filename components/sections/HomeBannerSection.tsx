@@ -3,54 +3,20 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import bannerImage from "@/assets/images/homepage/side-images.png";
-import lawsImage from "@/assets/images/homepage/Banner-Three.png";
-import bannerTwo from "@/assets/images/homepage/Banner-Two.png";
-import bannerThree from "@/assets/images/homepage/Integrity.png";
+import type { HomeSlide } from "@/utils/homeSlider";
 import sliderBackground from "@/assets/images/homepage/slider-background.png";
 import Lefticon from "@/assets/images/homepage/Left-icon.svg";
 import Righticon from "@/assets/images/homepage/Right-icon.svg";
 import Link from "next/link";
 
-const staticContent = {
-  line1: "Understand",
-  line2: "Workplace",
-  subtitle: "Keep It Right",
-};
 
-const slides = [
-  {
-    highlight: "Laws.",
-    description:
-      "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: lawsImage,
-  },
-  {
-    highlight: "Clearly.",
-    description:
-      "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: bannerTwo,
-  },
-  {
-    highlight: "Integrity.",
-    description:
-      "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: bannerThree,
-  },
-  {
-    highlight: "Cultures.",
-    description:
-      "Cohere Consultants LLC- Expert legal advisory on workplace safety, PoSH compliance, and corporate ethics—ensuring safer, inclusive work environments.",
-    image: bannerImage,
-  },
-];
-
-const N = slides.length;
 const AUTO_MS = 2500;
 const TRANSITION_MS = 900;
 
-export default function HomeBanner() {
-  const [index, setIndex] = useState(0);
+export default function HomeBanner({ slides }: { slides: HomeSlide[] }) {
+  const N = slides.length;
+  const [selected, setIndex] = useState(0);
+  const index = selected < N ? selected : 0;
   const [textKey, setTextKey] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -79,7 +45,7 @@ export default function HomeBanner() {
 
     setTextKey((k) => k + 1);
     setIndex(next);
-  }, []);
+  }, [N]);
 
   const next = () => goTo(index + 1, true);
   const prev = () => goTo(index - 1, false);
@@ -139,17 +105,19 @@ export default function HomeBanner() {
   }, [index]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (N < 2 || isPaused) return;
 
     const timer = setTimeout(() => {
       goTo(index + 1, true);
     }, AUTO_MS);
     return () => clearTimeout(timer);
-  }, [goTo, index, isPaused]);
+  }, [goTo, index, isPaused, N]);
+
+  if (!N) return null;
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-no-repeat bg-cover bg-center pt-24 sm:pt-28 md:pt-32 lg:pt-40 pb-12 md:pb-16"
+      className="relative w-full overflow-hidden [overflow-wrap:anywhere] bg-no-repeat bg-cover bg-center pt-24 sm:pt-28 md:pt-32 lg:pt-40 pb-12 md:pb-16"
       style={{ backgroundImage: `url(${sliderBackground.src})` }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -164,11 +132,11 @@ export default function HomeBanner() {
               color: "transparent",
             }}
           >
-            {staticContent.line1}
+            {active.line1}
           </h1>
 
           <h1 className="font-avenir font-normal leading-[1.05] text-[34px] sm:text-[48px] md:text-[60px] lg:text-[64px]">
-            {staticContent.line2}{" "}
+            {active.line2}{" "}
             <span
               key={textKey}
               className="bg-[#439897] text-white font-avenir font-extrabold text-[28px] sm:text-[40px] md:text-[50px] lg:text-[54px] px-3 py-3 rounded-[10px] inline-block animate-[fadeInText_700ms_ease-in-out]"
@@ -178,7 +146,7 @@ export default function HomeBanner() {
           </h1>
 
           <h3 className="font-avenir font-[800] text-[26px] sm:text-[34px] md:text-[42px] lg:text-[50px] text-[#367A79] mt-2">
-            {staticContent.subtitle}
+            {active.subtitle}
           </h3>
 
           <p
@@ -190,7 +158,7 @@ export default function HomeBanner() {
 
           <div className="group mt-8 flex flex-col sm:flex-row gap-4">
   <Link
-    href="/calender"
+    href={active.primaryHref}
     className="inline-flex items-center justify-center text-center
     border border-[#FEBC5A] bg-[#FEBC5A] text-[#2E262E]
     group-has-[.secondary-btn:hover]:bg-white
@@ -198,18 +166,18 @@ export default function HomeBanner() {
     transition-all duration-300 font-avenir font-[800]
     text-[16px] w-full sm:w-auto px-6 py-3 rounded-lg"
   >
-    Schedule a Consultation
+    {active.primaryLabel}
   </Link>
 
   <Link
-    href="/our-products"
+    href={active.secondaryHref}
     className="secondary-btn inline-flex items-center justify-center text-center
     border border-[#1B3D3C] bg-white text-[#2E262E]
     hover:bg-[#FEBC5A] hover:border-[#FEBC5A]
     transition-all duration-300 font-avenir font-[800]
     text-[16px] w-full sm:w-auto px-6 py-3 rounded-lg"
   >
-    Explore Cohere Resolve
+    {active.secondaryLabel}
   </Link>
 </div>
         </div>
@@ -223,15 +191,17 @@ export default function HomeBanner() {
             <Image
               key={index}
               src={active.image}
-              alt={`slide-${index + 1}`}
+              alt=""
               className="w-full h-auto object-contain"
-              priority={index === 0}
+              width={active.width} height={active.height}
+              unoptimized={active.image.startsWith("/api/")}
+              loading="eager"
             />
           </div>
         </div>
       </div>
 
-      {/* UPDATED SLIDER ARROWS AND DOTS */}
+      {N > 1 && <>
       <div className="container-custom mt-0 sm:mt-8 flex justify-center lg:justify-end items-center gap-4">
         {/* LEFT ARROW */}
         <button
@@ -248,7 +218,7 @@ export default function HomeBanner() {
         </button>
 
         {/* DOTS */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {slides.map((_, i) => (
             <button
               type="button"
@@ -288,12 +258,15 @@ export default function HomeBanner() {
       >
         <Image
           src={nextSlide.image}
+          width={nextSlide.width} height={nextSlide.height}
+          unoptimized={nextSlide.image.startsWith("/api/")}
           alt=""
           className="w-full h-auto object-contain blur-[2px]"
           aria-hidden="true"
         />
       </div>
 
+      </>}
       <style jsx>
         {`
           @keyframes fadeInText {
