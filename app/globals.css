@@ -227,3 +227,15 @@ body {
 [id] {
   scroll-margin-top: 24px;
 }
+
+@keyframes whatsapp-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-float {
+    animation: whatsapp-float 3s ease-in-out infinite;
+  }
+}
